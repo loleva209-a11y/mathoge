@@ -376,6 +376,14 @@
             padding: 15px;
             border: 1px solid var(--gray);
         }
+        
+        .stmt-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .stmt-list li {
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
@@ -402,131 +410,260 @@
             <div class="layout-wrapper">
                 <div class="sidebar">
                     <a href="#w-block1" class="sidebar-item active">Задание 1</a>
+                    <a href="#w-block2" class="sidebar-item">Задание 2</a>
                 </div>
 
-                <div class="main-content" id="w-block1">
-                    <h2>Базовая подготовка к ОГЭ (Сварщик)</h2>
-                    
-                    <h3>Геометрия (№16)</h3>
-                    <div class="task-block">
-                        <div class="task-title">Задача 1</div>
-                        <p>На отрезке AB выбрана точка C так, что AC = 9 и BC = 7. Построена окружность с центром A, проходящая через C. Найдите длину отрезка касательной, проведённой из точки B к этой окружности.</p>
-                        <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-                            <circle cx="80" cy="90" r="40" stroke="#C8A2C8" stroke-width="2" fill="none"/>
-                            <line x1="80" y1="90" x2="220" y2="90" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="4"/>
-                            <circle cx="80" cy="90" r="3" fill="#C8A2C8"/>
-                            <text x="65" y="85" font-size="14" fill="#333" font-weight="bold">A</text>
-                            <circle cx="220" cy="90" r="3" fill="#333"/>
-                            <text x="225" y="85" font-size="14" fill="#333" font-weight="bold">B</text>
-                            <circle cx="120" cy="90" r="3" fill="#333"/>
-                            <text x="115" y="85" font-size="14" fill="#333" font-weight="bold">C</text>
-                            <line x1="220" y1="90" x2="168" y2="40" stroke="#C8A2C8" stroke-width="2"/>
-                            <circle cx="168" cy="40" r="3" fill="#C8A2C8"/>
-                            <text x="160" y="35" font-size="14" fill="#C8A2C8" font-weight="bold">K</text>
-                            <line x1="80" y1="90" x2="168" y2="40" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="3"/>
-                            <text x="110" y="70" font-size="12" fill="#C8A2C8">R</text>
-                        </svg>
-                        <div id="ans-w1" class="answer-box"><b>Ответ:</b> 12</div>
+                <div class="main-content">
+                    <!-- БЛОК 1 -->
+                    <div id="w-block1">
+                        <h2>Задание 1. Базовая подготовка к ОГЭ (Сварщик)</h2>
+                        
+                        <h3>Геометрия (№16)</h3>
+                        <div class="task-block">
+                            <div class="task-title">Задача 1</div>
+                            <p>На отрезке AB выбрана точка C так, что AC = 9 и BC = 7. Построена окружность с центром A, проходящая через C. Найдите длину отрезка касательной, проведённой из точки B к этой окружности.</p>
+                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                                <circle cx="80" cy="90" r="40" stroke="#C8A2C8" stroke-width="2" fill="none"/>
+                                <line x1="80" y1="90" x2="220" y2="90" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="4"/>
+                                <circle cx="80" cy="90" r="3" fill="#C8A2C8"/>
+                                <text x="65" y="85" font-size="14" fill="#333" font-weight="bold">A</text>
+                                <circle cx="220" cy="90" r="3" fill="#333"/>
+                                <text x="225" y="85" font-size="14" fill="#333" font-weight="bold">B</text>
+                                <circle cx="120" cy="90" r="3" fill="#333"/>
+                                <text x="115" y="85" font-size="14" fill="#333" font-weight="bold">C</text>
+                                <line x1="220" y1="90" x2="168" y2="40" stroke="#C8A2C8" stroke-width="2"/>
+                                <circle cx="168" cy="40" r="3" fill="#C8A2C8"/>
+                                <text x="160" y="35" font-size="14" fill="#C8A2C8" font-weight="bold">K</text>
+                                <line x1="80" y1="90" x2="168" y2="40" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="3"/>
+                                <text x="110" y="70" font-size="12" fill="#C8A2C8">R</text>
+                            </svg>
+                            <div id="ans-w1" class="answer-box"><b>Ответ:</b> 12</div>
+                        </div>
+
+                        <div class="task-block">
+                            <div class="task-title">Задача 2</div>
+                            <p>Хорды AC и BD окружности пересекаются в точке P, BP = 20, CP = 30, DP = 24. Найдите AP.</p>
+                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                                <circle cx="150" cy="90" r="70" stroke="#C8A2C8" stroke-width="2" fill="none"/>
+                                <line x1="80" y1="40" x2="220" y2="140" stroke="#BBBBBB" stroke-width="2"/>
+                                <line x1="80" y1="140" x2="220" y2="40" stroke="#BBBBBB" stroke-width="2"/>
+                                <circle cx="150" cy="90" r="3" fill="#C8A2C8"/>
+                                <text x="155" y="85" font-size="14" fill="#C8A2C8" font-weight="bold">P</text>
+                                <text x="65" y="35" font-size="14" fill="#333" font-weight="bold">A</text>
+                                <text x="225" y="150" font-size="14" fill="#333" font-weight="bold">C</text>
+                                <text x="65" y="155" font-size="14" fill="#333" font-weight="bold">B</text>
+                                <text x="225" y="35" font-size="14" fill="#333" font-weight="bold">D</text>
+                            </svg>
+                            <div id="ans-w2" class="answer-box"><b>Ответ:</b> 16</div>
+                        </div>
+
+                        <div class="task-block">
+                            <div class="task-title">Задача 3</div>
+                            <p>Касательные в точках A и B к окружности с центром O пересекаются под углом 72°. Найдите угол ABO.</p>
+                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                                <circle cx="150" cy="120" r="55" stroke="#C8A2C8" stroke-width="2" fill="none"/>
+                                <circle cx="150" cy="120" r="3" fill="#C8A2C8"/>
+                                <text x="145" y="115" font-size="14" fill="#C8A2C8" font-weight="bold">O</text>
+                                <circle cx="100" cy="70" r="3" fill="#333"/>
+                                <text x="90" y="65" font-size="14" fill="#333" font-weight="bold">A</text>
+                                <circle cx="200" cy="70" r="3" fill="#333"/>
+                                <text x="205" y="65" font-size="14" fill="#333" font-weight="bold">B</text>
+                                <line x1="100" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
+                                <line x1="200" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
+                                <line x1="100" y1="70" x2="200" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="4"/>
+                                <text x="140" y="15" font-size="14" fill="#C8A2C8" font-weight="bold">C</text>
+                                <line x1="150" y1="120" x2="200" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="2"/>
+                                <line x1="150" y1="120" x2="100" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="2"/>
+                            </svg>
+                            <div id="ans-w3" class="answer-box"><b>Ответ:</b> 36°</div>
+                        </div>
+
+                        <h3>Практическая геометрия (№17)</h3>
+                        
+                        <div class="task-block">
+                            <div class="task-title">Задача 1</div>
+                            <p>На клетчатой бумаге с размером клетки 1×1 изображена трапеция. Найдите её площадь.</p>
+                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                                <defs>
+                                    <pattern id="grid-crisp" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E0E0E0" stroke-width="1"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="300" height="180" fill="url(#grid-crisp)" />
+                                <polygon points="60,140 100,60 220,60 240,140" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
+                                <text x="50" y="155" font-size="14" fill="#333" font-weight="bold">A</text>
+                                <text x="90" y="50" font-size="14" fill="#333" font-weight="bold">B</text>
+                                <text x="225" y="50" font-size="14" fill="#333" font-weight="bold">C</text>
+                                <text x="245" y="155" font-size="14" fill="#333" font-weight="bold">D</text>
+                            </svg>
+                            <div id="ans-w4" class="answer-box"><b>Ответ:</b> 40</div>
+                        </div>
+
+                        <div class="task-block">
+                            <div class="task-title">Задача 2</div>
+                            <p>На клетчатой бумаге с размером клетки 1×1 изображён ромб. Найдите длину его большей диагонали.</p>
+                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                                <rect width="300" height="180" fill="url(#grid-crisp)" />
+                                <polygon points="150,40 220,90 150,140 80,90" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
+                                <line x1="80" y1="90" x2="220" y2="90" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
+                                <line x1="150" y1="40" x2="150" y2="140" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
+                            </svg>
+                            <div id="ans-w5" class="answer-box"><b>Ответ:</b> 12</div>
+                        </div>
+
+                        <div class="task-block">
+                            <div class="task-title">Задача 3</div>
+                            <p>Найдите площадь параллелограмма, изображённого на клетчатой бумаге с размером клетки 1×1.</p>
+                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                                <rect width="300" height="180" fill="url(#grid-crisp)" />
+                                <polygon points="80,120 140,60 240,60 180,120" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
+                                <line x1="140" y1="60" x2="140" y2="120" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
+                            </svg>
+                            <div id="ans-w6" class="answer-box"><b>Ответ:</b> 40</div>
+                        </div>
+
+                        <h3>Арифметика</h3>
+                        
+                        <div class="task-block">
+                            <div class="task-title">Пример 1</div>
+                            <p>Найдите значение выражения: (2,5 × 3,4 − 1,2) : 0,4</p>
+                            <div id="ans-wa1" class="answer-box"><b>Ответ:</b> 18,25</div>
+                        </div>
+                        <div class="task-block">
+                            <div class="task-title">Пример 2</div>
+                            <p>Найдите значение выражения: 3/4 + 5/6 × 3/10 − 1/2</p>
+                            <div id="ans-wa2" class="answer-box"><b>Ответ:</b> 0,5</div>
+                        </div>
+                        <div class="task-block">
+                            <div class="task-title">Пример 3</div>
+                            <p>Найдите значение выражения: (−3)² − 4 × 2 + (−5)³ : 25</p>
+                            <div id="ans-wa3" class="answer-box"><b>Ответ:</b> -4</div>
+                        </div>
                     </div>
 
-                    <div class="task-block">
-                        <div class="task-title">Задача 2</div>
-                        <p>Хорды AC и BD окружности пересекаются в точке P, BP = 20, CP = 30, DP = 24. Найдите AP.</p>
-                        <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-                            <circle cx="150" cy="90" r="70" stroke="#C8A2C8" stroke-width="2" fill="none"/>
-                            <line x1="80" y1="40" x2="220" y2="140" stroke="#BBBBBB" stroke-width="2"/>
-                            <line x1="80" y1="140" x2="220" y2="40" stroke="#BBBBBB" stroke-width="2"/>
-                            <circle cx="150" cy="90" r="3" fill="#C8A2C8"/>
-                            <text x="155" y="85" font-size="14" fill="#C8A2C8" font-weight="bold">P</text>
-                            <text x="65" y="35" font-size="14" fill="#333" font-weight="bold">A</text>
-                            <text x="225" y="150" font-size="14" fill="#333" font-weight="bold">C</text>
-                            <text x="65" y="155" font-size="14" fill="#333" font-weight="bold">B</text>
-                            <text x="225" y="35" font-size="14" fill="#333" font-weight="bold">D</text>
-                        </svg>
-                        <div id="ans-w2" class="answer-box"><b>Ответ:</b> 16</div>
-                    </div>
+                    <!-- БЛОК 2: ЗАДАНИЕ 2 -->
+                    <div id="w-block2" style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--gray);">
+                        <h2>Задание 2. Анализ геометрических высказываний (№19)</h2>
+                        
+                        <div class="task-block">
+                            <div class="task-title">Задача 1</div>
+                            <p>Какое из следующих утверждений является истинным высказыванием?</p>
+                            <ol class="stmt-list">
+                                <li>1) Каждая из биссектрис равнобедренного треугольника является его медианой.</li>
+                                <li>2) Площадь ромба равна произведению его стороны на высоту, проведённую к этой стороне.</li>
+                                <li>3) Касательная к окружности параллельна радиусу, проведённому в точку касания.</li>
+                            </ol>
+                            <p>В ответ запишите номер истинного высказывания.</p>
+                            <div id="ans-w2-1" class="answer-box"><b>Ответ:</b> 2</div>
+                        </div>
 
-                    <div class="task-block">
-                        <div class="task-title">Задача 3</div>
-                        <p>Касательные в точках A и B к окружности с центром O пересекаются под углом 72°. Найдите угол ABO.</p>
-                        <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-                            <circle cx="150" cy="120" r="55" stroke="#C8A2C8" stroke-width="2" fill="none"/>
-                            <circle cx="150" cy="120" r="3" fill="#C8A2C8"/>
-                            <text x="145" y="115" font-size="14" fill="#C8A2C8" font-weight="bold">O</text>
-                            <circle cx="100" cy="70" r="3" fill="#333"/>
-                            <text x="90" y="65" font-size="14" fill="#333" font-weight="bold">A</text>
-                            <circle cx="200" cy="70" r="3" fill="#333"/>
-                            <text x="205" y="65" font-size="14" fill="#333" font-weight="bold">B</text>
-                            <line x1="100" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
-                            <line x1="200" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
-                            <line x1="100" y1="70" x2="200" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="4"/>
-                            <text x="140" y="15" font-size="14" fill="#C8A2C8" font-weight="bold">C</text>
-                            <line x1="150" y1="120" x2="200" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="2"/>
-                            <line x1="150" y1="120" x2="100" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="2"/>
-                        </svg>
-                        <div id="ans-w3" class="answer-box"><b>Ответ:</b> 36°</div>
-                    </div>
+                        <div class="task-block">
+                            <div class="task-title">Задача 2</div>
+                            <p>Какое из следующих утверждений является истинным высказыванием?</p>
+                            <ol class="stmt-list">
+                                <li>1) Площадь квадрата равна произведению двух его смежных сторон.</li>
+                                <li>2) Диагональ трапеции делит её на два равных треугольника.</li>
+                                <li>3) Если две стороны одного треугольника соответственно равны двум сторонам другого треугольника, то такие треугольники равны.</li>
+                            </ol>
+                            <p>В ответ запишите номер истинного высказывания.</p>
+                            <div id="ans-w2-2" class="answer-box"><b>Ответ:</b> 1</div>
+                        </div>
 
-                    <h3>Практическая геометрия (№17)</h3>
-                    
-                    <div class="task-block">
-                        <div class="task-title">Задача 1</div>
-                        <p>На клетчатой бумаге с размером клетки 1×1 изображена трапеция. Найдите её площадь.</p>
-                        <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                            <defs>
-                                <pattern id="grid-crisp" width="20" height="20" patternUnits="userSpaceOnUse">
-                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E0E0E0" stroke-width="1"/>
-                                </pattern>
-                            </defs>
-                            <rect width="300" height="180" fill="url(#grid-crisp)" />
-                            <polygon points="60,140 100,60 220,60 240,140" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
-                            <text x="50" y="155" font-size="14" fill="#333" font-weight="bold">A</text>
-                            <text x="90" y="50" font-size="14" fill="#333" font-weight="bold">B</text>
-                            <text x="225" y="50" font-size="14" fill="#333" font-weight="bold">C</text>
-                            <text x="245" y="155" font-size="14" fill="#333" font-weight="bold">D</text>
-                        </svg>
-                        <div id="ans-w4" class="answer-box"><b>Ответ:</b> 40</div>
-                    </div>
+                        <div class="task-block">
+                            <div class="task-title">Задача 3</div>
+                            <p>Какое из следующих утверждений является истинным высказыванием?</p>
+                            <ol class="stmt-list">
+                                <li>1) Основания любой трапеции параллельны.</li>
+                                <li>2) Тангенс любого острого угла меньше единицы.</li>
+                                <li>3) Сумма углов любого треугольника равна 360 градусам.</li>
+                            </ol>
+                            <p>В ответ запишите номер истинного высказывания.</p>
+                            <div id="ans-w2-3" class="answer-box"><b>Ответ:</b> 1</div>
+                        </div>
 
-                    <div class="task-block">
-                        <div class="task-title">Задача 2</div>
-                        <p>На клетчатой бумаге с размером клетки 1×1 изображён ромб. Найдите длину его большей диагонали.</p>
-                        <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                            <rect width="300" height="180" fill="url(#grid-crisp)" />
-                            <polygon points="150,40 220,90 150,140 80,90" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
-                            <line x1="80" y1="90" x2="220" y2="90" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
-                            <line x1="150" y1="40" x2="150" y2="140" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
-                        </svg>
-                        <div id="ans-w5" class="answer-box"><b>Ответ:</b> 12</div>
-                    </div>
+                        <div class="task-block">
+                            <div class="task-title">Задача 4</div>
+                            <p>Какое из следующих утверждений является истинным высказыванием?</p>
+                            <ol class="stmt-list">
+                                <li>1) Сумма острых углов прямоугольного треугольника равна 90 градусам.</li>
+                                <li>2) Средняя линия трапеции равна сумме её оснований.</li>
+                                <li>3) В любой четырёхугольник можно вписать окружность.</li>
+                            </ol>
+                            <p>В ответ запишите номер истинного высказывания.</p>
+                            <div id="ans-w2-4" class="answer-box"><b>Ответ:</b> 1</div>
+                        </div>
 
-                    <div class="task-block">
-                        <div class="task-title">Задача 3</div>
-                        <p>Найдите площадь параллелограмма, изображённого на клетчатой бумаге с размером клетки 1×1.</p>
-                        <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                            <rect width="300" height="180" fill="url(#grid-crisp)" />
-                            <polygon points="80,120 140,60 240,60 180,120" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
-                            <line x1="140" y1="60" x2="140" y2="120" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
-                        </svg>
-                        <div id="ans-w6" class="answer-box"><b>Ответ:</b> 40</div>
-                    </div>
+                        <div class="task-block">
+                            <div class="task-title">Задача 5</div>
+                            <p>Какое из следующих утверждений является истинным высказыванием?</p>
+                            <ol class="stmt-list">
+                                <li>1) Площадь квадрата равна произведению его диагоналей.</li>
+                                <li>2) В параллелограмме есть два равных угла.</li>
+                                <li>3) Боковые стороны любой трапеции равны.</li>
+                            </ol>
+                            <p>В ответ запишите номер истинного высказывания.</p>
+                            <div id="ans-w2-5" class="answer-box"><b>Ответ:</b> 2</div>
+                        </div>
 
-                    <h3>Арифметика</h3>
-                    
-                    <div class="task-block">
-                        <div class="task-title">Пример 1</div>
-                        <p>Найдите значение выражения: (2,5 × 3,4 − 1,2) : 0,4</p>
-                        <div id="ans-wa1" class="answer-box"><b>Ответ:</b> 18,25</div>
-                    </div>
-                    <div class="task-block">
-                        <div class="task-title">Пример 2</div>
-                        <p>Найдите значение выражения: 3/4 + 5/6 × 3/10 − 1/2</p>
-                        <div id="ans-wa2" class="answer-box"><b>Ответ:</b> 0,5</div>
-                    </div>
-                    <div class="task-block">
-                        <div class="task-title">Пример 3</div>
-                        <p>Найдите значение выражения: (−3)² − 4 × 2 + (−5)³ : 25</p>
-                        <div id="ans-wa3" class="answer-box"><b>Ответ:</b> -4</div>
+                        <div class="task-block">
+                            <div class="task-title">Задача 6</div>
+                            <p>Какое из следующих утверждений является истинным высказыванием?</p>
+                            <ol class="stmt-list">
+                                <li>1) Все углы ромба равны.</li>
+                                <li>2) Если стороны одного четырёхугольника соответственно равны сторонам другого четырёхугольника, то такие четырёхугольники равны.</li>
+                                <li>3) Через любую точку, лежащую вне окружности, можно провести две касательные к этой окружности.</li>
+                            </ol>
+                            <p>В ответ запишите номер истинного высказывания.</p>
+                            <div id="ans-w2-6" class="answer-box"><b>Ответ:</b> 3</div>
+                        </div>
+
+                        <div class="task-block">
+                            <div class="task-title">Задача 7</div>
+                            <p>Какие из следующих утверждений являются истинными высказываниями?</p>
+                            <ol class="stmt-list">
+                                <li>1) Через точку, не лежащую на данной прямой, можно провести прямую, параллельную этой прямой.</li>
+                                <li>2) Если диагонали параллелограмма равны, то этот параллелограмм является ромбом.</li>
+                                <li>3) Расстояние от точки, лежащей на окружности, до центра окружности равно радиусу.</li>
+                            </ol>
+                            <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
+                            <div id="ans-w2-7" class="answer-box"><b>Ответ:</b> 13</div>
+                        </div>
+
+                        <div class="task-block">
+                            <div class="task-title">Задача 8</div>
+                            <p>Какие из следующих утверждений являются истинными высказываниями?</p>
+                            <ol class="stmt-list">
+                                <li>1) Если два угла одного треугольника равны двум углам другого треугольника, то такие треугольники подобны.</li>
+                                <li>2) Вертикальные углы равны.</li>
+                                <li>3) Любая биссектриса равнобедренного треугольника является его медианой.</li>
+                            </ol>
+                            <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
+                            <div id="ans-w2-8" class="answer-box"><b>Ответ:</b> 12</div>
+                        </div>
+
+                        <div class="task-block">
+                            <div class="task-title">Задача 9</div>
+                            <p>Какие из следующих утверждений являются истинными высказываниями?</p>
+                            <ol class="stmt-list">
+                                <li>1) Биссектриса равнобедренного треугольника, проведенная из вершины, противолежащей основанию, делит основание на две равные части.</li>
+                                <li>2) В любом прямоугольнике диагонали взаимно перпендикулярны.</li>
+                                <li>3) Для точки, лежащей на окружности, расстояние до центра окружности равно радиусу.</li>
+                            </ol>
+                            <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
+                            <div id="ans-w2-9" class="answer-box"><b>Ответ:</b> 13</div>
+                        </div>
+
+                        <div class="task-block">
+                            <div class="task-title">Задача 10</div>
+                            <p>Какие из следующих утверждений являются истинными высказываниями?</p>
+                            <ol class="stmt-list">
+                                <li>1) Центры вписанной и описанной окружностей равностороннего треугольника совпадают.</li>
+                                <li>2) Существует квадрат, который не является ромбом.</li>
+                                <li>3) Сумма углов любого треугольника равна 180°.</li>
+                            </ol>
+                            <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
+                            <div id="ans-w2-10" class="answer-box"><b>Ответ:</b> 13</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -731,7 +868,7 @@
                 <div style="display: flex; gap: 30px; flex-wrap: wrap;">
                     <!-- Управление для Сварщика -->
                     <div style="flex: 1; min-width: 250px;">
-                        <h4 style="font-size: 14px; margin-bottom: 10px; color: #333;">Сварщик</h4>
+                        <h4 style="font-size: 14px; margin-bottom: 10px; color: #333;">Сварщик - Задание 1</h4>
                         <div class="teacher-controls">
                             <button class="toggle-btn" id="btn-w1" onclick="toggleAnswer('w1')">Задача 1 (Геом)</button>
                             <button class="toggle-btn" id="btn-w2" onclick="toggleAnswer('w2')">Задача 2 (Геом)</button>
@@ -759,6 +896,23 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Управление для Задания 2 Сварщика -->
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--gray);">
+                    <h4 style="font-size: 14px; margin-bottom: 10px; color: #333;">Сварщик - Задание 2 (Геометрические высказывания)</h4>
+                    <div class="teacher-controls">
+                        <button class="toggle-btn" id="btn-w2-1" onclick="toggleAnswer('w2-1')">Задача 1</button>
+                        <button class="toggle-btn" id="btn-w2-2" onclick="toggleAnswer('w2-2')">Задача 2</button>
+                        <button class="toggle-btn" id="btn-w2-3" onclick="toggleAnswer('w2-3')">Задача 3</button>
+                        <button class="toggle-btn" id="btn-w2-4" onclick="toggleAnswer('w2-4')">Задача 4</button>
+                        <button class="toggle-btn" id="btn-w2-5" onclick="toggleAnswer('w2-5')">Задача 5</button>
+                        <button class="toggle-btn" id="btn-w2-6" onclick="toggleAnswer('w2-6')">Задача 6</button>
+                        <button class="toggle-btn" id="btn-w2-7" onclick="toggleAnswer('w2-7')">Задача 7</button>
+                        <button class="toggle-btn" id="btn-w2-8" onclick="toggleAnswer('w2-8')">Задача 8</button>
+                        <button class="toggle-btn" id="btn-w2-9" onclick="toggleAnswer('w2-9')">Задача 9</button>
+                        <button class="toggle-btn" id="btn-w2-10" onclick="toggleAnswer('w2-10')">Задача 10</button>
+                    </div>
+                </div>
             </div>
 
             <h2>Методические материалы и решения</h2>
@@ -766,24 +920,30 @@
             <h3>Вариант "Сварщик"</h3>
             
             <details>
-                <summary>Задания №16 (Геометрия)</summary>
+                <summary>Задание 1 (Геометрия и Арифметика)</summary>
                 <p><b>Задача 1:</b> По теореме о касательной и секущей: AK² = AC · AB = 9 · (9 + 7) = 9 · 16 = 144. AK = 12. <b>Ответ: 12</b>.</p>
                 <p><b>Задача 2:</b> По свойству пересекающихся хорд: AP · CP = BP · DP. AP · 30 = 20 · 24 => 30AP = 480 => AP = 16. <b>Ответ: 16</b>.</p>
                 <p><b>Задача 3:</b> Касательные, проведённые из одной точки, равны, поэтому треугольник ABC — равнобедренный. Угол между касательными 72°, значит, углы при основании (180° − 72°) / 2 = 54°. Радиус OA перпендикулярен касательной AC, поэтому угол OAB = 90° − 54° = 36°. Треугольник AOB равнобедренный (OA=OB), значит, угол ABO = углу OAB = 36°. <b>Ответ: 36°</b>.</p>
-            </details>
-
-            <details>
-                <summary>Задания №17 (Практическая геометрия)</summary>
-                <p><b>Задача 1:</b> Основания трапеции равны 8 и 12, высота 4. Площадь = (8+12)/2 · 4 = 40. <b>Ответ: 40</b>.</p>
-                <p><b>Задача 2:</b> Диагонали ромба идут по линиям сетки: большая диагональ 12 клеток, меньшая — 6. Большая диагональ = 12. <b>Ответ: 12</b>.</p>
-                <p><b>Задача 3:</b> Основание параллелограмма 10, высота 4. Площадь = 10 · 4 = 40. <b>Ответ: 40</b>.</p>
-            </details>
-
-            <details>
-                <summary>Арифметика</summary>
+                <p><b>Задача 4:</b> Основания трапеции равны 8 и 12, высота 4. Площадь = (8+12)/2 · 4 = 40. <b>Ответ: 40</b>.</p>
+                <p><b>Задача 5:</b> Диагонали ромба идут по линиям сетки: большая диагональ 12 клеток, меньшая — 6. Большая диагональ = 12. <b>Ответ: 12</b>.</p>
+                <p><b>Задача 6:</b> Основание параллелограмма 10, высота 4. Площадь = 10 · 4 = 40. <b>Ответ: 40</b>.</p>
                 <p><b>Пример 1:</b> 2,5 · 3,4 = 8,5; 8,5 − 1,2 = 7,3; 7,3 : 0,4 = 18,25. <b>Ответ: 18,25</b>.</p>
                 <p><b>Пример 2:</b> 5/6 · 3/10 = 1/4; 3/4 + 1/4 = 1; 1 − 1/2 = 0,5. <b>Ответ: 0,5</b>.</p>
                 <p><b>Пример 3:</b> (-3)² = 9; 4·2 = 8; (-5)³ = -125; -125 : 25 = -5; 9 − 8 + (-5) = -4. <b>Ответ: -4</b>.</p>
+            </details>
+
+            <details>
+                <summary>Задание 2 (Анализ геометрических высказываний)</summary>
+                <p><b>Задача 1:</b> 1) Неверно (только биссектриса к основанию). 2) Верно (площадь ромба = сторона × высота). 3) Неверно (касательная перпендикулярна радиусу). <b>Ответ: 2</b>.</p>
+                <p><b>Задача 2:</b> 1) Верно (площадь квадрата = сторона²). 2) Неверно (на равные треугольники делит диагональ параллелограмма). 3) Неверно (нужен еще угол между сторонами). <b>Ответ: 1</b>.</p>
+                <p><b>Задача 3:</b> 1) Верно (свойство трапеции). 2) Неверно (тангенс может быть больше 1, например tg 60° = √3). 3) Неверно (сумма углов треугольника 180°). <b>Ответ: 1</b>.</p>
+                <p><b>Задача 4:</b> 1) Верно (свойство прямоугольного треугольника). 2) Неверно (средняя линия равна полусумме оснований). 3) Неверно (не в любой). <b>Ответ: 1</b>.</p>
+                <p><b>Задача 5:</b> 1) Неверно (площадь квадрата равна половине произведения диагоналей). 2) Верно (противоположные углы равны). 3) Неверно (только у равнобедренной). <b>Ответ: 2</b>.</p>
+                <p><b>Задача 6:</b> 1) Неверно (у ромба равны только противоположные). 2) Неверно (четырехугольники могут быть не равны). 3) Верно (свойство касательных). <b>Ответ: 3</b>.</p>
+                <p><b>Задача 7:</b> 1) Верно (аксиома параллельных прямых). 2) Неверно (это прямоугольник). 3) Верно (определение окружности). <b>Ответ: 13</b>.</p>
+                <p><b>Задача 8:</b> 1) Верно (признак подобия). 2) Верно (свойство вертикальных углов). 3) Неверно (только биссектриса к основанию). <b>Ответ: 12</b>.</p>
+                <p><b>Задача 9:</b> 1) Верно (свойство равнобедренного треугольника). 2) Неверно (только у ромба). 3) Верно (определение окружности). <b>Ответ: 13</b>.</p>
+                <p><b>Задача 10:</b> 1) Верно (в равностороннем треугольнике центры совпадают). 2) Неверно (квадрат — это ромб). 3) Верно (теорема о сумме углов треугольника). <b>Ответ: 13</b>.</p>
             </details>
 
             <h3>Вариант "Физгум"</h3>
@@ -995,7 +1155,6 @@
                 firebase.initializeApp({ databaseURL: databaseURL });
                 db = firebase.database();
                 
-                // Меняем статус в кабинете учителя
                 const statusBox = document.getElementById('sync-status-box');
                 if (statusBox) {
                     statusBox.className = 'sync-status success';
@@ -1056,14 +1215,16 @@
     });
 
     // --- Логика показа/скрытия ответов ---
-    
-    // Слушатель базы данных (срабатывает при любом изменении на сервере)
     function listenToAnswers() {
         if (!db) return;
         
         db.ref('answers').on('value', (snapshot) => {
             const data = snapshot.val() || {};
-            const allTasks = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'wa1', 'wa2', 'wa3', 'p1', 'p2', 'p3', 'p4', 'p5', 'pg1', 'pg2'];
+            const allTasks = [
+                'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'wa1', 'wa2', 'wa3', 
+                'p1', 'p2', 'p3', 'p4', 'p5', 'pg1', 'pg2',
+                'w2-1', 'w2-2', 'w2-3', 'w2-4', 'w2-5', 'w2-6', 'w2-7', 'w2-8', 'w2-9', 'w2-10'
+            ];
             
             allTasks.forEach(id => {
                 updateAnswerVisibility(id, data[id] === true);
@@ -1071,7 +1232,6 @@
         });
     }
 
-    // Обновление DOM элемента
     function updateAnswerVisibility(taskId, isVisible) {
         const answerBox = document.getElementById('ans-' + taskId);
         if (answerBox) {
@@ -1085,8 +1245,10 @@
                 btn.classList.add('active');
             } else {
                 btn.classList.remove('active');
-                // Восстанавливаем текст кнопки
-                if (taskId.startsWith('w') && !taskId.startsWith('wa')) {
+                if (taskId.startsWith('w2-')) {
+                    const num = taskId.split('-')[1];
+                    btn.textContent = 'Задача ' + num;
+                } else if (taskId.startsWith('w') && !taskId.startsWith('wa')) {
                     if(taskId === 'w1') btn.textContent = 'Задача 1 (Геом)';
                     if(taskId === 'w2') btn.textContent = 'Задача 2 (Геом)';
                     if(taskId === 'w3') btn.textContent = 'Задача 3 (Геом)';
@@ -1111,17 +1273,14 @@
         }
     }
 
-    // Обработка нажатия кнопки
     function toggleAnswer(taskId) {
         if (isFirebaseConfigured && db) {
-            // Если база есть, меняем значение на сервере (остальные устройства подхватят)
             const ref = db.ref('answers/' + taskId);
             ref.once('value').then((snapshot) => {
                 const currentState = snapshot.val() || false;
                 ref.set(!currentState);
             });
         } else {
-            // Локальный режим (без базы)
             let answerBox = document.getElementById('ans-' + taskId);
             let newState = answerBox.style.display !== 'block';
             updateAnswerVisibility(taskId, newState);
