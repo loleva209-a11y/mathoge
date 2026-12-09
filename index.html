@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка к ОГЭ по математике | Репетитор</title>
+    <style>
+        :root {
+            --accent: #C8A2C8;
+            --gray: #BBBBBB;
+            --text: #222222;
+            --bg: #FFFFFF;
+            --light-bg: #F9F9F9;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid var(--gray);
+            padding: 30px;
+        }
+
+        /* Стили вкладок */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            outline: none;
+            transition: color 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+        }
+
+        .tab-btn.active {
+            border-bottom: 2px solid var(--accent);
+            color: var(--text);
+            font-weight: bold;
+        }
+
+        /* Контент */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Форма входа */
+        .login-box {
+            text-align: center;
+            padding: 40px 20px;
+            border: 1px solid var(--gray);
+        }
+        
+        .login-box h3 {
+            margin-top: 0;
+            font-size: 16px;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .login-box input {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid var(--gray);
+            width: 150px;
+            text-align: center;
+            letter-spacing: 2px;
+            outline: none;
+            margin-right: 10px;
+        }
+
+        .login-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .login-box button {
+            padding: 10px 20px;
+            font-size: 12px;
+            background-color: var(--accent);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-box button:hover {
+            background-color: #b08cb0;
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* Оформление задач */
+        h2 {
+            font-size: 18px;
+            border-bottom: 1px solid var(--gray);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .task-block {
+            border: 1px solid var(--gray);
+            padding: 20px;
+            margin-bottom: 15px;
+            background-color: var(--bg);
+        }
+
+        .task-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #555;
+        }
+
+        .task-block svg {
+            display: block;
+            margin: 15px 0;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Поля ввода для учеников */
+        .student-input-group {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .student-input-group input[type="text"] {
+            padding: 8px 10px;
+            border: 1px solid var(--gray);
+            font-size: 14px;
+            outline: none;
+            width: 200px;
+        }
+
+        .student-input-group input[type="text"]:focus {
+            border-color: var(--accent);
+        }
+
+        .submit-btn {
+            padding: 8px 15px;
+            background-color: transparent;
+            color: var(--text);
+            border: 1px solid var(--accent);
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        .submit-status {
+            font-size: 13px;
+            color: #4caf50;
+            display: none;
+        }
+
+        /* Таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid var(--gray);
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--light-bg);
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Для ответов учителя (Аккордеон) */
+        details {
+            border: 1px solid var(--gray);
+            padding: 15px;
+            margin-top: 10px;
+            background-color: var(--light-bg);
+        }
+
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #444;
+            outline: none;
+            font-size: 14px;
+        }
+
+        summary:hover {
+            color: var(--accent);
+        }
+
+        /* Математические блоки */
+        .math-block {
+            text-align: center;
+            margin: 15px 0;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        .math-text {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 15px;
+        }
+
+        .frac {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            margin: 0 5px;
+        }
+
+        .frac .num {
+            display: block;
+            border-bottom: 1px solid #000;
+            padding: 0 5px;
+        }
+
+        .frac .den {
+            display: block;
+            padding: 0 5px;
+        }
+
+        .solution-answer {
+            background-color: var(--light-bg);
+            padding: 10px;
+            border-left: 3px solid var(--accent);
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Контейнер для графиков */
+        .teacher-graph-container {
+            margin: 15px 0;
+            border: 1px solid var(--gray);
+            padding: 10px;
+            display: inline-block;
+            background-color: #fff;
+        }
+
+        /* Таблица ответов учеников в кабинете учителя */
+        .student-answers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .student-answers-table th, .student-answers-table td {
+            border: 1px solid var(--gray);
+            padding: 10px;
+            text-align: left;
+        }
+
+        .student-answers-table th {
+            background-color: var(--light-bg);
+        }
+
+        .no-answers {
+            color: #888;
+            font-style: italic;
+        }
+        
+        .tire-image-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid var(--gray);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Навигация -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('welder')">Для Сварщика</button>
+        <button class="tab-btn" onclick="openTab('physgum')">Для Физгума</button>
+        <button class="tab-btn" onclick="openTab('teacher')">Кабинет Учителя</button>
+    </div>
+
+    <!-- ВКЛАДКА 1: СВАРЩИК -->
+    <div id="welder" class="tab-content active">
+        <div id="welder-login" class="login-box">
+            <h3>Вход для ученика (Сварщик)</h3>
+            <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Введите код доступа:</p>
+            <input type="password" id="pass-welder" placeholder="****">
+            <button onclick="checkPass('welder', '1617')">Войти</button>
+            <div id="err-welder" class="error-msg">Неверный код</div>
+        </div>
+
+        <div id="welder-content" style="display: none;">
+            <h2>Базовая подготовка к ОГЭ (Сварщик)</h2>
+            
+            <h3>1.1 Задания №16 (Геометрия)</h3>
+            
+            <div class="task-block">
+                <div class="task-title">Задача 1</div>
+                <p>На отрезке AB выбрана точка C так, что AC = 9 и BC = 7. Построена окружность с центром A, проходящая через C. Найдите длину отрезка касательной, проведённой из точки B к этой окружности.</p>
+                <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                    <circle cx="80" cy="90" r="40" stroke="#C8A2C8" stroke-width="2" fill="none"/>
+                    <line x1="80" y1="90" x2="220" y2="90" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="4"/>
+                    <circle cx="80" cy="90" r="3" fill="#C8A2C8"/>
+                    <text x="65" y="85" font-size="14" fill="#333" font-weight="bold">A</text>
+                    <circle cx="220" cy="90" r="3" fill="#333"/>
+                    <text x="225" y="85" font-size="14" fill="#333" font-weight="bold">B</text>
+                    <circle cx="120" cy="90" r="3" fill="#333"/>
+                    <text x="115" y="85" font-size="14" fill="#333" font-weight="bold">C</text>
+                    <line x1="220" y1="90" x2="168" y2="40" stroke="#C8A2C8" stroke-width="2"/>
+                    <circle cx="168" cy="40" r="3" fill="#C8A2C8"/>
+                    <text x="160" y="35" font-size="14" fill="#C8A2C8" font-weight="bold">K</text>
+                    <line x1="80" y1="90" x2="168" y2="40" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="3"/>
+                    <text x="110" y="70" font-size="12" fill="#C8A2C8">R</text>
+                </svg>
+                <div class="student-input-group">
+                    <input type="text" id="inp-w1" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('w1', this)">Отправить</button>
+                    <span class="submit-status" id="status-w1">✓ Отправлено</span>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <div class="task-title">Задача 2</div>
+                <p>Хорды AC и BD окружности пересекаются в точке P, BP = 20, CP = 30, DP = 24. Найдите AP.</p>
+                <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                    <circle cx="150" cy="90" r="70" stroke="#C8A2C8" stroke-width="2" fill="none"/>
+                    <line x1="80" y1="40" x2="220" y2="140" stroke="#BBBBBB" stroke-width="2"/>
+                    <line x1="80" y1="140" x2="220" y2="40" stroke="#BBBBBB" stroke-width="2"/>
+                    <circle cx="150" cy="90" r="3" fill="#C8A2C8"/>
+                    <text x="155" y="85" font-size="14" fill="#C8A2C8" font-weight="bold">P</text>
+                    <text x="65" y="35" font-size="14" fill="#333" font-weight="bold">A</text>
+                    <text x="225" y="150" font-size="14" fill="#333" font-weight="bold">C</text>
+                    <text x="65" y="155" font-size="14" fill="#333" font-weight="bold">B</text>
+                    <text x="225" y="35" font-size="14" fill="#333" font-weight="bold">D</text>
+                </svg>
+                <div class="student-input-group">
+                    <input type="text" id="inp-w2" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('w2', this)">Отправить</button>
+                    <span class="submit-status" id="status-w2">✓ Отправлено</span>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <div class="task-title">Задача 3</div>
+                <p>Касательные в точках A и B к окружности с центром O пересекаются под углом 72°. Найдите угол ABO.</p>
+                <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                    <circle cx="150" cy="120" r="55" stroke="#C8A2C8" stroke-width="2" fill="none"/>
+                    <circle cx="150" cy="120" r="3" fill="#C8A2C8"/>
+                    <text x="145" y="115" font-size="14" fill="#C8A2C8" font-weight="bold">O</text>
+                    <circle cx="100" cy="70" r="3" fill="#333"/>
+                    <text x="90" y="65" font-size="14" fill="#333" font-weight="bold">A</text>
+                    <circle cx="200" cy="70" r="3" fill="#333"/>
+                    <text x="205" y="65" font-size="14" fill="#333" font-weight="bold">B</text>
+                    <line x1="100" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
+                    <line x1="200" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
+                    <line x1="100" y1="70" x2="200" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="4"/>
+                    <text x="140" y="15" font-size="14" fill="#C8A2C8" font-weight="bold">C</text>
+                    <line x1="150" y1="120" x2="200" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="2"/>
+                    <line x1="150" y1="120" x2="100" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="2"/>
+                </svg>
+                <div class="student-input-group">
+                    <input type="text" id="inp-w3" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('w3', this)">Отправить</button>
+                    <span class="submit-status" id="status-w3">✓ Отправлено</span>
+                </div>
+            </div>
+
+            <h3>1.2 Задания №17 (Практическая геометрия)</h3>
+            
+            <div class="task-block">
+                <div class="task-title">Задача 1</div>
+                <p>На клетчатой бумаге с размером клетки 1×1 изображена трапеция. Найдите её площадь.</p>
+                <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                    <defs>
+                        <pattern id="grid-crisp" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E0E0E0" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="300" height="180" fill="url(#grid-crisp)" />
+                    <polygon points="60,140 100,60 220,60 240,140" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
+                    <text x="50" y="155" font-size="14" fill="#333" font-weight="bold">A</text>
+                    <text x="90" y="50" font-size="14" fill="#333" font-weight="bold">B</text>
+                    <text x="225" y="50" font-size="14" fill="#333" font-weight="bold">C</text>
+                    <text x="245" y="155" font-size="14" fill="#333" font-weight="bold">D</text>
+                </svg>
+                <div class="student-input-group">
+                    <input type="text" id="inp-w4" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('w4', this)">Отправить</button>
+                    <span class="submit-status" id="status-w4">✓ Отправлено</span>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <div class="task-title">Задача 2</div>
+                <p>На клетчатой бумаге с размером клетки 1×1 изображён ромб. Найдите длину его большей диагонали.</p>
+                <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                    <rect width="300" height="180" fill="url(#grid-crisp)" />
+                    <polygon points="150,40 220,90 150,140 80,90" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
+                    <line x1="80" y1="90" x2="220" y2="90" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
+                    <line x1="150" y1="40" x2="150" y2="140" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
+                </svg>
+                <div class="student-input-group">
+                    <input type="text" id="inp-w5" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('w5', this)">Отправить</button>
+                    <span class="submit-status" id="status-w5">✓ Отправлено</span>
+                </div>
+            </div>
+
+            <div class="task-block">
+                <div class="task-title">Задача 3</div>
+                <p>Найдите площадь параллелограмма, изображённого на клетчатой бумаге с размером клетки 1×1.</p>
+                <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                    <rect width="300" height="180" fill="url(#grid-crisp)" />
+                    <polygon points="80,120 140,60 240,60 180,120" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
+                    <line x1="140" y1="60" x2="140" y2="120" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
+                </svg>
+                <div class="student-input-group">
+                    <input type="text" id="inp-w6" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('w6', this)">Отправить</button>
+                    <span class="submit-status" id="status-w6">✓ Отправлено</span>
+                </div>
+            </div>
+
+            <h3>1.3 Арифметика (повышенный уровень)</h3>
+            
+            <div class="task-block">
+                <div class="task-title">Пример 1</div>
+                <p>Найдите значение выражения: (2,5 × 3,4 − 1,2) : 0,4</p>
+                <div class="student-input-group">
+                    <input type="text" id="inp-wa1" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('wa1', this)">Отправить</button>
+                    <span class="submit-status" id="status-wa1">✓ Отправлено</span>
+                </div>
+            </div>
+            <div class="task-block">
+                <div class="task-title">Пример 2</div>
+                <p>Найдите значение выражения: 3/4 + 5/6 × 3/10 − 1/2</p>
+                <div class="student-input-group">
+                    <input type="text" id="inp-wa2" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('wa2', this)">Отправить</button>
+                    <span class="submit-status" id="status-wa2">✓ Отправлено</span>
+                </div>
+            </div>
+            <div class="task-block">
+                <div class="task-title">Пример 3</div>
+                <p>Найдите значение выражения: (−3)² − 4 × 2 + (−5)³ : 25</p>
+                <div class="student-input-group">
+                    <input type="text" id="inp-wa3" placeholder="Ответ...">
+                    <button class="submit-btn" onclick="submitAnswer('wa3', this)">Отправить</button>
+                    <span class="submit-status" id="status-wa3">✓ Отправлено</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 2: ФИЗГУМ -->
+    <div id="physgum" class="tab-content">
+        <div id="physgum-login" class="login-box">
+            <h3>Вход для ученика (Физгум)</h3>
+            <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Введите код доступа:</p>
+            <input type="password" id="pass-physgum" placeholder="****">
+            <button onclick="checkPass('physgum', '6767')">Войти</button>
+            <div id="err-physgum" class="error-msg">Неверный код</div>
+        </div>
+
+        <div id="physgum-content" style="display: none;">
+            <h2>Продвинутая подготовка к ОГЭ (Физгум)</h2>
+            
+            <h3>1.1 Задачи 1–5 (Шины)</h3>
+            
+            <div class="task-block">
+                <div class="task-title">Прочитайте текст и выполните задания 1–5</div>
+                <p>Автомобильное колесо, как правило, представляет собой металлический диск с установленной на него резиновой шиной. Диаметр диска совпадает с диаметром внутреннего отверстия в шине.</p>
+                <p>Для маркировки автомобильных шин применяется единая система обозначений. Например, <b>195/65 R15</b> (рис. 1). Первое число (195) обозначает ширину шины в миллиметрах (параметр B на рисунке 2). Второе число (65) — процентное отношение высоты боковины (параметр H на рисунке 2) к ширине шины, то есть 100·H/B. Последующая буква обозначает тип конструкции шины. В данном примере буква R означает, что шина радиальная. За обозначением типа конструкции шины идёт число, указывающее диаметр диска колеса d в дюймах (в одном дюйме 25,4 мм).</p>
+                
+                <div class="tire-image-container">
+                    <svg width="650" height="250" viewBox="0 0 650 250" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <!-- РИС. 1 -->
+                        <g transform="translate(20, 10)">
+                            <path d="M 20 180 A 110 110 0 0 1 240 180 L 220 180 A 90 90 0 0 0 40 180 Z" fill="#333"/>
+                            <path d="M 60 180 A 70 70 0 0 1 200 180 L 190 180 A 60 60 0 0 0 70 180 Z" fill="#BBBBBB"/>
+                            <path d="M 20 180 A 110 110 0 0 1 240 180" fill="none" stroke="#555" stroke-width="15" stroke-dasharray="10 8"/>
+                            <defs>
+                                <path id="arcPath" d="M 45 150 A 85 85 0 0 1 215 150"/>
+                            </defs>
+                            <text font-family="Arial, sans-serif" font-weight="bold" font-size="18" fill="#fff">
+                                <textPath href="#arcPath" startOffset="50%" text-anchor="middle">195/65 R15</textPath>
+                            </text>
+                            <text x="130" y="220" font-family="Arial, sans-serif" font-size="14" fill="#333" text-anchor="middle">Рис. 1</text>
+                        </g>
+
+                        <!-- РИС. 2 -->
+                        <g transform="translate(320, 10)">
+                            <line x1="20" y1="30" x2="20" y2="190" stroke="#333" stroke-width="1.5"/>
+                            <line x1="15" y1="30" x2="25" y2="30" stroke="#333" stroke-width="1.5"/>
+                            <line x1="15" y1="190" x2="25" y2="190" stroke="#333" stroke-width="1.5"/>
+                            <text x="5" y="115" font-family="Arial, sans-serif" font-size="14" fill="#333">D</text>
+
+                            <line x1="50" y1="50" x2="50" y2="170" stroke="#333" stroke-width="1.5"/>
+                            <line x1="45" y1="50" x2="55" y2="50" stroke="#333" stroke-width="1.5"/>
+                            <line x1="45" y1="170" x2="55" y2="170" stroke="#333" stroke-width="1.5"/>
+                            <text x="35" y="115" font-family="Arial, sans-serif" font-size="14" fill="#333">d</text>
+
+                            <line x1="80" y1="30" x2="80" y2="50" stroke="#333" stroke-width="1.5"/>
+                            <line x1="75" y1="30" x2="85" y2="30" stroke="#333" stroke-width="1.5"/>
+                            <line x1="75" y1="50" x2="85" y2="50" stroke="#333" stroke-width="1.5"/>
+                            <text x="90" y="45" font-family="Arial, sans-serif" font-size="14" fill="#333">H</text>
+
+                            <line x1="80" y1="170" x2="80" y2="190" stroke="#333" stroke-width="1.5"/>
+                            <line x1="75" y1="170" x2="85" y2="170" stroke="#333" stroke-width="1.5"/>
+                            <line x1="75" y1="190" x2="85" y2="190" stroke="#333" stroke-width="1.5"/>
+                            <text x="90" y="185" font-family="Arial, sans-serif" font-size="14" fill="#333">H</text>
+
+                            <rect x="120" y="30" width="40" height="160" rx="2" fill="#333"/>
+                            <rect x="135" y="50" width="10" height="120" fill="#BBBBBB"/>
+                            <path d="M 120 40 L 160 40 M 120 60 L 160 60 M 120 80 L 160 80 M 120 100 L 160 100 M 120 120 L 160 120 M 120 140 L 160 140 M 120 160 L 160 160 M 120 180 L 160 180" stroke="#555" stroke-width="2"/>
+
+                            <ellipse cx="210" cy="110" rx="20" ry="80" fill="#BBBBBB" stroke="#777" stroke-width="2"/>
+                            <ellipse cx="210" cy="110" rx="15" ry="60" fill="#F9F9F9" stroke="#BBBBBB" stroke-width="1"/>
+                            
+                            <circle cx="210" cy="110" r="8" fill="#777"/>
+                            <circle cx="210" cy="70" r="4" fill="#777"/>
+                            <circle cx="210" cy="150" r="4" fill="#777"/>
+                            
+                            <line x1="160" y1="30" x2="200" y2="30" stroke="#BBBBBB" stroke-width="1" stroke-dasharray="3"/>
+                            <line x1="160" y1="190" x2="200" y2="190" stroke="#BBBBBB" stroke-width="1" stroke-dasharray="3"/>
+
+                            <line x1="120" y1="210" x2="160" y2="210" stroke="#333" stroke-width="1.5"/>
+                            <line x1="120" y1="205" x2="120" y2="215" stroke="#333" stroke-width="1.5"/>
+                            <line x1="160" y1="205" x2="160" y2="215" stroke="#333" stroke-width="1.5"/>
+                            <text x="135" y="230" font-family="Arial, sans-serif" font-size="14" fill="#333">B</text>
+
+                            <text x="130" y="220" font-family="Arial, sans-serif" font-size="14" fill="#333" text-anchor="middle" transform="translate(0, 10)">Рис. 2</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <p><b>Завод производит внедорожники определённой модели и устанавливает на них колёса с шинами маркировки 215/65 R16.</b></p>
+                <p>В таблице показаны разрешённые размеры шин.</p>
+                <table>
+                    <tr>
+                        <th>Ширина шины (мм)</th>
+                        <th>Диаметр диска (дюймы)</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><b>16</b></td>
+                        <td><b>17</b></td>
+                        <td><b>18</b></td>
+                    </tr>
+                    <tr>
+                        <td><b>215</b></td>
+                        <td>215/65</td>
+                        <td>215/60</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><b>225</b></td>
+                        <td>225/65; 225/60</td>
+                        <td>225/55</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><b>235</b></td>
+                        <td>235/60</td>
+                        <td>235/55; 235/50</td>
+                        <td>235/50</td>
+                    </tr>
+                </table>
+
+                <div style="margin-top: 20px;">
+                    <div class="task-block" style="margin-bottom: 10px;">
+                        <div class="task-title">Задание 1</div>
+                        <p>Шины какой наибольшей ширины можно устанавливать на автомобиль, если диаметр диска равен 17 дюймам? Ответ дайте в миллиметрах.</p>
+                        <div class="student-input-group">
+                            <input type="text" id="inp-p1" placeholder="Ответ...">
+                            <button class="submit-btn" onclick="submitAnswer('p1', this)">Отправить</button>
+                            <span class="submit-status" id="status-p1">✓ Отправлено</span>
+                        </div>
+                    </div>
+                    <div class="task-block" style="margin-bottom: 10px;">
+                        <div class="task-title">Задание 2</div>
+                        <p>На сколько миллиметров радиус колеса с шиной маркировки 215/55 R17 меньше, чем радиус колеса с шиной маркировки 275/50 R17?</p>
+                        <div class="student-input-group">
+                            <input type="text" id="inp-p2" placeholder="Ответ...">
+                            <button class="submit-btn" onclick="submitAnswer('p2', this)">Отправить</button>
+                            <span class="submit-status" id="status-p2">✓ Отправлено</span>
+                        </div>
+                    </div>
+                    <div class="task-block" style="margin-bottom: 10px;">
+                        <div class="task-title">Задание 3</div>
+                        <p>На сколько миллиметров увеличится диаметр колеса, если заменить колёса, установленные на заводе, колёсами с шинами маркировки 235/50 R18?</p>
+                        <div class="student-input-group">
+                            <input type="text" id="inp-p3" placeholder="Ответ...">
+                            <button class="submit-btn" onclick="submitAnswer('p3', this)">Отправить</button>
+                            <span class="submit-status" id="status-p3">✓ Отправлено</span>
+                        </div>
+                    </div>
+                    <div class="task-block" style="margin-bottom: 10px;">
+                        <div class="task-title">Задание 4</div>
+                        <p>Найдите диаметр колеса автомобиля, выходящего с завода. Ответ дайте в миллиметрах.</p>
+                        <div class="student-input-group">
+                            <input type="text" id="inp-p4" placeholder="Ответ...">
+                            <button class="submit-btn" onclick="submitAnswer('p4', this)">Отправить</button>
+                            <span class="submit-status" id="status-p4">✓ Отправлено</span>
+                        </div>
+                    </div>
+                    <div class="task-block">
+                        <div class="task-title">Задание 5</div>
+                        <p>На сколько процентов увеличится пробег автомобиля при одном обороте колеса, если заменить колёса, установленные на заводе, колёсами с шинами маркировки 225/65 R17? Результат округлите до десятых.</p>
+                        <div class="student-input-group">
+                            <input type="text" id="inp-p5" placeholder="Ответ...">
+                            <button class="submit-btn" onclick="submitAnswer('p5', this)">Отправить</button>
+                            <span class="submit-status" id="status-p5">✓ Отправлено</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>1.2 Задания №22 (Графики функции)</h3>
+            
+            <div class="task-block">
+                <div class="task-title">Задача 1</div>
+                <p>Постройте график функции <br>
+                <b>y = ((x² − 4)(x + 3)) / (x + 2)</b><br>
+                и определите, при каких значениях k прямая y = kx имеет с графиком ровно одну общую точку.</p>
+                <p style="font-size: 13px; color: #777; font-style: italic; margin-top: 10px;">* Решение этой задачи запишите в тетради для проверки на уроке.</p>
+            </div>
+            
+            <div class="task-block">
+                <div class="task-title">Задача 2</div>
+                <p>Постройте график функции <br>
+                <b>y = ((x² − 1)(x − 2)) / (x + 1)</b><br>
+                и определите, при каких значениях k прямая y = kx имеет с графиком ровно одну общую точку.</p>
+                <p style="font-size: 13px; color: #777; font-style: italic; margin-top: 10px;">* Решение этой задачи запишите в тетради для проверки на уроке.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 3: УЧИТЕЛЬ -->
+    <div id="teacher" class="tab-content">
+        <div id="teacher-login" class="login-box">
+            <h3>Панель преподавателя</h3>
+            <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Введите код доступа:</p>
+            <input type="password" id="pass-teacher" placeholder="****">
+            <button onclick="checkPass('teacher', '1234')">Войти</button>
+            <div id="err-teacher" class="error-msg">Неверный код</div>
+        </div>
+
+        <div id="teacher-content" style="display: none;">
+            
+            <div style="border: 1px solid var(--gray); padding: 20px; margin-bottom: 30px; background-color: var(--light-bg);">
+                <h3 style="margin-top: 0; color: #444;">Поступившие ответы учеников</h3>
+                <p style="font-size: 13px; color: #666;">Здесь отображаются ответы, отправленные с этого браузера. <a href="#" onclick="clearAnswers(event)" style="color: #d32f2f; font-size: 12px; text-decoration: none;">[Очистить все ответы]</a></p>
+                <div id="submissions-container">
+                    <!-- Сюда JS будет вставлять таблицу -->
+                </div>
+            </div>
+
+            <h2>Методические материалы и решения</h2>
+            
+            <h3>Вариант "Сварщик"</h3>
+            
+            <details>
+                <summary>Задания №16 (Геометрия)</summary>
+                <p><b>Задача 1:</b> По теореме о касательной и секущей: AK² = AC · AB = 9 · (9 + 7) = 9 · 16 = 144. AK = 12. <b>Ответ: 12</b>.</p>
+                <p><b>Задача 2:</b> По свойству пересекающихся хорд: AP · CP = BP · DP. AP · 30 = 20 · 24 => 30AP = 480 => AP = 16. <b>Ответ: 16</b>.</p>
+                <p><b>Задача 3:</b> Касательные, проведённые из одной точки, равны, поэтому треугольник ABC — равнобедренный. Угол между касательными 72°, значит, углы при основании (180° − 72°) / 2 = 54°. Радиус OA перпендикулярен касательной AC, поэтому угол OAB = 90° − 54° = 36°. Треугольник AOB равнобедренный (OA=OB), значит, угол ABO = углу OAB = 36°. <b>Ответ: 36°</b>.</p>
+            </details>
+
+            <details>
+                <summary>Задания №17 (Практическая геометрия)</summary>
+                <p><b>Задача 1:</b> Основания трапеции равны 8 и 12, высота 4. Площадь = (8+12)/2 · 4 = 40. <b>Ответ: 40</b>.</p>
+                <p><b>Задача 2:</b> Диагонали ромба идут по линиям сетки: большая диагональ 12 клеток, меньшая — 6. Большая диагональ = 12. <b>Ответ: 12</b>.</p>
+                <p><b>Задача 3:</b> Основание параллелограмма 10, высота 4. Площадь = 10 · 4 = 40. <b>Ответ: 40</b>.</p>
+            </details>
+
+            <details>
+                <summary>Арифметика</summary>
+                <p><b>Пример 1:</b> 2,5 · 3,4 = 8,5; 8,5 − 1,2 = 7,3; 7,3 : 0,4 = 18,25. <b>Ответ: 18,25</b>.</p>
+                <p><b>Пример 2:</b> 5/6 · 3/10 = 1/4; 3/4 + 1/4 = 1; 1 − 1/2 = 0,5. <b>Ответ: 0,5</b>.</p>
+                <p><b>Пример 3:</b> (-3)² = 9; 4·2 = 8; (-5)³ = -125; -125 : 25 = -5; 9 − 8 + (-5) = -4. <b>Ответ: -4</b>.</p>
+            </details>
+
+            <h3>Вариант "Физгум"</h3>
+
+            <details>
+                <summary>Задачи 1–5 (Шины)</summary>
+                <p><b>Задание 1:</b> По таблице для диаметра 17 дюймов максимальная ширина — 235 мм. <b>Ответ: 235</b>.</p>
+                <p><b>Задание 2:</b> Радиус колеса 215/55 R17: 17·25,4/2 + 215·0,55 = 215,9 + 118,25 = 334,15 мм. Радиус колеса 275/50 R17: 17·25,4/2 + 275·0,50 = 215,9 + 137,5 = 353,4 мм. Разница: 353,4 − 334,15 = 19,25 мм. <b>Ответ: 19,25</b>.</p>
+                <p><b>Задание 3:</b> Заводской диаметр: 16·25,4 + 2·215·0,65 = 406,4 + 279,5 = 685,9 мм. Новый диаметр: 18·25,4 + 2·235·0,50 = 457,2 + 235 = 692,2 мм. Разница: 692,2 − 685,9 = 6,3 мм. <b>Ответ: 6,3</b>.</p>
+                <p><b>Задание 4:</b> Диаметр заводского колеса = 685,9 мм. <b>Ответ: 685,9</b>.</p>
+                <p><b>Задание 5:</b> Пробег пропорционален длине окружности колеса (πD). Заводской диаметр 685,9 мм, новый диаметр: 17·25,4 + 2·225·0,65 = 431,8 + 292,5 = 724,3 мм. Отношение диаметров: 724,3 / 685,9 ≈ 1,056. Увеличение пробега: (1,056 − 1) · 100% ≈ 5,6%. <b>Ответ: 5,6</b>.</p>
+            </details>
+
+            <details>
+                <summary>Задания №22 (Графики)</summary>
+                
+                <!-- РЕШЕНИЕ ЗАДАЧИ 1 -->
+                <div style="margin-bottom: 40px;">
+                    <h4 style="margin-bottom: 10px;">Задача 1</h4>
+                    
+                    <div class="math-block">
+                        y = <span class="frac"><span class="num">(x² − 4)(x + 3)</span><span class="den">x + 2</span></span> = <span class="frac"><span class="num">(x − 2)(x + 2)(x + 3)</span><span class="den">x + 2</span></span>
+                    </div>
+                    
+                    <p class="math-text">Так как x ≠ −2, то</p>
+                    
+                    <div class="math-block">
+                        y = (x − 2)(x + 3) = x² + x − 6, &nbsp;&nbsp;&nbsp; x ≠ −2.
+                    </div>
+                    
+                    <p class="math-text">То есть график — парабола y = x² + x − 6 с «выколотой» точкой<br>
+                    (−2; −4).</p>
+                    
+                    <p class="math-text">Вершина параболы:</p>
+                    <div class="math-block">
+                        x = −<span class="frac"><span class="num">1</span><span class="den">2</span></span>, &nbsp;&nbsp;&nbsp; y = −<span class="frac"><span class="num">25</span><span class="den">4</span></span> = −6,25.
+                    </div>
+                    
+                    <p class="math-text">Нули функции: x = −3 и x = 2. Точка пересечения с осью Oy: (0; −6).</p>
+                    
+                    <p class="math-text">Найдём точки пересечения с прямой y = kx:</p>
+                    <div class="math-block">
+                        x² + x − 6 = kx
+                    </div>
+                    <div class="math-block">
+                        x² + (1 − k)x − 6 = 0.
+                    </div>
+                    
+                    <p class="math-text">Ровно одна общая точка будет тогда, когда один из корней равен −2, но эта точка выколота и не принадлежит графику.</p>
+                    
+                    <p class="math-text">Подставим x = −2:</p>
+                    <div class="math-block">
+                        4 − 2(1 − k) − 6 = 0
+                    </div>
+                    <div class="math-block">
+                        4 − 2 + 2k − 6 = 0
+                    </div>
+                    <div class="math-block">
+                        2k − 4 = 0
+                    </div>
+                    <div class="math-block">
+                        k = 2.
+                    </div>
+                    
+                    <p class="math-text">Проверка: при k = 2 прямая y = 2x. Уравнение:</p>
+                    <div class="math-block">
+                        x² − x − 6 = 0
+                    </div>
+                    <div class="math-block">
+                        (x − 3)(x + 2) = 0.
+                    </div>
+                    <p class="math-text">Корень x = −2 не подходит, так как точка (−2; −4) выколота. Остаётся только x = 3, то есть одна общая точка.</p>
+                    
+                    <div class="solution-answer">
+                        Ответ: k = 2.
+                    </div>
+                    
+                    <div class="teacher-graph-container">
+                        <svg width="460" height="340" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                            <defs>
+                                <pattern id="grid-teacher1" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F0F0F0" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+                            <rect width="460" height="340" fill="url(#grid-teacher1)" />
+                            <line x1="20" y1="200" x2="440" y2="200" stroke="#BBBBBB" stroke-width="2"/>
+                            <line x1="230" y1="20" x2="230" y2="320" stroke="#BBBBBB" stroke-width="2"/>
+                            <text x="430" y="215" font-size="14" fill="#333" font-weight="bold">x</text>
+                            <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
+                            
+                            <path d="M 150,80 Q 220,325 290,80" fill="none" stroke="#C8A2C8" stroke-width="3"/>
+                            <line x1="160" y1="340" x2="280" y2="100" stroke="#333" stroke-width="2" stroke-dasharray="6"/>
+                            
+                            <circle cx="190" cy="280" r="5" fill="#fff" stroke="#C8A2C8" stroke-width="2"/>
+                            <text x="200" y="295" font-size="13" fill="#333" font-weight="bold">(-2; -4)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <hr style="border: 0; height: 1px; background: #E0E0E0; margin: 30px 0;">
+
+                <!-- РЕШЕНИЕ ЗАДАЧИ 2 -->
+                <div>
+                    <h4 style="margin-bottom: 10px;">Задача 2</h4>
+                    
+                    <div class="math-block">
+                        y = <span class="frac"><span class="num">(x² − 1)(x − 2)</span><span class="den">x + 1</span></span> = <span class="frac"><span class="num">(x − 1)(x + 1)(x − 2)</span><span class="den">x + 1</span></span>
+                    </div>
+                    
+                    <p class="math-text">Так как x ≠ −1, то</p>
+                    
+                    <div class="math-block">
+                        y = (x − 1)(x − 2) = x² − 3x + 2, &nbsp;&nbsp;&nbsp; x ≠ −1.
+                    </div>
+                    
+                    <p class="math-text">То есть график — парабола y = x² − 3x + 2 с «выколотой» точкой<br>
+                    (−1; 6).</p>
+                    
+                    <p class="math-text">Вершина параболы:</p>
+                    <div class="math-block">
+                        x = 1,5, &nbsp;&nbsp;&nbsp; y = −0,25.
+                    </div>
+                    
+                    <p class="math-text">Нули функции: x = 1 и x = 2. Точка пересечения с осью Oy: (0; 2).</p>
+                    
+                    <p class="math-text">Найдём точки пересечения с прямой y = kx:</p>
+                    <div class="math-block">
+                        x² − 3x + 2 = kx
+                    </div>
+                    <div class="math-block">
+                        x² − (k + 3)x + 2 = 0.
+                    </div>
+                    
+                    <p class="math-text">Ровно одна общая точка будет в двух случаях:</p>
+                    <p class="math-text"><b>1 случай:</b> Один из корней равен −1.<br>
+                    Подставим x = −1:</p>
+                    <div class="math-block">
+                        (−1)² − (k + 3)(−1) + 2 = 0
+                    </div>
+                    <div class="math-block">
+                        1 + k + 3 + 2 = 0
+                    </div>
+                    <div class="math-block">
+                        k + 6 = 0
+                    </div>
+                    <div class="math-block">
+                        k = −6.
+                    </div>
+                    <p class="math-text">Проверка: при k = −6 прямая y = −6x. Уравнение:<br>
+                    x² + 3x + 2 = 0 &rArr; (x + 1)(x + 2) = 0.<br>
+                    Корень x = −1 не подходит. Остаётся x = −2. Одна точка.</p>
+                    
+                    <p class="math-text"><b>2 случай:</b> Прямая касается параболы (D = 0).</p>
+                    <div class="math-block">
+                        D = (−(k + 3))² − 4·1·2 = (k + 3)² − 8 = 0
+                    </div>
+                    <div class="math-block">
+                        (k + 3)² = 8
+                    </div>
+                    <div class="math-block">
+                        k + 3 = ±2√2
+                    </div>
+                    <div class="math-block">
+                        k = −3 ± 2√2.
+                    </div>
+                    
+                    <div class="solution-answer">
+                        Ответ: k = −6; k = −3 − 2√2; k = −3 + 2√2.
+                    </div>
+
+                    <div class="teacher-graph-container">
+                        <svg width="460" height="340" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                            <rect width="460" height="340" fill="url(#grid-teacher1)" />
+                            <line x1="20" y1="200" x2="440" y2="200" stroke="#BBBBBB" stroke-width="2"/>
+                            <line x1="230" y1="20" x2="230" y2="320" stroke="#BBBBBB" stroke-width="2"/>
+                            <text x="430" y="215" font-size="14" fill="#333" font-weight="bold">x</text>
+                            <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
+                            
+                            <path d="M 130,40 Q 260,210 390,40" fill="none" stroke="#C8A2C8" stroke-width="3"/>
+                            <line x1="210" y1="320" x2="250" y2="80" stroke="#333" stroke-width="2" stroke-dasharray="6"/>
+                            
+                            <circle cx="210" cy="80" r="5" fill="#fff" stroke="#C8A2C8" stroke-width="2"/>
+                            <text x="160" y="70" font-size="13" fill="#333" font-weight="bold">(-1; 6)</text>
+                        </svg>
+                    </div>
+                </div>
+
+            </details>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Система вкладок и паролей ---
+    function openTab(tabName) {
+        let contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) {
+            contents[i].classList.remove("active");
+        }
+        
+        let buttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove("active");
+        }
+        
+        document.getElementById(tabName).classList.add("active");
+        event.currentTarget.classList.add("active");
+    }
+
+    function checkPass(tabId, correctPass) {
+        let inputPass = document.getElementById('pass-' + tabId).value;
+        let errMsg = document.getElementById('err-' + tabId);
+        let loginBox = document.getElementById(tabId + '-login');
+        let contentBox = document.getElementById(tabId + '-content');
+
+        if (inputPass === correctPass) {
+            loginBox.style.display = 'none';
+            contentBox.style.display = 'block';
+            errMsg.style.display = 'none';
+            
+            if (tabId === 'teacher') {
+                loadStudentAnswers();
+            }
+        } else {
+            errMsg.style.display = 'block';
+            document.getElementById('pass-' + tabId).value = '';
+        }
+    }
+
+    let inputs = document.querySelectorAll('input[type="password"]');
+    inputs.forEach(input => {
+        input.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                let tabId = this.id.replace('pass-', '');
+                let correctPass = '';
+                if(tabId === 'welder') correctPass = '1617';
+                if(tabId === 'physgum') correctPass = '6767';
+                if(tabId === 'teacher') correctPass = '1234';
+                checkPass(tabId, correctPass);
+            }
+        });
+    });
+
+    // --- Логика отправки и сохранения ответов ---
+    function submitAnswer(taskId, btnElement) {
+        let inputElement = document.getElementById('inp-' + taskId);
+        let statusElement = document.getElementById('status-' + taskId);
+        
+        let answer = inputElement.value.trim();
+        
+        if (answer === '') {
+            alert('Пожалуйста, введите ответ перед отправкой.');
+            return;
+        }
+
+        let allAnswers = JSON.parse(localStorage.getItem('oge_student_answers')) || {};
+        allAnswers[taskId] = {
+            answer: answer,
+            timestamp: new Date().toLocaleString('ru-RU')
+        };
+        localStorage.setItem('oge_student_answers', JSON.stringify(allAnswers));
+
+        inputElement.disabled = true;
+        inputElement.style.backgroundColor = '#F9F9F9';
+        inputElement.style.color = '#999';
+        btnElement.disabled = true;
+        btnElement.style.opacity = '0.5';
+        btnElement.style.cursor = 'not-allowed';
+        statusElement.style.display = 'inline-block';
+    }
+
+    // --- Логика для учителя (чтение ответов) ---
+    function loadStudentAnswers() {
+        let container = document.getElementById('submissions-container');
+        let allAnswers = JSON.parse(localStorage.getItem('oge_student_answers')) || {};
+        
+        let keys = Object.keys(allAnswers);
+        if (keys.length === 0) {
+            container.innerHTML = '<p class="no-answers">Пока нет отправленных ответов.</p>';
+            return;
+        }
+
+        keys.sort((a, b) => new Date(allAnswers[a].timestamp) - new Date(allAnswers[b].timestamp));
+
+        let html = '<table class="student-answers-table"><tr><th>Задание</th><th>Ответ ученика</th><th>Время</th></tr>';
+        
+        let taskNames = {
+            'w1': 'Сварщик: Задача 1 (Касательная)',
+            'w2': 'Сварщик: Задача 2 (Хорды)',
+            'w3': 'Сварщик: Задача 3 (Угол)',
+            'w4': 'Сварщик: Задача 4 (Трапеция)',
+            'w5': 'Сварщик: Задача 5 (Ромб)',
+            'w6': 'Сварщик: Задача 6 (Параллелограмм)',
+            'wa1': 'Сварщик: Арифметика 1',
+            'wa2': 'Сварщик: Арифметика 2',
+            'wa3': 'Сварщик: Арифметика 3',
+            'p1': 'Физгум: Шины 1',
+            'p2': 'Физгум: Шины 2',
+            'p3': 'Физгум: Шины 3',
+            'p4': 'Физгум: Шины 4',
+            'p5': 'Физгум: Шины 5'
+        };
+
+        keys.forEach(key => {
+            let data = allAnswers[key];
+            let name = taskNames[key] || key;
+            let displayAnswer = data.answer.replace(/\n/g, '<br>');
+            
+            html += `<tr>
+                <td><b>${name}</b></td>
+                <td>${displayAnswer}</td>
+                <td style="font-size: 12px; color: #666;">${data.timestamp}</td>
+            </tr>`;
+        });
+        
+        html += '</table>';
+        container.innerHTML = html;
+    }
+
+    function clearAnswers(e) {
+        e.preventDefault();
+        if (confirm('Вы уверены, что хотите удалить все ответы учеников?')) {
+            localStorage.removeItem('oge_student_answers');
+            loadStudentAnswers();
+            location.reload(); 
+        }
+    }
+</script>
+
+</body>
+</html>
