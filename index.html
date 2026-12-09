@@ -1,9 +1,29 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Подготовка к ОГЭ по математике | Репетитор</title>
+    
+    <!-- 
+    =====================================================
+    ИНСТРУКЦИЯ ПО СИНХРОНИЗАЦИИ (Cross-device sync)
+    =====================================================
+    Чтобы кнопки в кабинете учителя управляли ответами на других устройствах, 
+    нужно подключить бесплатную базу данных Firebase.
+    
+    1. Зайдите на https://console.firebase.google.com/
+    2. Создайте новый проект (название любое).
+    3. В меню слева выберите "Realtime Database" -> "Создать базу данных".
+    4. Выберите "Начать в тестовом режиме" -> "Включить".
+    5. Скопируйте URL базы данных (например: https://my-project-default-rtdb.firebaseio.com/).
+    6. Прокрутите в самый низ этого файла, найдите строку:
+       const databaseURL = "ВАША_ССЫЛКА_СЮДА";
+       Замените "ВАША_ССЫЛКА_СЮДА" на ваш скопированный URL (в кавычках).
+    7. Сохраните файл и загрузите на хостинг (Netlify).
+    =====================================================
+    -->
+
     <style>
         :root {
             --accent: #C8A2C8;
@@ -291,6 +311,15 @@
             color: #fff;
         }
 
+        .sync-status {
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            border-left: 3px solid;
+        }
+        .sync-status.error { background: #ffebee; border-color: #f44336; color: #c62828; }
+        .sync-status.success { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+
         /* Математические блоки */
         .math-block {
             text-align: center;
@@ -371,12 +400,10 @@
 
         <div id="welder-content" style="display: none;">
             <div class="layout-wrapper">
-                <!-- Сайдбар Сварщика -->
                 <div class="sidebar">
                     <a href="#w-block1" class="sidebar-item active">Задание 1</a>
                 </div>
 
-                <!-- Контент Сварщика -->
                 <div class="main-content" id="w-block1">
                     <h2>Базовая подготовка к ОГЭ (Сварщик)</h2>
                     
@@ -694,22 +721,27 @@
             
             <div style="background-color: var(--light-bg); padding: 20px; margin-bottom: 30px; border: 1px solid var(--gray);">
                 <h3 style="margin-top: 0; color: #444;">Управление ответами</h3>
-                <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Нажимайте кнопки, чтобы открыть или скрыть правильный ответ в ученической вкладке во время урока.</p>
+                
+                <div id="sync-status-box" class="sync-status error">
+                    <b>Внимание:</b> Синхронизация не настроена. Ответы будут видны только на этом устройстве. Инструкция находится в коде (в самом начале).
+                </div>
+
+                <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Нажимайте кнопки, чтобы открыть или скрыть правильный ответ в ученической вкладке.</p>
                 
                 <div style="display: flex; gap: 30px; flex-wrap: wrap;">
                     <!-- Управление для Сварщика -->
                     <div style="flex: 1; min-width: 250px;">
                         <h4 style="font-size: 14px; margin-bottom: 10px; color: #333;">Сварщик</h4>
                         <div class="teacher-controls">
-                            <button class="toggle-btn" id="btn-w1" onclick="toggleAnswer('w1', this)">Задача 1 (Геом)</button>
-                            <button class="toggle-btn" id="btn-w2" onclick="toggleAnswer('w2', this)">Задача 2 (Геом)</button>
-                            <button class="toggle-btn" id="btn-w3" onclick="toggleAnswer('w3', this)">Задача 3 (Геом)</button>
-                            <button class="toggle-btn" id="btn-w4" onclick="toggleAnswer('w4', this)">Задача 4 (Практ)</button>
-                            <button class="toggle-btn" id="btn-w5" onclick="toggleAnswer('w5', this)">Задача 5 (Практ)</button>
-                            <button class="toggle-btn" id="btn-w6" onclick="toggleAnswer('w6', this)">Задача 6 (Практ)</button>
-                            <button class="toggle-btn" id="btn-wa1" onclick="toggleAnswer('wa1', this)">Арифм 1</button>
-                            <button class="toggle-btn" id="btn-wa2" onclick="toggleAnswer('wa2', this)">Арифм 2</button>
-                            <button class="toggle-btn" id="btn-wa3" onclick="toggleAnswer('wa3', this)">Арифм 3</button>
+                            <button class="toggle-btn" id="btn-w1" onclick="toggleAnswer('w1')">Задача 1 (Геом)</button>
+                            <button class="toggle-btn" id="btn-w2" onclick="toggleAnswer('w2')">Задача 2 (Геом)</button>
+                            <button class="toggle-btn" id="btn-w3" onclick="toggleAnswer('w3')">Задача 3 (Геом)</button>
+                            <button class="toggle-btn" id="btn-w4" onclick="toggleAnswer('w4')">Задача 4 (Практ)</button>
+                            <button class="toggle-btn" id="btn-w5" onclick="toggleAnswer('w5')">Задача 5 (Практ)</button>
+                            <button class="toggle-btn" id="btn-w6" onclick="toggleAnswer('w6')">Задача 6 (Практ)</button>
+                            <button class="toggle-btn" id="btn-wa1" onclick="toggleAnswer('wa1')">Арифм 1</button>
+                            <button class="toggle-btn" id="btn-wa2" onclick="toggleAnswer('wa2')">Арифм 2</button>
+                            <button class="toggle-btn" id="btn-wa3" onclick="toggleAnswer('wa3')">Арифм 3</button>
                         </div>
                     </div>
 
@@ -717,13 +749,13 @@
                     <div style="flex: 1; min-width: 250px;">
                         <h4 style="font-size: 14px; margin-bottom: 10px; color: #333;">Физгум</h4>
                         <div class="teacher-controls">
-                            <button class="toggle-btn" id="btn-p1" onclick="toggleAnswer('p1', this)">Шины 1</button>
-                            <button class="toggle-btn" id="btn-p2" onclick="toggleAnswer('p2', this)">Шины 2</button>
-                            <button class="toggle-btn" id="btn-p3" onclick="toggleAnswer('p3', this)">Шины 3</button>
-                            <button class="toggle-btn" id="btn-p4" onclick="toggleAnswer('p4', this)">Шины 4</button>
-                            <button class="toggle-btn" id="btn-p5" onclick="toggleAnswer('p5', this)">Шины 5</button>
-                            <button class="toggle-btn" id="btn-pg1" onclick="toggleAnswer('pg1', this)">График 1</button>
-                            <button class="toggle-btn" id="btn-pg2" onclick="toggleAnswer('pg2', this)">График 2</button>
+                            <button class="toggle-btn" id="btn-p1" onclick="toggleAnswer('p1')">Шины 1</button>
+                            <button class="toggle-btn" id="btn-p2" onclick="toggleAnswer('p2')">Шины 2</button>
+                            <button class="toggle-btn" id="btn-p3" onclick="toggleAnswer('p3')">Шины 3</button>
+                            <button class="toggle-btn" id="btn-p4" onclick="toggleAnswer('p4')">Шины 4</button>
+                            <button class="toggle-btn" id="btn-p5" onclick="toggleAnswer('p5')">Шины 5</button>
+                            <button class="toggle-btn" id="btn-pg1" onclick="toggleAnswer('pg1')">График 1</button>
+                            <button class="toggle-btn" id="btn-pg2" onclick="toggleAnswer('pg2')">График 2</button>
                         </div>
                     </div>
                 </div>
@@ -943,6 +975,40 @@
 </div>
 
 <script>
+    // =====================================================
+    // НАСТРОЙКА FIREBASE (Вставьте сюда ваш URL базы данных)
+    // Инструкция в самом верху файла.
+    // =====================================================
+    const databaseURL = "ВАША_ССЫЛКА_СЮДА"; 
+    
+    let db;
+    let isFirebaseConfigured = databaseURL !== "ВАША_ССЫЛКА_СЮДА" && databaseURL.trim() !== "";
+
+    // Инициализация Firebase через CDN
+    if (isFirebaseConfigured) {
+        const script = document.createElement('script');
+        script.src = "https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js";
+        script.onload = () => {
+            const script2 = document.createElement('script');
+            script2.src = "https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js";
+            script2.onload = () => {
+                firebase.initializeApp({ databaseURL: databaseURL });
+                db = firebase.database();
+                
+                // Меняем статус в кабинете учителя
+                const statusBox = document.getElementById('sync-status-box');
+                if (statusBox) {
+                    statusBox.className = 'sync-status success';
+                    statusBox.innerHTML = '<b>Синхронизация включена.</b> Ответы будут появляться на всех устройствах в реальном времени.';
+                }
+                
+                listenToAnswers();
+            };
+            document.head.appendChild(script2);
+        };
+        document.head.appendChild(script);
+    }
+
     // --- Система вкладок и паролей ---
     function openTab(tabName) {
         let contents = document.getElementsByClassName("tab-content");
@@ -990,40 +1056,75 @@
     });
 
     // --- Логика показа/скрытия ответов ---
-    function toggleAnswer(taskId, btnElement) {
-        let answerBox = document.getElementById('ans-' + taskId);
+    
+    // Слушатель базы данных (срабатывает при любом изменении на сервере)
+    function listenToAnswers() {
+        if (!db) return;
         
-        if (answerBox.style.display === 'none' || answerBox.style.display === '') {
-            answerBox.style.display = 'block';
-            btnElement.textContent = 'Скрыть ответ';
-            btnElement.classList.add('active');
-        } else {
-            answerBox.style.display = 'none';
+        db.ref('answers').on('value', (snapshot) => {
+            const data = snapshot.val() || {};
+            const allTasks = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'wa1', 'wa2', 'wa3', 'p1', 'p2', 'p3', 'p4', 'p5', 'pg1', 'pg2'];
             
-            // Возвращаем исходный текст кнопки в зависимости от ID
-            if (taskId.startsWith('w') && !taskId.startsWith('wa')) {
-                if(taskId === 'w1') btnElement.textContent = 'Задача 1 (Геом)';
-                if(taskId === 'w2') btnElement.textContent = 'Задача 2 (Геом)';
-                if(taskId === 'w3') btnElement.textContent = 'Задача 3 (Геом)';
-                if(taskId === 'w4') btnElement.textContent = 'Задача 4 (Практ)';
-                if(taskId === 'w5') btnElement.textContent = 'Задача 5 (Практ)';
-                if(taskId === 'w6') btnElement.textContent = 'Задача 6 (Практ)';
-            } else if (taskId.startsWith('wa')) {
-                if(taskId === 'wa1') btnElement.textContent = 'Арифм 1';
-                if(taskId === 'wa2') btnElement.textContent = 'Арифм 2';
-                if(taskId === 'wa3') btnElement.textContent = 'Арифм 3';
-            } else if (taskId.startsWith('p') && !taskId.startsWith('pg')) {
-                if(taskId === 'p1') btnElement.textContent = 'Шины 1';
-                if(taskId === 'p2') btnElement.textContent = 'Шины 2';
-                if(taskId === 'p3') btnElement.textContent = 'Шины 3';
-                if(taskId === 'p4') btnElement.textContent = 'Шины 4';
-                if(taskId === 'p5') btnElement.textContent = 'Шины 5';
-            } else if (taskId.startsWith('pg')) {
-                if(taskId === 'pg1') btnElement.textContent = 'График 1';
-                if(taskId === 'pg2') btnElement.textContent = 'График 2';
+            allTasks.forEach(id => {
+                updateAnswerVisibility(id, data[id] === true);
+            });
+        });
+    }
+
+    // Обновление DOM элемента
+    function updateAnswerVisibility(taskId, isVisible) {
+        const answerBox = document.getElementById('ans-' + taskId);
+        if (answerBox) {
+            answerBox.style.display = isVisible ? 'block' : 'none';
+        }
+        
+        const btn = document.getElementById('btn-' + taskId);
+        if (btn) {
+            if (isVisible) {
+                btn.textContent = 'Скрыть ответ';
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+                // Восстанавливаем текст кнопки
+                if (taskId.startsWith('w') && !taskId.startsWith('wa')) {
+                    if(taskId === 'w1') btn.textContent = 'Задача 1 (Геом)';
+                    if(taskId === 'w2') btn.textContent = 'Задача 2 (Геом)';
+                    if(taskId === 'w3') btn.textContent = 'Задача 3 (Геом)';
+                    if(taskId === 'w4') btn.textContent = 'Задача 4 (Практ)';
+                    if(taskId === 'w5') btn.textContent = 'Задача 5 (Практ)';
+                    if(taskId === 'w6') btn.textContent = 'Задача 6 (Практ)';
+                } else if (taskId.startsWith('wa')) {
+                    if(taskId === 'wa1') btn.textContent = 'Арифм 1';
+                    if(taskId === 'wa2') btn.textContent = 'Арифм 2';
+                    if(taskId === 'wa3') btn.textContent = 'Арифм 3';
+                } else if (taskId.startsWith('p') && !taskId.startsWith('pg')) {
+                    if(taskId === 'p1') btn.textContent = 'Шины 1';
+                    if(taskId === 'p2') btn.textContent = 'Шины 2';
+                    if(taskId === 'p3') btn.textContent = 'Шины 3';
+                    if(taskId === 'p4') btn.textContent = 'Шины 4';
+                    if(taskId === 'p5') btn.textContent = 'Шины 5';
+                } else if (taskId.startsWith('pg')) {
+                    if(taskId === 'pg1') btn.textContent = 'График 1';
+                    if(taskId === 'pg2') btn.textContent = 'График 2';
+                }
             }
-            
-            btnElement.classList.remove('active');
+        }
+    }
+
+    // Обработка нажатия кнопки
+    function toggleAnswer(taskId) {
+        if (isFirebaseConfigured && db) {
+            // Если база есть, меняем значение на сервере (остальные устройства подхватят)
+            const ref = db.ref('answers/' + taskId);
+            ref.once('value').then((snapshot) => {
+                const currentState = snapshot.val() || false;
+                ref.set(!currentState);
+            });
+        } else {
+            // Локальный режим (без базы)
+            let answerBox = document.getElementById('ans-' + taskId);
+            let newState = answerBox.style.display !== 'block';
+            updateAnswerVisibility(taskId, newState);
         }
     }
 </script>
