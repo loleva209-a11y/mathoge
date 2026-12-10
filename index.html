@@ -8,13 +8,15 @@
     <style>
         :root {
             --accent: #C8A2C8;
-            --border: #E0D8CD; /* Мягкий бежевый для границ */
+            --border: #E0D8CD;
             --text: #333333;
             --text-light: #555555;
-            --bg: #F3EFE6; /* Светлый шампань */
+            --bg: #F3EFE6; 
             --container-bg: #FDFBF7; 
-            --task-bg: #F9F6F0; /* Чуть темнее фона для карточек */
+            --task-bg: #F9F6F0; 
             --white: #FFFFFF;
+            --danger: #f44336;
+            --danger-bg: #ffebee;
         }
 
         * {
@@ -40,7 +42,6 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.03);
         }
 
-        /* Стили вкладок */
         .tabs {
             display: flex;
             border-bottom: 1px solid var(--border);
@@ -61,25 +62,16 @@
             transition: color 0.2s;
         }
 
-        .tab-btn:hover {
-            color: var(--text);
-        }
-
+        .tab-btn:hover { color: var(--text); }
         .tab-btn.active {
             border-bottom: 2px solid var(--accent);
             color: var(--text);
             font-weight: bold;
         }
 
-        /* Контент */
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
-        /* Форма входа */
         .login-box {
             text-align: center;
             padding: 40px 20px;
@@ -107,10 +99,8 @@
             color: var(--text);
         }
 
-        .login-box input:focus {
-            border-color: var(--accent);
-        }
-
+        .login-box input:focus { border-color: var(--accent); }
+        
         .login-box button {
             padding: 10px 20px;
             font-size: 12px;
@@ -121,19 +111,15 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
-        .login-box button:hover {
-            background-color: #b08cb0;
-        }
+        .login-box button:hover { background-color: #b08cb0; }
 
         .error-msg {
-            color: #d32f2f;
+            color: var(--danger);
             font-size: 13px;
             margin-top: 15px;
             display: none;
         }
 
-        /* Кнопка меню */
         .menu-toggle {
             display: block;
             background: var(--white);
@@ -147,7 +133,6 @@
         }
         .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
-        /* Макет с сайдбаром */
         .layout-wrapper {
             display: flex;
             gap: 30px;
@@ -162,9 +147,7 @@
             display: none; 
         }
         
-        .sidebar.open {
-            display: block;
-        }
+        .sidebar.open { display: block; }
 
         .sidebar-item {
             display: block;
@@ -181,29 +164,13 @@
             transition: color 0.2s;
         }
 
-        .sidebar-item:hover {
-            color: var(--accent);
-        }
+        .sidebar-item:hover { color: var(--accent); }
+        .sidebar-item.active { color: var(--accent); font-weight: bold; }
 
-        .sidebar-item.active {
-            color: var(--accent);
-            font-weight: bold;
-        }
+        .main-content { flex-grow: 1; min-width: 0; width: 100%; }
+        .block-content { display: none; }
+        .block-content.active { display: block; }
 
-        .main-content {
-            flex-grow: 1;
-            min-width: 0;
-            width: 100%;
-        }
-
-        .block-content {
-            display: none;
-        }
-        .block-content.active {
-            display: block;
-        }
-
-        /* Оформление задач */
         h2 {
             font-size: 18px;
             border-bottom: 1px solid var(--border);
@@ -248,7 +215,6 @@
             border: 1px solid var(--border);
         }
 
-        /* Скрытый ответ для ученика */
         .answer-box {
             display: none;
             margin-top: 15px;
@@ -259,7 +225,6 @@
             color: var(--text);
         }
 
-        /* Поля ввода для учеников */
         .student-answer-container {
             display: flex;
             align-items: center;
@@ -269,6 +234,12 @@
             padding: 10px;
             border: 1px solid var(--border);
             border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .student-answer-container.limit-reached {
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
         }
 
         .student-input {
@@ -279,13 +250,12 @@
             outline: none;
         }
 
-        .student-input:focus {
-            border-color: var(--accent);
-        }
-
-        .student-input:disabled {
-            background-color: #f7f7f7;
-            color: #555;
+        .student-input:focus { border-color: var(--accent); }
+        .student-input:disabled { background-color: #f7f7f7; color: #555; }
+        
+        .student-answer-container.limit-reached .student-input:disabled {
+            background-color: var(--danger-bg);
+            color: var(--danger);
         }
 
         .icon-btn {
@@ -304,199 +274,68 @@
             transition: background 0.2s;
         }
 
-        .icon-btn:hover {
-            background-color: #b08cb0;
-        }
+        .icon-btn:hover { background-color: #b08cb0; }
 
-        /* Таблицы */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-            font-size: 14px;
-            background-color: var(--white);
-        }
-
-        th, td {
-            border: 1px solid var(--border);
-            padding: 8px;
-            text-align: center;
-            color: var(--text);
-        }
-
-        th {
-            background-color: var(--task-bg);
-            font-weight: bold;
-        }
-
-        /* Для ответов учителя */
-        details {
-            border: 1px solid var(--border);
-            padding: 15px;
-            margin-top: 10px;
-            background-color: var(--white);
-        }
-
-        summary {
-            font-weight: bold;
-            cursor: pointer;
-            color: var(--text);
-            outline: none;
-            font-size: 14px;
-        }
-
-        summary:hover {
-            color: var(--accent);
-        }
-
-        /* Кнопки управления ответами в кабинете учителя */
-        .teacher-controls {
-            margin: 15px 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .toggle-btn {
-            padding: 8px 12px;
-            background-color: var(--white);
-            color: var(--text);
-            border: 1px solid var(--accent);
-            cursor: pointer;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: all 0.2s;
-        }
-
-        .toggle-btn:hover {
-            background-color: var(--accent);
-            color: #fff;
-        }
-
-        .toggle-btn.active {
-            background-color: var(--accent);
-            color: #fff;
-        }
-
-        /* Блок с ответами ученика в кабинете учителя */
-        .teacher-student-answers {
-            margin-top: 5px;
-            margin-bottom: 15px;
-            padding: 10px;
-            background-color: var(--white);
-            border: 1px solid var(--border);
+        .limit-warning {
+            display: none;
+            color: var(--danger);
             font-size: 13px;
-        }
-        
-        .teacher-student-answers ul {
-            margin: 0;
-            padding-left: 20px;
-        }
-        
-        .teacher-student-answers li {
-            margin-bottom: 5px;
-        }
-        
-        .teacher-student-answers .time {
-            color: #777;
-            font-size: 11px;
-            margin-left: 5px;
-        }
-
-        /* Математические блоки */
-        .math-block {
-            text-align: center;
-            margin: 15px 0;
-            font-family: "Times New Roman", Times, serif;
-            font-size: 16px;
-            font-style: italic;
-            color: var(--text);
-        }
-
-        .math-text {
-            font-family: "Times New Roman", Times, serif;
-            font-size: 15px;
-            color: var(--text);
-        }
-
-        .frac {
-            display: inline-block;
-            vertical-align: middle;
-            text-align: center;
-            margin: 0 5px;
-        }
-
-        .frac .num {
-            display: block;
-            border-bottom: 1px solid var(--text);
-            padding: 0 5px;
-        }
-
-        .frac .den {
-            display: block;
-            padding: 0 5px;
-        }
-
-        /* Выделенный ответ */
-        .solution-answer {
-            background-color: var(--task-bg);
-            padding: 10px;
-            border-left: 3px solid var(--accent);
             font-weight: bold;
-            margin-top: 15px;
-            border: 1px solid var(--border);
-            color: var(--text);
+            margin-top: 5px;
         }
 
-        /* Контейнер для графиков */
-        .teacher-graph-container {
-            margin: 15px 0;
-            border: 1px solid var(--border);
-            padding: 10px;
-            display: inline-block;
-            background-color: var(--white);
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; background-color: var(--white); }
+        th, td { border: 1px solid var(--border); padding: 8px; text-align: center; color: var(--text); }
+        th { background-color: var(--task-bg); font-weight: bold; }
+
+        details { border: 1px solid var(--border); padding: 15px; margin-top: 10px; background-color: var(--white); }
+        summary { font-weight: bold; cursor: pointer; color: var(--text); outline: none; font-size: 14px; }
+        summary:hover { color: var(--accent); }
+
+        .teacher-controls { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+        .toggle-btn {
+            padding: 8px 12px; background-color: var(--white); color: var(--text);
+            border: 1px solid var(--accent); cursor: pointer; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s;
         }
+        .toggle-btn:hover { background-color: var(--accent); color: #fff; }
+        .toggle-btn.active { background-color: var(--accent); color: #fff; }
+
+        .teacher-student-answers {
+            margin-top: 5px; margin-bottom: 15px; padding: 10px;
+            background-color: var(--white); border: 1px solid var(--border); font-size: 13px;
+        }
+        .teacher-student-answers ul { margin: 0; padding-left: 20px; }
+        .teacher-student-answers li { margin-bottom: 5px; }
+        .teacher-student-answers .time { color: #777; font-size: 11px; margin-left: 5px; }
         
-        .tire-image-container {
-            text-align: center;
-            margin: 20px 0;
-            padding: 15px;
-            border: 1px solid var(--border);
-            background-color: var(--white);
+        .math-block { text-align: center; margin: 15px 0; font-family: "Times New Roman", Times, serif; font-size: 16px; font-style: italic; color: var(--text); }
+        .math-text { font-family: "Times New Roman", Times, serif; font-size: 15px; color: var(--text); }
+        .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 5px; }
+        .frac .num { display: block; border-bottom: 1px solid var(--text); padding: 0 5px; }
+        .frac .den { display: block; padding: 0 5px; }
+
+        .solution-answer {
+            background-color: var(--task-bg); padding: 10px;
+            border-left: 3px solid var(--accent); font-weight: bold;
+            margin-top: 15px; border: 1px solid var(--border); color: var(--text);
         }
+
+        .teacher-graph-container { margin: 15px 0; border: 1px solid var(--border); padding: 10px; display: inline-block; background-color: var(--white); }
+        .tire-image-container { text-align: center; margin: 20px 0; padding: 15px; border: 1px solid var(--border); background-color: var(--white); }
+        .stmt-list { list-style-type: none; padding-left: 0; }
+        .stmt-list li { margin-bottom: 10px; }
+        .teacher-solution-block { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed var(--border); }
+        .teacher-solution-block:last-child { border-bottom: none; }
+        .teacher-solution-block h5 { margin: 0 0 10px 0; font-size: 15px; color: var(--text); }
+        .teacher-solution-block ul { margin: 5px 0; padding-left: 20px; color: var(--text); }
         
-        .stmt-list {
-            list-style-type: none;
-            padding-left: 0;
-        }
-        .stmt-list li {
-            margin-bottom: 10px;
-        }
-        .teacher-solution-block {
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed var(--border);
-        }
-        .teacher-solution-block:last-child {
-            border-bottom: none;
-        }
-        .teacher-solution-block h5 {
-            margin: 0 0 10px 0;
-            font-size: 15px;
-            color: var(--text);
-        }
-        .teacher-solution-block ul {
-            margin: 5px 0;
-            padding-left: 20px;
-            color: var(--text);
-        }
+        .task-math { font-family: "Times New Roman", Times, serif; font-size: 16px; font-style: italic; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Навигация -->
     <div class="tabs">
         <button class="tab-btn active" onclick="openTab('welder')">Для Сварщика</button>
         <button class="tab-btn" onclick="openTab('physgum')">Для Физгума</button>
@@ -520,185 +359,122 @@
                 <div class="sidebar" id="welder-sidebar">
                     <button id="w-side-btn-1" class="sidebar-item active" onclick="switchBlock('w', '1')">Задание 1</button>
                     <button id="w-side-btn-2" class="sidebar-item" onclick="switchBlock('w', '2')">Задание 2</button>
+                    <button id="w-side-btn-3" class="sidebar-item" onclick="switchBlock('w', '3')">Задание 3</button>
                 </div>
 
                 <div class="main-content">
                     <!-- БЛОК 1 -->
                     <div id="w-block1" class="block-content active">
                         <h2>Задание 1. Базовая подготовка к ОГЭ (Сварщик)</h2>
-                        
                         <h3>Геометрия (№16)</h3>
                         <div class="task-block">
                             <div class="task-title">Задача 1</div>
                             <p>На отрезке AB выбрана точка C так, что AC = 9 и BC = 7. Построена окружность с центром A, проходящая через C. Найдите длину отрезка касательной, проведённой из точки B к этой окружности.</p>
-                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-                                <circle cx="80" cy="90" r="40" stroke="#C8A2C8" stroke-width="2" fill="none"/>
-                                <line x1="80" y1="90" x2="220" y2="90" stroke="#E0D8CD" stroke-width="1.5" stroke-dasharray="4"/>
-                                <circle cx="80" cy="90" r="3" fill="#C8A2C8"/>
-                                <text x="65" y="85" font-size="14" fill="#333" font-weight="bold">A</text>
-                                <circle cx="220" cy="90" r="3" fill="#333"/>
-                                <text x="225" y="85" font-size="14" fill="#333" font-weight="bold">B</text>
-                                <circle cx="120" cy="90" r="3" fill="#333"/>
-                                <text x="115" y="85" font-size="14" fill="#333" font-weight="bold">C</text>
-                                <line x1="220" y1="90" x2="168" y2="40" stroke="#C8A2C8" stroke-width="2"/>
-                                <circle cx="168" cy="40" r="3" fill="#C8A2C8"/>
-                                <text x="160" y="35" font-size="14" fill="#C8A2C8" font-weight="bold">K</text>
-                                <line x1="80" y1="90" x2="168" y2="40" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="3"/>
-                                <text x="110" y="70" font-size="12" fill="#C8A2C8">R</text>
-                            </svg>
                             <div id="ans-w1" class="answer-box"><b>Ответ:</b> 12</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w1">
                                 <input type="text" id="input-w1" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w1" class="icon-btn" onclick="saveStudentAnswer('w1')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w1" class="icon-btn" onclick="editStudentAnswer('w1')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w1" class="icon-btn" onclick="saveStudentAnswer('w1')">✓</button>
+                                <button id="edit-btn-w1" class="icon-btn" onclick="editStudentAnswer('w1')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w1">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 2</div>
                             <p>Хорды AC и BD окружности пересекаются в точке P, BP = 20, CP = 30, DP = 24. Найдите AP.</p>
-                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-                                <circle cx="150" cy="90" r="70" stroke="#C8A2C8" stroke-width="2" fill="none"/>
-                                <line x1="80" y1="40" x2="220" y2="140" stroke="#E0D8CD" stroke-width="2"/>
-                                <line x1="80" y1="140" x2="220" y2="40" stroke="#E0D8CD" stroke-width="2"/>
-                                <circle cx="150" cy="90" r="3" fill="#C8A2C8"/>
-                                <text x="155" y="85" font-size="14" fill="#C8A2C8" font-weight="bold">P</text>
-                                <text x="65" y="35" font-size="14" fill="#333" font-weight="bold">A</text>
-                                <text x="225" y="150" font-size="14" fill="#333" font-weight="bold">C</text>
-                                <text x="65" y="155" font-size="14" fill="#333" font-weight="bold">B</text>
-                                <text x="225" y="35" font-size="14" fill="#333" font-weight="bold">D</text>
-                            </svg>
                             <div id="ans-w2" class="answer-box"><b>Ответ:</b> 16</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2">
                                 <input type="text" id="input-w2" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2" class="icon-btn" onclick="saveStudentAnswer('w2')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2" class="icon-btn" onclick="editStudentAnswer('w2')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2" class="icon-btn" onclick="saveStudentAnswer('w2')">✓</button>
+                                <button id="edit-btn-w2" class="icon-btn" onclick="editStudentAnswer('w2')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 3</div>
                             <p>Касательные в точках A и B к окружности с центром O пересекаются под углом 72°. Найдите угол ABO.</p>
-                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-                                <circle cx="150" cy="120" r="55" stroke="#C8A2C8" stroke-width="2" fill="none"/>
-                                <circle cx="150" cy="120" r="3" fill="#C8A2C8"/>
-                                <text x="145" y="115" font-size="14" fill="#C8A2C8" font-weight="bold">O</text>
-                                <circle cx="100" cy="70" r="3" fill="#333"/>
-                                <text x="90" y="65" font-size="14" fill="#333" font-weight="bold">A</text>
-                                <circle cx="200" cy="70" r="3" fill="#333"/>
-                                <text x="205" y="65" font-size="14" fill="#333" font-weight="bold">B</text>
-                                <line x1="100" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
-                                <line x1="200" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
-                                <line x1="100" y1="70" x2="200" y2="70" stroke="#E0D8CD" stroke-width="1.5" stroke-dasharray="4"/>
-                                <text x="140" y="15" font-size="14" fill="#C8A2C8" font-weight="bold">C</text>
-                                <line x1="150" y1="120" x2="200" y2="70" stroke="#E0D8CD" stroke-width="1.5" stroke-dasharray="2"/>
-                                <line x1="150" y1="120" x2="100" y2="70" stroke="#E0D8CD" stroke-width="1.5" stroke-dasharray="2"/>
-                            </svg>
                             <div id="ans-w3" class="answer-box"><b>Ответ:</b> 36°</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w3">
                                 <input type="text" id="input-w3" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w3" class="icon-btn" onclick="saveStudentAnswer('w3')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w3" class="icon-btn" onclick="editStudentAnswer('w3')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w3" class="icon-btn" onclick="saveStudentAnswer('w3')">✓</button>
+                                <button id="edit-btn-w3" class="icon-btn" onclick="editStudentAnswer('w3')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w3">Лимит попыток исчерпан.</div>
                         </div>
 
                         <h3>Практическая геометрия (№17)</h3>
-                        
                         <div class="task-block">
                             <div class="task-title">Задача 1</div>
                             <p>На клетчатой бумаге с размером клетки 1×1 изображена трапеция. Найдите её площадь.</p>
-                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                                <defs>
-                                    <pattern id="grid-crisp" width="20" height="20" patternUnits="userSpaceOnUse">
-                                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E0E0E0" stroke-width="1"/>
-                                    </pattern>
-                                </defs>
-                                <rect width="300" height="180" fill="url(#grid-crisp)" />
-                                <polygon points="60,140 100,60 220,60 240,140" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
-                                <text x="50" y="155" font-size="14" fill="#333" font-weight="bold">A</text>
-                                <text x="90" y="50" font-size="14" fill="#333" font-weight="bold">B</text>
-                                <text x="225" y="50" font-size="14" fill="#333" font-weight="bold">C</text>
-                                <text x="245" y="155" font-size="14" fill="#333" font-weight="bold">D</text>
-                            </svg>
                             <div id="ans-w4" class="answer-box"><b>Ответ:</b> 40</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w4">
                                 <input type="text" id="input-w4" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w4" class="icon-btn" onclick="saveStudentAnswer('w4')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w4" class="icon-btn" onclick="editStudentAnswer('w4')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w4" class="icon-btn" onclick="saveStudentAnswer('w4')">✓</button>
+                                <button id="edit-btn-w4" class="icon-btn" onclick="editStudentAnswer('w4')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w4">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 2</div>
                             <p>На клетчатой бумаге с размером клетки 1×1 изображён ромб. Найдите длину его большей диагонали.</p>
-                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                                <rect width="300" height="180" fill="url(#grid-crisp)" />
-                                <polygon points="150,40 220,90 150,140 80,90" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
-                                <line x1="80" y1="90" x2="220" y2="90" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
-                                <line x1="150" y1="40" x2="150" y2="140" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
-                            </svg>
                             <div id="ans-w5" class="answer-box"><b>Ответ:</b> 12</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w5">
                                 <input type="text" id="input-w5" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w5" class="icon-btn" onclick="saveStudentAnswer('w5')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w5" class="icon-btn" onclick="editStudentAnswer('w5')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w5" class="icon-btn" onclick="saveStudentAnswer('w5')">✓</button>
+                                <button id="edit-btn-w5" class="icon-btn" onclick="editStudentAnswer('w5')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w5">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 3</div>
                             <p>Найдите площадь параллелограмма, изображённого на клетчатой бумаге с размером клетки 1×1.</p>
-                            <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                                <rect width="300" height="180" fill="url(#grid-crisp)" />
-                                <polygon points="80,120 140,60 240,60 180,120" fill="rgba(200, 162, 200, 0.15)" stroke="#C8A2C8" stroke-width="2"/>
-                                <line x1="140" y1="60" x2="140" y2="120" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
-                            </svg>
                             <div id="ans-w6" class="answer-box"><b>Ответ:</b> 40</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w6">
                                 <input type="text" id="input-w6" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w6" class="icon-btn" onclick="saveStudentAnswer('w6')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w6" class="icon-btn" onclick="editStudentAnswer('w6')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w6" class="icon-btn" onclick="saveStudentAnswer('w6')">✓</button>
+                                <button id="edit-btn-w6" class="icon-btn" onclick="editStudentAnswer('w6')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w6">Лимит попыток исчерпан.</div>
                         </div>
 
                         <h3>Арифметика</h3>
-                        
                         <div class="task-block">
                             <div class="task-title">Пример 1</div>
                             <p>Найдите значение выражения: (2,5 × 3,4 − 1,2) : 0,4</p>
                             <div id="ans-wa1" class="answer-box"><b>Ответ:</b> 18,25</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-wa1">
                                 <input type="text" id="input-wa1" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-wa1" class="icon-btn" onclick="saveStudentAnswer('wa1')" title="Сохранить">✓</button>
-                                <button id="edit-btn-wa1" class="icon-btn" onclick="editStudentAnswer('wa1')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-wa1" class="icon-btn" onclick="saveStudentAnswer('wa1')">✓</button>
+                                <button id="edit-btn-wa1" class="icon-btn" onclick="editStudentAnswer('wa1')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-wa1">Лимит попыток исчерпан.</div>
                         </div>
                         <div class="task-block">
                             <div class="task-title">Пример 2</div>
                             <p>Найдите значение выражения: 3/4 + 5/6 × 3/10 − 1/2</p>
                             <div id="ans-wa2" class="answer-box"><b>Ответ:</b> 0,5</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-wa2">
                                 <input type="text" id="input-wa2" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-wa2" class="icon-btn" onclick="saveStudentAnswer('wa2')" title="Сохранить">✓</button>
-                                <button id="edit-btn-wa2" class="icon-btn" onclick="editStudentAnswer('wa2')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-wa2" class="icon-btn" onclick="saveStudentAnswer('wa2')">✓</button>
+                                <button id="edit-btn-wa2" class="icon-btn" onclick="editStudentAnswer('wa2')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-wa2">Лимит попыток исчерпан.</div>
                         </div>
                         <div class="task-block">
                             <div class="task-title">Пример 3</div>
                             <p>Найдите значение выражения: (−3)² − 4 × 2 + (−5)³ : 25</p>
                             <div id="ans-wa3" class="answer-box"><b>Ответ:</b> -4</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-wa3">
                                 <input type="text" id="input-wa3" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-wa3" class="icon-btn" onclick="saveStudentAnswer('wa3')" title="Сохранить">✓</button>
-                                <button id="edit-btn-wa3" class="icon-btn" onclick="editStudentAnswer('wa3')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-wa3" class="icon-btn" onclick="saveStudentAnswer('wa3')">✓</button>
+                                <button id="edit-btn-wa3" class="icon-btn" onclick="editStudentAnswer('wa3')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-wa3">Лимит попыток исчерпан.</div>
                         </div>
                     </div>
 
                     <!-- БЛОК 2: ЗАДАНИЕ 2 -->
                     <div id="w-block2" class="block-content">
                         <h2>Задание 2. Анализ геометрических высказываний (№19)</h2>
-                        
                         <div class="task-block">
                             <div class="task-title">Задача 1</div>
                             <p>Какое из следующих утверждений является истинным высказыванием?</p>
@@ -707,15 +483,14 @@
                                 <li>2) Площадь ромба равна произведению его стороны на высоту, проведённую к этой стороне.</li>
                                 <li>3) Касательная к окружности параллельна радиусу, проведённому в точку касания.</li>
                             </ol>
-                            <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-1" class="answer-box"><b>Ответ:</b> 2</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-1">
                                 <input type="text" id="input-w2-1" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-1" class="icon-btn" onclick="saveStudentAnswer('w2-1')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-1" class="icon-btn" onclick="editStudentAnswer('w2-1')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-1" class="icon-btn" onclick="saveStudentAnswer('w2-1')">✓</button>
+                                <button id="edit-btn-w2-1" class="icon-btn" onclick="editStudentAnswer('w2-1')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-1">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 2</div>
                             <p>Какое из следующих утверждений является истинным высказыванием?</p>
@@ -724,15 +499,14 @@
                                 <li>2) Диагональ трапеции делит её на два равных треугольника.</li>
                                 <li>3) Если две стороны одного треугольника соответственно равны двум сторонам другого треугольника, то такие треугольники равны.</li>
                             </ol>
-                            <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-2" class="answer-box"><b>Ответ:</b> 1</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-2">
                                 <input type="text" id="input-w2-2" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-2" class="icon-btn" onclick="saveStudentAnswer('w2-2')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-2" class="icon-btn" onclick="editStudentAnswer('w2-2')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-2" class="icon-btn" onclick="saveStudentAnswer('w2-2')">✓</button>
+                                <button id="edit-btn-w2-2" class="icon-btn" onclick="editStudentAnswer('w2-2')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-2">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 3</div>
                             <p>Какое из следующих утверждений является истинным высказыванием?</p>
@@ -741,15 +515,14 @@
                                 <li>2) Тангенс любого острого угла меньше единицы.</li>
                                 <li>3) Сумма углов любого треугольника равна 360 градусам.</li>
                             </ol>
-                            <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-3" class="answer-box"><b>Ответ:</b> 1</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-3">
                                 <input type="text" id="input-w2-3" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-3" class="icon-btn" onclick="saveStudentAnswer('w2-3')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-3" class="icon-btn" onclick="editStudentAnswer('w2-3')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-3" class="icon-btn" onclick="saveStudentAnswer('w2-3')">✓</button>
+                                <button id="edit-btn-w2-3" class="icon-btn" onclick="editStudentAnswer('w2-3')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-3">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 4</div>
                             <p>Какое из следующих утверждений является истинным высказыванием?</p>
@@ -758,15 +531,14 @@
                                 <li>2) Средняя линия трапеции равна сумме её оснований.</li>
                                 <li>3) В любой четырёхугольник можно вписать окружность.</li>
                             </ol>
-                            <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-4" class="answer-box"><b>Ответ:</b> 1</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-4">
                                 <input type="text" id="input-w2-4" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-4" class="icon-btn" onclick="saveStudentAnswer('w2-4')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-4" class="icon-btn" onclick="editStudentAnswer('w2-4')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-4" class="icon-btn" onclick="saveStudentAnswer('w2-4')">✓</button>
+                                <button id="edit-btn-w2-4" class="icon-btn" onclick="editStudentAnswer('w2-4')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-4">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 5</div>
                             <p>Какое из следующих утверждений является истинным высказыванием?</p>
@@ -775,15 +547,14 @@
                                 <li>2) В параллелограмме есть два равных угла.</li>
                                 <li>3) Боковые стороны любой трапеции равны.</li>
                             </ol>
-                            <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-5" class="answer-box"><b>Ответ:</b> 2</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-5">
                                 <input type="text" id="input-w2-5" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-5" class="icon-btn" onclick="saveStudentAnswer('w2-5')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-5" class="icon-btn" onclick="editStudentAnswer('w2-5')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-5" class="icon-btn" onclick="saveStudentAnswer('w2-5')">✓</button>
+                                <button id="edit-btn-w2-5" class="icon-btn" onclick="editStudentAnswer('w2-5')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-5">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 6</div>
                             <p>Какое из следующих утверждений является истинным высказыванием?</p>
@@ -792,15 +563,14 @@
                                 <li>2) Если стороны одного четырёхугольника соответственно равны сторонам другого четырёхугольника, то такие четырёхугольники равны.</li>
                                 <li>3) Через любую точку, лежащую вне окружности, можно провести две касательные к этой окружности.</li>
                             </ol>
-                            <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-6" class="answer-box"><b>Ответ:</b> 3</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-6">
                                 <input type="text" id="input-w2-6" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-6" class="icon-btn" onclick="saveStudentAnswer('w2-6')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-6" class="icon-btn" onclick="editStudentAnswer('w2-6')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-6" class="icon-btn" onclick="saveStudentAnswer('w2-6')">✓</button>
+                                <button id="edit-btn-w2-6" class="icon-btn" onclick="editStudentAnswer('w2-6')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-6">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 7</div>
                             <p>Какие из следующих утверждений являются истинными высказываниями?</p>
@@ -809,15 +579,14 @@
                                 <li>2) Если диагонали параллелограмма равны, то этот параллелограмм является ромбом.</li>
                                 <li>3) Расстояние от точки, лежащей на окружности, до центра окружности равно радиусу.</li>
                             </ol>
-                            <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
                             <div id="ans-w2-7" class="answer-box"><b>Ответ:</b> 13</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-7">
                                 <input type="text" id="input-w2-7" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-7" class="icon-btn" onclick="saveStudentAnswer('w2-7')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-7" class="icon-btn" onclick="editStudentAnswer('w2-7')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-7" class="icon-btn" onclick="saveStudentAnswer('w2-7')">✓</button>
+                                <button id="edit-btn-w2-7" class="icon-btn" onclick="editStudentAnswer('w2-7')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-7">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 8</div>
                             <p>Какие из следующих утверждений являются истинными высказываниями?</p>
@@ -826,15 +595,14 @@
                                 <li>2) Вертикальные углы равны.</li>
                                 <li>3) Любая биссектриса равнобедренного треугольника является его медианой.</li>
                             </ol>
-                            <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
                             <div id="ans-w2-8" class="answer-box"><b>Ответ:</b> 12</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-8">
                                 <input type="text" id="input-w2-8" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-8" class="icon-btn" onclick="saveStudentAnswer('w2-8')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-8" class="icon-btn" onclick="editStudentAnswer('w2-8')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-8" class="icon-btn" onclick="saveStudentAnswer('w2-8')">✓</button>
+                                <button id="edit-btn-w2-8" class="icon-btn" onclick="editStudentAnswer('w2-8')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-8">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 9</div>
                             <p>Какие из следующих утверждений являются истинными высказываниями?</p>
@@ -843,15 +611,14 @@
                                 <li>2) В любом прямоугольнике диагонали взаимно перпендикулярны.</li>
                                 <li>3) Для точки, лежащей на окружности, расстояние до центра окружности равно радиусу.</li>
                             </ol>
-                            <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
                             <div id="ans-w2-9" class="answer-box"><b>Ответ:</b> 13</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-9">
                                 <input type="text" id="input-w2-9" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-9" class="icon-btn" onclick="saveStudentAnswer('w2-9')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-9" class="icon-btn" onclick="editStudentAnswer('w2-9')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-9" class="icon-btn" onclick="saveStudentAnswer('w2-9')">✓</button>
+                                <button id="edit-btn-w2-9" class="icon-btn" onclick="editStudentAnswer('w2-9')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-9">Лимит попыток исчерпан.</div>
                         </div>
-
                         <div class="task-block">
                             <div class="task-title">Задача 10</div>
                             <p>Какие из следующих утверждений являются истинными высказываниями?</p>
@@ -860,14 +627,20 @@
                                 <li>2) Существует квадрат, который не является ромбом.</li>
                                 <li>3) Сумма углов любого треугольника равна 180°.</li>
                             </ol>
-                            <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
                             <div id="ans-w2-10" class="answer-box"><b>Ответ:</b> 13</div>
-                            <div class="student-answer-container">
+                            <div class="student-answer-container" id="container-w2-10">
                                 <input type="text" id="input-w2-10" class="student-input" placeholder="Введите ответ...">
-                                <button id="save-btn-w2-10" class="icon-btn" onclick="saveStudentAnswer('w2-10')" title="Сохранить">✓</button>
-                                <button id="edit-btn-w2-10" class="icon-btn" onclick="editStudentAnswer('w2-10')" style="display: none;" title="Изменить">✎</button>
+                                <button id="save-btn-w2-10" class="icon-btn" onclick="saveStudentAnswer('w2-10')">✓</button>
+                                <button id="edit-btn-w2-10" class="icon-btn" onclick="editStudentAnswer('w2-10')" style="display: none;">✎</button>
                             </div>
+                            <div class="limit-warning" id="warn-w2-10">Лимит попыток исчерпан.</div>
                         </div>
+                    </div>
+
+                    <!-- БЛОК 3: ЗАДАНИЕ 3 (АРИФМЕТИКА) -->
+                    <div id="w-block3" class="block-content">
+                        <h2>Задание 3. Арифметика (Сварщик)</h2>
+                        <div id="w3-tasks-container"></div>
                     </div>
                 </div>
             </div>
@@ -890,22 +663,22 @@
             <div class="layout-wrapper">
                 <div class="sidebar" id="physgum-sidebar">
                     <button id="p-side-btn-1" class="sidebar-item active" onclick="switchBlock('p', '1')">Задание 1</button>
+                    <button id="p-side-btn-2" class="sidebar-item" onclick="switchBlock('p', '2')">Задание 2</button>
+                    <button id="p-side-btn-3" class="sidebar-item" onclick="switchBlock('p', '3')">Задание 3</button>
                 </div>
 
                 <div class="main-content">
+                    <!-- БЛОК 1: ШИНЫ -->
                     <div id="p-block1" class="block-content active">
-                        <h2>Продвинутая подготовка к ОГЭ (Физгум)</h2>
-                        
-                        <h3>Практические задачи (Шины)</h3>
-                        
+                        <h2>Задание 1. Практические задачи (Шины)</h2>
                         <div class="task-block">
                             <div class="task-title">Прочитайте текст и выполните задания 1–5</div>
                             <p>Автомобильное колесо, как правило, представляет собой металлический диск с установленной на него резиновой шиной. Диаметр диска совпадает с диаметром внутреннего отверстия в шине.</p>
                             <p>Для маркировки автомобильных шин применяется единая система обозначений. Например, <b>195/65 R15</b> (рис. 1). Первое число (195) обозначает ширину шины в миллиметрах (параметр B на рисунке 2). Второе число (65) — процентное отношение высоты боковины (параметр H на рисунке 2) к ширине шины, то есть 100·H/B. Последующая буква обозначает тип конструкции шины. В данном примере буква R означает, что шина радиальная. За обозначением типа конструкции шины идёт число, указывающее диаметр диска колеса d в дюймах (в одном дюйме 25,4 мм).</p>
                             
                             <div class="tire-image-container">
+                                <!-- SVG схемы шины -->
                                 <svg width="650" height="250" viewBox="0 0 650 250" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-                                    <!-- РИС. 1 -->
                                     <g transform="translate(20, 10)">
                                         <path d="M 20 180 A 110 110 0 0 1 240 180 L 220 180 A 90 90 0 0 0 40 180 Z" fill="#333"/>
                                         <path d="M 60 180 A 70 70 0 0 1 200 180 L 190 180 A 60 60 0 0 0 70 180 Z" fill="#E0D8CD"/>
@@ -918,48 +691,37 @@
                                         </text>
                                         <text x="130" y="220" font-family="Arial, sans-serif" font-size="14" fill="#333" text-anchor="middle">Рис. 1</text>
                                     </g>
-
-                                    <!-- РИС. 2 -->
                                     <g transform="translate(320, 10)">
                                         <line x1="20" y1="30" x2="20" y2="190" stroke="#333" stroke-width="1.5"/>
                                         <line x1="15" y1="30" x2="25" y2="30" stroke="#333" stroke-width="1.5"/>
                                         <line x1="15" y1="190" x2="25" y2="190" stroke="#333" stroke-width="1.5"/>
                                         <text x="5" y="115" font-family="Arial, sans-serif" font-size="14" fill="#333">D</text>
-
                                         <line x1="50" y1="50" x2="50" y2="170" stroke="#333" stroke-width="1.5"/>
                                         <line x1="45" y1="50" x2="55" y2="50" stroke="#333" stroke-width="1.5"/>
                                         <line x1="45" y1="170" x2="55" y2="170" stroke="#333" stroke-width="1.5"/>
                                         <text x="35" y="115" font-family="Arial, sans-serif" font-size="14" fill="#333">d</text>
-
                                         <line x1="80" y1="30" x2="80" y2="50" stroke="#333" stroke-width="1.5"/>
                                         <line x1="75" y1="30" x2="85" y2="30" stroke="#333" stroke-width="1.5"/>
                                         <line x1="75" y1="50" x2="85" y2="50" stroke="#333" stroke-width="1.5"/>
                                         <text x="90" y="45" font-family="Arial, sans-serif" font-size="14" fill="#333">H</text>
-
                                         <line x1="80" y1="170" x2="80" y2="190" stroke="#333" stroke-width="1.5"/>
                                         <line x1="75" y1="170" x2="85" y2="170" stroke="#333" stroke-width="1.5"/>
                                         <line x1="75" y1="190" x2="85" y2="190" stroke="#333" stroke-width="1.5"/>
                                         <text x="90" y="185" font-family="Arial, sans-serif" font-size="14" fill="#333">H</text>
-
                                         <rect x="120" y="30" width="40" height="160" rx="2" fill="#333"/>
                                         <rect x="135" y="50" width="10" height="120" fill="#E0D8CD"/>
                                         <path d="M 120 40 L 160 40 M 120 60 L 160 60 M 120 80 L 160 80 M 120 100 L 160 100 M 120 120 L 160 120 M 120 140 L 160 140 M 120 160 L 160 160 M 120 180 L 160 180" stroke="#555" stroke-width="2"/>
-
                                         <ellipse cx="210" cy="110" rx="20" ry="80" fill="#E0D8CD" stroke="#777" stroke-width="2"/>
                                         <ellipse cx="210" cy="110" rx="15" ry="60" fill="#F9F9F9" stroke="#E0D8CD" stroke-width="1"/>
-                                        
                                         <circle cx="210" cy="110" r="8" fill="#777"/>
                                         <circle cx="210" cy="70" r="4" fill="#777"/>
                                         <circle cx="210" cy="150" r="4" fill="#777"/>
-                                        
                                         <line x1="160" y1="30" x2="200" y2="30" stroke="#E0D8CD" stroke-width="1" stroke-dasharray="3"/>
                                         <line x1="160" y1="190" x2="200" y2="190" stroke="#E0D8CD" stroke-width="1" stroke-dasharray="3"/>
-
                                         <line x1="120" y1="210" x2="160" y2="210" stroke="#333" stroke-width="1.5"/>
                                         <line x1="120" y1="205" x2="120" y2="215" stroke="#333" stroke-width="1.5"/>
                                         <line x1="160" y1="205" x2="160" y2="215" stroke="#333" stroke-width="1.5"/>
                                         <text x="135" y="230" font-family="Arial, sans-serif" font-size="14" fill="#333">B</text>
-
                                         <text x="130" y="220" font-family="Arial, sans-serif" font-size="14" fill="#333" text-anchor="middle" transform="translate(0, 10)">Рис. 2</text>
                                     </g>
                                 </svg>
@@ -968,36 +730,11 @@
                             <p><b>Завод производит внедорожники определённой модели и устанавливает на них колёса с шинами маркировки 215/65 R16.</b></p>
                             <p>В таблице показаны разрешённые размеры шин.</p>
                             <table>
-                                <tr>
-                                    <th>Ширина шины (мм)</th>
-                                    <th>Диаметр диска (дюймы)</th>
-                                    <th></th>
-                                    <th></th>
-                                </tr>
-                                <tr>
-                                    <td></td>
-                                    <td><b>16</b></td>
-                                    <td><b>17</b></td>
-                                    <td><b>18</b></td>
-                                </tr>
-                                <tr>
-                                    <td><b>215</b></td>
-                                    <td>215/65</td>
-                                    <td>215/60</td>
-                                    <td>—</td>
-                                </tr>
-                                <tr>
-                                    <td><b>225</b></td>
-                                    <td>225/65; 225/60</td>
-                                    <td>225/55</td>
-                                    <td>—</td>
-                                </tr>
-                                <tr>
-                                    <td><b>235</b></td>
-                                    <td>235/60</td>
-                                    <td>235/55; 235/50</td>
-                                    <td>235/50</td>
-                                </tr>
+                                <tr><th>Ширина шины (мм)</th><th>Диаметр диска (дюймы)</th><th></th><th></th></tr>
+                                <tr><td></td><td><b>16</b></td><td><b>17</b></td><td><b>18</b></td></tr>
+                                <tr><td><b>215</b></td><td>215/65</td><td>215/60</td><td>—</td></tr>
+                                <tr><td><b>225</b></td><td>225/65; 225/60</td><td>225/55</td><td>—</td></tr>
+                                <tr><td><b>235</b></td><td>235/60</td><td>235/55; 235/50</td><td>235/50</td></tr>
                             </table>
 
                             <div style="margin-top: 20px;">
@@ -1005,71 +742,86 @@
                                     <div class="task-title">Задание 1</div>
                                     <p>Шины какой наибольшей ширины можно устанавливать на автомобиль, если диаметр диска равен 17 дюймам? Ответ дайте в миллиметрах.</p>
                                     <div id="ans-p1" class="answer-box"><b>Ответ:</b> 235</div>
-                                    <div class="student-answer-container">
+                                    <div class="student-answer-container" id="container-p1">
                                         <input type="text" id="input-p1" class="student-input" placeholder="Введите ответ...">
-                                        <button id="save-btn-p1" class="icon-btn" onclick="saveStudentAnswer('p1')" title="Сохранить">✓</button>
-                                        <button id="edit-btn-p1" class="icon-btn" onclick="editStudentAnswer('p1')" style="display: none;" title="Изменить">✎</button>
+                                        <button id="save-btn-p1" class="icon-btn" onclick="saveStudentAnswer('p1')">✓</button>
+                                        <button id="edit-btn-p1" class="icon-btn" onclick="editStudentAnswer('p1')" style="display: none;">✎</button>
                                     </div>
+                                    <div class="limit-warning" id="warn-p1">Лимит попыток исчерпан.</div>
                                 </div>
                                 <div class="task-block" style="margin-bottom: 10px;">
                                     <div class="task-title">Задание 2</div>
                                     <p>На сколько миллиметров радиус колеса с шиной маркировки 215/55 R17 меньше, чем радиус колеса с шиной маркировки 275/50 R17?</p>
                                     <div id="ans-p2" class="answer-box"><b>Ответ:</b> 19,25</div>
-                                    <div class="student-answer-container">
+                                    <div class="student-answer-container" id="container-p2">
                                         <input type="text" id="input-p2" class="student-input" placeholder="Введите ответ...">
-                                        <button id="save-btn-p2" class="icon-btn" onclick="saveStudentAnswer('p2')" title="Сохранить">✓</button>
-                                        <button id="edit-btn-p2" class="icon-btn" onclick="editStudentAnswer('p2')" style="display: none;" title="Изменить">✎</button>
+                                        <button id="save-btn-p2" class="icon-btn" onclick="saveStudentAnswer('p2')">✓</button>
+                                        <button id="edit-btn-p2" class="icon-btn" onclick="editStudentAnswer('p2')" style="display: none;">✎</button>
                                     </div>
+                                    <div class="limit-warning" id="warn-p2">Лимит попыток исчерпан.</div>
                                 </div>
                                 <div class="task-block" style="margin-bottom: 10px;">
                                     <div class="task-title">Задание 3</div>
                                     <p>На сколько миллиметров увеличится диаметр колеса, если заменить колёса, установленные на заводе, колёсами с шинами маркировки 235/50 R18?</p>
                                     <div id="ans-p3" class="answer-box"><b>Ответ:</b> 6,3</div>
-                                    <div class="student-answer-container">
+                                    <div class="student-answer-container" id="container-p3">
                                         <input type="text" id="input-p3" class="student-input" placeholder="Введите ответ...">
-                                        <button id="save-btn-p3" class="icon-btn" onclick="saveStudentAnswer('p3')" title="Сохранить">✓</button>
-                                        <button id="edit-btn-p3" class="icon-btn" onclick="editStudentAnswer('p3')" style="display: none;" title="Изменить">✎</button>
+                                        <button id="save-btn-p3" class="icon-btn" onclick="saveStudentAnswer('p3')">✓</button>
+                                        <button id="edit-btn-p3" class="icon-btn" onclick="editStudentAnswer('p3')" style="display: none;">✎</button>
                                     </div>
+                                    <div class="limit-warning" id="warn-p3">Лимит попыток исчерпан.</div>
                                 </div>
                                 <div class="task-block" style="margin-bottom: 10px;">
                                     <div class="task-title">Задание 4</div>
                                     <p>Найдите диаметр колеса автомобиля, выходящего с завода. Ответ дайте в миллиметрах.</p>
                                     <div id="ans-p4" class="answer-box"><b>Ответ:</b> 685,9</div>
-                                    <div class="student-answer-container">
+                                    <div class="student-answer-container" id="container-p4">
                                         <input type="text" id="input-p4" class="student-input" placeholder="Введите ответ...">
-                                        <button id="save-btn-p4" class="icon-btn" onclick="saveStudentAnswer('p4')" title="Сохранить">✓</button>
-                                        <button id="edit-btn-p4" class="icon-btn" onclick="editStudentAnswer('p4')" style="display: none;" title="Изменить">✎</button>
+                                        <button id="save-btn-p4" class="icon-btn" onclick="saveStudentAnswer('p4')">✓</button>
+                                        <button id="edit-btn-p4" class="icon-btn" onclick="editStudentAnswer('p4')" style="display: none;">✎</button>
                                     </div>
+                                    <div class="limit-warning" id="warn-p4">Лимит попыток исчерпан.</div>
                                 </div>
                                 <div class="task-block">
                                     <div class="task-title">Задание 5</div>
                                     <p>На сколько процентов увеличится пробег автомобиля при одном обороте колеса, если заменить колёса, установленные на заводе, колёсами с шинами маркировки 225/65 R17? Результат округлите до десятых.</p>
                                     <div id="ans-p5" class="answer-box"><b>Ответ:</b> 5,6</div>
-                                    <div class="student-answer-container">
+                                    <div class="student-answer-container" id="container-p5">
                                         <input type="text" id="input-p5" class="student-input" placeholder="Введите ответ...">
-                                        <button id="save-btn-p5" class="icon-btn" onclick="saveStudentAnswer('p5')" title="Сохранить">✓</button>
-                                        <button id="edit-btn-p5" class="icon-btn" onclick="editStudentAnswer('p5')" style="display: none;" title="Изменить">✎</button>
+                                        <button id="save-btn-p5" class="icon-btn" onclick="saveStudentAnswer('p5')">✓</button>
+                                        <button id="edit-btn-p5" class="icon-btn" onclick="editStudentAnswer('p5')" style="display: none;">✎</button>
                                     </div>
+                                    <div class="limit-warning" id="warn-p5">Лимит попыток исчерпан.</div>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <h3>Графики функции (№22)</h3>
+                    <!-- БЛОК 2: ЗАДАНИЕ 2 (ТЕОРИЯ) -->
+                    <div id="p-block2" class="block-content">
+                        <h2>Задание 2. Геометрические высказывания (№19)</h2>
+                        <div id="p2-tasks-container"></div>
+                    </div>
+
+                    <!-- БЛОК 3: ЗАДАНИЕ 3 (АРИФМЕТИКА + ГРАФИК) -->
+                    <div id="p-block3" class="block-content">
+                        <h2>Задание 3. Вычисления и Графики</h2>
+                        <h3>Арифметика</h3>
+                        <div id="p3-arith-container"></div>
                         
+                        <h3>Графики (№22)</h3>
                         <div class="task-block">
                             <div class="task-title">Задача 1</div>
                             <p>Постройте график функции <br>
-                            <b>y = ((x² − 4)(x + 3)) / (x + 2)</b><br>
+                            <b>y = ((x² − 4)(x − 1)) / (x + 2)</b><br>
                             и определите, при каких значениях k прямая y = kx имеет с графиком ровно одну общую точку.</p>
-                            <p style="font-size: 13px; color: #777; font-style: italic; margin-top: 10px;">* Решение этой задачи запишите в тетради для проверки на уроке.</p>
-                        </div>
-                        
-                        <div class="task-block">
-                            <div class="task-title">Задача 2</div>
-                            <p>Постройте график функции <br>
-                            <b>y = ((x² − 1)(x − 2)) / (x + 1)</b><br>
-                            и определите, при каких значениях k прямая y = kx имеет с графиком ровно одну общую точку.</p>
-                            <p style="font-size: 13px; color: #777; font-style: italic; margin-top: 10px;">* Решение этой задачи запишите в тетради для проверки на уроке.</p>
+                            <div id="ans-pg3" class="answer-box"><b>Ответ:</b> k = -1/3; k = -3</div>
+                            <div class="student-answer-container" id="container-pg3">
+                                <input type="text" id="input-pg3" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-pg3" class="icon-btn" onclick="saveStudentAnswer('pg3')">✓</button>
+                                <button id="edit-btn-pg3" class="icon-btn" onclick="editStudentAnswer('pg3')" style="display: none;">✎</button>
+                            </div>
+                            <div class="limit-warning" id="warn-pg3">Лимит попыток исчерпан.</div>
                         </div>
                     </div>
                 </div>
@@ -1094,7 +846,10 @@
                 <div class="sidebar" id="teacher-sidebar">
                     <button id="t-side-btn-w1" class="sidebar-item active" onclick="switchBlock('t', 'w1')">Сварщик: Задание 1</button>
                     <button id="t-side-btn-w2" class="sidebar-item" onclick="switchBlock('t', 'w2')">Сварщик: Задание 2</button>
+                    <button id="t-side-btn-w3" class="sidebar-item" onclick="switchBlock('t', 'w3')">Сварщик: Задание 3</button>
                     <button id="t-side-btn-p1" class="sidebar-item" onclick="switchBlock('t', 'p1')">Физгум: Задание 1</button>
+                    <button id="t-side-btn-p2" class="sidebar-item" onclick="switchBlock('t', 'p2')">Физгум: Задание 2</button>
+                    <button id="t-side-btn-p3" class="sidebar-item" onclick="switchBlock('t', 'p3')">Физгум: Задание 3</button>
                 </div>
 
                 <div class="main-content">
@@ -1102,219 +857,67 @@
                     <!-- БЛОК УЧИТЕЛЯ: СВАРЩИК ЗАДАНИЕ 1 -->
                     <div id="t-blockw1" class="block-content active">
                         <h2>Сварщик - Задание 1</h2>
-                        
                         <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
                             <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
                             <div class="teacher-controls">
-                                <button class="toggle-btn" id="btn-w1" onclick="toggleAnswer('w1')">Задача 1 (Геом)</button>
-                                <button class="toggle-btn" id="btn-w2" onclick="toggleAnswer('w2')">Задача 2 (Геом)</button>
-                                <button class="toggle-btn" id="btn-w3" onclick="toggleAnswer('w3')">Задача 3 (Геом)</button>
-                                <button class="toggle-btn" id="btn-w4" onclick="toggleAnswer('w4')">Задача 4 (Практ)</button>
-                                <button class="toggle-btn" id="btn-w5" onclick="toggleAnswer('w5')">Задача 5 (Практ)</button>
-                                <button class="toggle-btn" id="btn-w6" onclick="toggleAnswer('w6')">Задача 6 (Практ)</button>
+                                <button class="toggle-btn" id="btn-w1" onclick="toggleAnswer('w1')">Задача 1</button>
+                                <button class="toggle-btn" id="btn-w2" onclick="toggleAnswer('w2')">Задача 2</button>
+                                <button class="toggle-btn" id="btn-w3" onclick="toggleAnswer('w3')">Задача 3</button>
+                                <button class="toggle-btn" id="btn-w4" onclick="toggleAnswer('w4')">Задача 4</button>
+                                <button class="toggle-btn" id="btn-w5" onclick="toggleAnswer('w5')">Задача 5</button>
+                                <button class="toggle-btn" id="btn-w6" onclick="toggleAnswer('w6')">Задача 6</button>
                                 <button class="toggle-btn" id="btn-wa1" onclick="toggleAnswer('wa1')">Арифм 1</button>
                                 <button class="toggle-btn" id="btn-wa2" onclick="toggleAnswer('wa2')">Арифм 2</button>
                                 <button class="toggle-btn" id="btn-wa3" onclick="toggleAnswer('wa3')">Арифм 3</button>
                             </div>
-
                             <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                                <div>
-                                    <b>Задача 1:</b> <div id="teacher-student-ans-w1" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 2:</b> <div id="teacher-student-ans-w2" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 3:</b> <div id="teacher-student-ans-w3" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 4:</b> <div id="teacher-student-ans-w4" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 5:</b> <div id="teacher-student-ans-w5" class="teacher-student-answers">Пока нет ответов.</div>
-                                </div>
-                                <div>
-                                    <b>Задача 6:</b> <div id="teacher-student-ans-w6" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Арифм 1:</b> <div id="teacher-student-ans-wa1" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Арифм 2:</b> <div id="teacher-student-ans-wa2" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Арифм 3:</b> <div id="teacher-student-ans-wa3" class="teacher-student-answers">Пока нет ответов.</div>
-                                </div>
-                            </div>
+                            <div id="teacher-history-w1"></div>
                         </div>
-
-                        <h3>Методические материалы и решения</h3>
-                        <details open>
-                            <summary>Разбор всех задач</summary>
-                            <p><b>Задача 1:</b> По теореме о касательной и секущей: AK² = AC · AB = 9 · (9 + 7) = 9 · 16 = 144. AK = 12.</p>
-                            <div class="solution-answer">Ответ: 12</div>
-
-                            <p style="margin-top: 20px;"><b>Задача 2:</b> По свойству пересекающихся хорд: AP · CP = BP · DP. AP · 30 = 20 · 24 => 30AP = 480 => AP = 16.</p>
-                            <div class="solution-answer">Ответ: 16</div>
-
-                            <p style="margin-top: 20px;"><b>Задача 3:</b> Касательные, проведённые из одной точки, равны, поэтому треугольник ABC — равнобедренный. Угол между касательными 72°, значит, углы при основании (180° − 72°) / 2 = 54°. Радиус OA перпендикулярен касательной AC, поэтому угол OAB = 90° − 54° = 36°. Треугольник AOB равнобедренный (OA=OB), значит, угол ABO = углу OAB = 36°.</p>
-                            <div class="solution-answer">Ответ: 36°</div>
-
-                            <p style="margin-top: 20px;"><b>Задача 4:</b> Основания трапеции равны 8 и 12, высота 4. Площадь = (8+12)/2 · 4 = 40.</p>
-                            <div class="solution-answer">Ответ: 40</div>
-
-                            <p style="margin-top: 20px;"><b>Задача 5:</b> Диагонали ромба идут по линиям сетки: большая диагональ 12 клеток, меньшая — 6. Большая диагональ = 12.</p>
-                            <div class="solution-answer">Ответ: 12</div>
-
-                            <p style="margin-top: 20px;"><b>Задача 6:</b> Основание параллелограмма 10, высота 4. Площадь = 10 · 4 = 40.</p>
-                            <div class="solution-answer">Ответ: 40</div>
-
-                            <p style="margin-top: 20px;"><b>Пример 1:</b> 2,5 · 3,4 = 8,5; 8,5 − 1,2 = 7,3; 7,3 : 0,4 = 18,25.</p>
-                            <div class="solution-answer">Ответ: 18,25</div>
-
-                            <p style="margin-top: 20px;"><b>Пример 2:</b> 5/6 · 3/10 = 1/4; 3/4 + 1/4 = 1; 1 − 1/2 = 0,5.</p>
-                            <div class="solution-answer">Ответ: 0,5</div>
-
-                            <p style="margin-top: 20px;"><b>Пример 3:</b> (-3)² = 9; 4·2 = 8; (-5)³ = -125; -125 : 25 = -5; 9 − 8 + (-5) = -4.</p>
-                            <div class="solution-answer">Ответ: -4</div>
+                        <h3>Решения</h3>
+                        <details><summary>Разбор</summary>
+                            <p><b>Задача 1:</b> AK² = AC · AB = 9 · 16 = 144. AK = 12.</p>
+                            <p><b>Задача 2:</b> AP · 30 = 20 · 24 => AP = 16.</p>
+                            <p><b>Задача 3:</b> (180° − 72°) / 2 = 54°. 90° − 54° = 36°.</p>
+                            <p><b>Задача 4:</b> (8+12)/2 · 4 = 40.</p>
+                            <p><b>Задача 5:</b> 12 клеток.</p>
+                            <p><b>Задача 6:</b> 10 · 4 = 40.</p>
+                            <p><b>Арифметика:</b> 18,25; 0,5; -4.</p>
                         </details>
                     </div>
 
                     <!-- БЛОК УЧИТЕЛЯ: СВАРЩИК ЗАДАНИЕ 2 -->
                     <div id="t-blockw2" class="block-content">
-                        <h2>Сварщик - Задание 2 (Геометрические высказывания)</h2>
-                        
+                        <h2>Сварщик - Задание 2 (Теория)</h2>
                         <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
                             <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
-                            <div class="teacher-controls">
-                                <button class="toggle-btn" id="btn-w2-1" onclick="toggleAnswer('w2-1')">Задача 1</button>
-                                <button class="toggle-btn" id="btn-w2-2" onclick="toggleAnswer('w2-2')">Задача 2</button>
-                                <button class="toggle-btn" id="btn-w2-3" onclick="toggleAnswer('w2-3')">Задача 3</button>
-                                <button class="toggle-btn" id="btn-w2-4" onclick="toggleAnswer('w2-4')">Задача 4</button>
-                                <button class="toggle-btn" id="btn-w2-5" onclick="toggleAnswer('w2-5')">Задача 5</button>
-                                <button class="toggle-btn" id="btn-w2-6" onclick="toggleAnswer('w2-6')">Задача 6</button>
-                                <button class="toggle-btn" id="btn-w2-7" onclick="toggleAnswer('w2-7')">Задача 7</button>
-                                <button class="toggle-btn" id="btn-w2-8" onclick="toggleAnswer('w2-8')">Задача 8</button>
-                                <button class="toggle-btn" id="btn-w2-9" onclick="toggleAnswer('w2-9')">Задача 9</button>
-                                <button class="toggle-btn" id="btn-w2-10" onclick="toggleAnswer('w2-10')">Задача 10</button>
-                            </div>
-
+                            <div class="teacher-controls" id="teacher-controls-w2"></div>
                             <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                                <div>
-                                    <b>Задача 1:</b> <div id="teacher-student-ans-w2-1" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 2:</b> <div id="teacher-student-ans-w2-2" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 3:</b> <div id="teacher-student-ans-w2-3" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 4:</b> <div id="teacher-student-ans-w2-4" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 5:</b> <div id="teacher-student-ans-w2-5" class="teacher-student-answers">Пока нет ответов.</div>
-                                </div>
-                                <div>
-                                    <b>Задача 6:</b> <div id="teacher-student-ans-w2-6" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 7:</b> <div id="teacher-student-ans-w2-7" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 8:</b> <div id="teacher-student-ans-w2-8" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 9:</b> <div id="teacher-student-ans-w2-9" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Задача 10:</b> <div id="teacher-student-ans-w2-10" class="teacher-student-answers">Пока нет ответов.</div>
-                                </div>
-                            </div>
+                            <div id="teacher-history-w2"></div>
                         </div>
+                        <h3>Решения</h3>
+                        <details><summary>Разбор</summary>
+                            <p>1) Ответ 2. 2) Ответ 1. 3) Ответ 1. 4) Ответ 1. 5) Ответ 2. 6) Ответ 3. 7) Ответ 13. 8) Ответ 12. 9) Ответ 13. 10) Ответ 13.</p>
+                        </details>
+                    </div>
 
-                        <h3>Методические материалы и решения</h3>
-                        <details open>
-                            <summary>Разбор всех задач</summary>
-                            
-                            <div class="teacher-solution-block">
-                                <h5>Задача 1</h5>
-                                <ul>
-                                    <li>1) <i>Неверно.</i> В равнобедренном треугольнике медианой (и высотой) является только биссектриса, проведенная к основанию.</li>
-                                    <li>2) <i>Верно.</i> Площадь ромба (как и любого параллелограмма) равна произведению стороны на высоту, проведённую к ней.</li>
-                                    <li>3) <i>Неверно.</i> Касательная перпендикулярна радиусу, проведенному в точку касания.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 2</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 2</h5>
-                                <ul>
-                                    <li>1) <i>Верно.</i> Смежные стороны квадрата равны (a), площадь S = a·a = a².</li>
-                                    <li>2) <i>Неверно.</i> Диагональ делит трапецию на два треугольника разной площади (равные получаются только в параллелограмме).</li>
-                                    <li>3) <i>Неверно.</i> Для равенства треугольников нужно равенство двух сторон и <b>угла между ними</b>.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 1</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 3</h5>
-                                <ul>
-                                    <li>1) <i>Верно.</i> Это определение трапеции (две стороны параллельны, две другие — нет).</li>
-                                    <li>2) <i>Неверно.</i> Тангенс может быть любым положительным числом (например, tg 60° = √3 ≈ 1.73).</li>
-                                    <li>3) <i>Неверно.</i> Сумма углов любого треугольника равна 180°, а не 360°.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 1</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 4</h5>
-                                <ul>
-                                    <li>1) <i>Верно.</i> Сумма углов треугольника 180°, один угол 90°, значит на два острых остается 90°.</li>
-                                    <li>2) <i>Неверно.</i> Средняя линия равна <b>полусумме</b> оснований.</li>
-                                    <li>3) <i>Неверно.</i> Окружность можно вписать только в четырехугольник, у которого суммы противоположных сторон равны.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 1</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 5</h5>
-                                <ul>
-                                    <li>1) <i>Неверно.</i> Площадь квадрата равна <b>половине</b> произведения его диагоналей (S = d²/2).</li>
-                                    <li>2) <i>Верно.</i> В параллелограмме противоположные углы равны.</li>
-                                    <li>3) <i>Неверно.</i> Боковые стороны равны только у равнобедренной трапеции.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 2</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 6</h5>
-                                <ul>
-                                    <li>1) <i>Неверно.</i> У ромба равны только противоположные углы, а не все подряд.</li>
-                                    <li>2) <i>Неверно.</i> Четырехугольники с равными сторонами могут быть разными (например, квадрат и ромб).</li>
-                                    <li>3) <i>Верно.</i> Из точки вне окружности всегда можно провести две касательные.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 3</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 7</h5>
-                                <ul>
-                                    <li>1) <i>Верно.</i> Аксиома параллельных прямых (через точку можно провести только одну прямую, параллельную данной).</li>
-                                    <li>2) <i>Неверно.</i> Если диагонали параллелограмма равны, то это <b>прямоугольник</b>.</li>
-                                    <li>3) <i>Верно.</i> Это определение окружности (все точки на равном расстоянии от центра).</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 13</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 8</h5>
-                                <ul>
-                                    <li>1) <i>Верно.</i> Первый признак подобия треугольников (по двум углам).</li>
-                                    <li>2) <i>Верно.</i> Свойство вертикальных углов.</li>
-                                    <li>3) <i>Неверно.</i> Только биссектриса, проведенная к основанию, является медианой.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 12</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 9</h5>
-                                <ul>
-                                    <li>1) <i>Верно.</i> В равнобедренном треугольнике биссектриса к основанию является медианой и высотой.</li>
-                                    <li>2) <i>Неверно.</i> В прямоугольнике диагонали не перпендикулярны (кроме случая квадрата).</li>
-                                    <li>3) <i>Верно.</i> Определение окружности.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 13</div>
-                            </div>
-
-                            <div class="teacher-solution-block">
-                                <h5>Задача 10</h5>
-                                <ul>
-                                    <li>1) <i>Верно.</i> В равностороннем треугольнике медианы, биссектрисы и высоты совпадают, точка их пересечения — центр обеих окружностей.</li>
-                                    <li>2) <i>Неверно.</i> Любой квадрат является ромбом (у него все стороны равны).</li>
-                                    <li>3) <i>Верно.</i> Теорема о сумме углов треугольника.</li>
-                                </ul>
-                                <div class="solution-answer">Ответ: 13</div>
-                            </div>
+                    <!-- БЛОК УЧИТЕЛЯ: СВАРЩИК ЗАДАНИЕ 3 -->
+                    <div id="t-blockw3" class="block-content">
+                        <h2>Сварщик - Задание 3 (Арифметика)</h2>
+                        <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
+                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
+                            <div class="teacher-controls" id="teacher-controls-w3"></div>
+                            <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
+                            <div id="teacher-history-w3"></div>
+                        </div>
+                        <h3>Решения</h3>
+                        <details><summary>Разбор</summary>
+                            <div id="teacher-solutions-w3"></div>
                         </details>
                     </div>
 
                     <!-- БЛОК УЧИТЕЛЯ: ФИЗГУМ ЗАДАНИЕ 1 -->
                     <div id="t-blockp1" class="block-content">
-                        <h2>Физгум - Задание 1</h2>
-                        
+                        <h2>Физгум - Задание 1 (Шины)</h2>
                         <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
                             <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
                             <div class="teacher-controls">
@@ -1323,218 +926,56 @@
                                 <button class="toggle-btn" id="btn-p3" onclick="toggleAnswer('p3')">Шины 3</button>
                                 <button class="toggle-btn" id="btn-p4" onclick="toggleAnswer('p4')">Шины 4</button>
                                 <button class="toggle-btn" id="btn-p5" onclick="toggleAnswer('p5')">Шины 5</button>
-                                <button class="toggle-btn" id="btn-pg1" onclick="toggleAnswer('pg1')">График 1</button>
-                                <button class="toggle-btn" id="btn-pg2" onclick="toggleAnswer('pg2')">График 2</button>
                             </div>
-
                             <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                                <div>
-                                    <b>Шины 1:</b> <div id="teacher-student-ans-p1" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Шины 2:</b> <div id="teacher-student-ans-p2" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Шины 3:</b> <div id="teacher-student-ans-p3" class="teacher-student-answers">Пока нет ответов.</div>
-                                </div>
-                                <div>
-                                    <b>Шины 4:</b> <div id="teacher-student-ans-p4" class="teacher-student-answers">Пока нет ответов.</div>
-                                    <b>Шины 5:</b> <div id="teacher-student-ans-p5" class="teacher-student-answers">Пока нет ответов.</div>
-                                </div>
-                            </div>
+                            <div id="teacher-history-p1"></div>
                         </div>
-
-                        <h3>Методические материалы и решения</h3>
-                        
-                        <details open>
-                            <summary>Задачи 1–5 (Шины)</summary>
-                            <p><b>Задание 1:</b> По таблице для диаметра 17 дюймов максимальная ширина — 235 мм.</p>
-                            <div class="solution-answer">Ответ: 235</div>
-
-                            <p style="margin-top: 20px;"><b>Задание 2:</b> Радиус колеса 215/55 R17: 17·25,4/2 + 215·0,55 = 215,9 + 118,25 = 334,15 мм. Радиус колеса 275/50 R17: 17·25,4/2 + 275·0,50 = 215,9 + 137,5 = 353,4 мм. Разница: 353,4 − 334,15 = 19,25 мм.</p>
-                            <div class="solution-answer">Ответ: 19,25</div>
-
-                            <p style="margin-top: 20px;"><b>Задание 3:</b> Заводской диаметр: 16·25,4 + 2·215·0,65 = 406,4 + 279,5 = 685,9 мм. Новый диаметр: 18·25,4 + 2·235·0,50 = 457,2 + 235 = 692,2 мм. Разница: 692,2 − 685,9 = 6,3 мм.</p>
-                            <div class="solution-answer">Ответ: 6,3</div>
-
-                            <p style="margin-top: 20px;"><b>Задание 4:</b> Диаметр заводского колеса = 685,9 мм.</p>
-                            <div class="solution-answer">Ответ: 685,9</div>
-
-                            <p style="margin-top: 20px;"><b>Задание 5:</b> Пробег пропорционален длине окружности колеса (πD). Заводской диаметр 685,9 мм, новый диаметр: 17·25,4 + 2·225·0,65 = 431,8 + 292,5 = 724,3 мм. Отношение диаметров: 724,3 / 685,9 ≈ 1,056. Увеличение пробега: (1,056 − 1) · 100% ≈ 5,6%.</p>
-                            <div class="solution-answer">Ответ: 5,6</div>
-                        </details>
-
-                        <details>
-                            <summary>Задания №22 (Графики)</summary>
-                            
-                            <div style="margin-bottom: 40px;">
-                                <h4 style="margin-bottom: 10px; color: var(--text);">Задача 1</h4>
-                                
-                                <div class="math-block">
-                                    y = <span class="frac"><span class="num">(x² − 4)(x + 3)</span><span class="den">x + 2</span></span> = <span class="frac"><span class="num">(x − 2)(x + 2)(x + 3)</span><span class="den">x + 2</span></span>
-                                </div>
-                                
-                                <p class="math-text">Так как x ≠ −2, то</p>
-                                
-                                <div class="math-block">
-                                    y = (x − 2)(x + 3) = x² + x − 6, &nbsp;&nbsp;&nbsp; x ≠ −2.
-                                </div>
-                                
-                                <p class="math-text">То есть график — парабола y = x² + x − 6 с «выколотой» точкой<br>
-                                (−2; −4).</p>
-                                
-                                <p class="math-text">Вершина параболы:</p>
-                                <div class="math-block">
-                                    x = −<span class="frac"><span class="num">1</span><span class="den">2</span></span>, &nbsp;&nbsp;&nbsp; y = −<span class="frac"><span class="num">25</span><span class="den">4</span></span> = −6,25.
-                                </div>
-                                
-                                <p class="math-text">Нули функции: x = −3 и x = 2. Точка пересечения с осью Oy: (0; −6).</p>
-                                
-                                <p class="math-text">Найдём точки пересечения с прямой y = kx:</p>
-                                <div class="math-block">
-                                    x² + x − 6 = kx
-                                </div>
-                                <div class="math-block">
-                                    x² + (1 − k)x − 6 = 0.
-                                </div>
-                                
-                                <p class="math-text">Ровно одна общая точка будет тогда, когда один из корней равен −2, но эта точка выколота и не принадлежит графику.</p>
-                                
-                                <p class="math-text">Подставим x = −2:</p>
-                                <div class="math-block">
-                                    4 − 2(1 − k) − 6 = 0
-                                </div>
-                                <div class="math-block">
-                                    4 − 2 + 2k − 6 = 0
-                                </div>
-                                <div class="math-block">
-                                    2k − 4 = 0
-                                </div>
-                                <div class="math-block">
-                                    k = 2.
-                                </div>
-                                
-                                <p class="math-text">Проверка: при k = 2 прямая y = 2x. Уравнение:</p>
-                                <div class="math-block">
-                                    x² − x − 6 = 0
-                                </div>
-                                <div class="math-block">
-                                    (x − 3)(x + 2) = 0.
-                                </div>
-                                <p class="math-text">Корень x = −2 не подходит, так как точка (−2; −4) выколота. Остаётся только x = 3, то есть одна общая точка.</p>
-                                
-                                <div class="solution-answer">
-                                    Ответ: k = 2.
-                                </div>
-                                
-                                <div class="teacher-graph-container">
-                                    <svg width="460" height="340" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                                        <defs>
-                                            <pattern id="grid-teacher1" width="20" height="20" patternUnits="userSpaceOnUse">
-                                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E0E0E0" stroke-width="1"/>
-                                            </pattern>
-                                        </defs>
-                                        <rect width="460" height="340" fill="url(#grid-teacher1)" />
-                                        <line x1="20" y1="200" x2="440" y2="200" stroke="#E0D8CD" stroke-width="2"/>
-                                        <line x1="230" y1="20" x2="230" y2="320" stroke="#E0D8CD" stroke-width="2"/>
-                                        <text x="430" y="215" font-size="14" fill="#333" font-weight="bold">x</text>
-                                        <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
-                                        
-                                        <path d="M 150,80 Q 220,325 290,80" fill="none" stroke="#C8A2C8" stroke-width="3"/>
-                                        <line x1="160" y1="340" x2="280" y2="100" stroke="#333" stroke-width="2" stroke-dasharray="6"/>
-                                        
-                                        <circle cx="190" cy="280" r="5" fill="#fff" stroke="#C8A2C8" stroke-width="2"/>
-                                        <text x="200" y="295" font-size="13" fill="#333" font-weight="bold">(-2; -4)</text>
-                                    </svg>
-                                </div>
-                            </div>
-
-                            <hr style="border: 0; height: 1px; background: var(--border); margin: 30px 0;">
-
-                            <div>
-                                <h4 style="margin-bottom: 10px; color: var(--text);">Задача 2</h4>
-                                
-                                <div class="math-block">
-                                    y = <span class="frac"><span class="num">(x² − 1)(x − 2)</span><span class="den">x + 1</span></span> = <span class="frac"><span class="num">(x − 1)(x + 1)(x − 2)</span><span class="den">x + 1</span></span>
-                                </div>
-                                
-                                <p class="math-text">Так как x ≠ −1, то</p>
-                                
-                                <div class="math-block">
-                                    y = (x − 1)(x − 2) = x² − 3x + 2, &nbsp;&nbsp;&nbsp; x ≠ −1.
-                                </div>
-                                
-                                <p class="math-text">То есть график — парабола y = x² − 3x + 2 с «выколотой» точкой<br>
-                                (−1; 6).</p>
-                                
-                                <p class="math-text">Вершина параболы:</p>
-                                <div class="math-block">
-                                    x = 1,5, &nbsp;&nbsp;&nbsp; y = −0,25.
-                                </div>
-                                
-                                <p class="math-text">Нули функции: x = 1 и x = 2. Точка пересечения с осью Oy: (0; 2).</p>
-                                
-                                <p class="math-text">Найдём точки пересечения с прямой y = kx:</p>
-                                <div class="math-block">
-                                    x² − 3x + 2 = kx
-                                </div>
-                                <div class="math-block">
-                                    x² − (k + 3)x + 2 = 0.
-                                </div>
-                                
-                                <p class="math-text">Ровно одна общая точка будет в двух случаях:</p>
-                                <p class="math-text"><b>1 случай:</b> Один из корней равен −1.<br>
-                                Подставим x = −1:</p>
-                                <div class="math-block">
-                                    (−1)² − (k + 3)(−1) + 2 = 0
-                                </div>
-                                <div class="math-block">
-                                    1 + k + 3 + 2 = 0
-                                </div>
-                                <div class="math-block">
-                                    k + 6 = 0
-                                </div>
-                                <div class="math-block">
-                                    k = −6.
-                                </div>
-                                <p class="math-text">Проверка: при k = −6 прямая y = −6x. Уравнение:<br>
-                                x² + 3x + 2 = 0 &rArr; (x + 1)(x + 2) = 0.<br>
-                                Корень x = −1 не подходит. Остаётся x = −2. Одна точка.</p>
-                                
-                                <p class="math-text"><b>2 случай:</b> Прямая касается параболы (D = 0).</p>
-                                <div class="math-block">
-                                    D = (−(k + 3))² − 4·1·2 = (k + 3)² − 8 = 0
-                                </div>
-                                <div class="math-block">
-                                    (k + 3)² = 8
-                                </div>
-                                <div class="math-block">
-                                    k + 3 = ±2√2
-                                </div>
-                                <div class="math-block">
-                                    k = −3 ± 2√2.
-                                </div>
-                                
-                                <div class="solution-answer">
-                                    Ответ: k = −6; k = −3 − 2√2; k = −3 + 2√2.
-                                </div>
-
-                                <div class="teacher-graph-container">
-                                    <svg width="460" height="340" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                                        <rect width="460" height="340" fill="url(#grid-teacher1)" />
-                                        <line x1="20" y1="200" x2="440" y2="200" stroke="#E0D8CD" stroke-width="2"/>
-                                        <line x1="230" y1="20" x2="230" y2="320" stroke="#E0D8CD" stroke-width="2"/>
-                                        <text x="430" y="215" font-size="14" fill="#333" font-weight="bold">x</text>
-                                        <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
-                                        
-                                        <path d="M 130,40 Q 260,210 390,40" fill="none" stroke="#C8A2C8" stroke-width="3"/>
-                                        <line x1="210" y1="320" x2="250" y2="80" stroke="#333" stroke-width="2" stroke-dasharray="6"/>
-                                        
-                                        <circle cx="210" cy="80" r="5" fill="#fff" stroke="#C8A2C8" stroke-width="2"/>
-                                        <text x="160" y="70" font-size="13" fill="#333" font-weight="bold">(-1; 6)</text>
-                                    </svg>
-                                </div>
-                            </div>
-
+                        <h3>Решения</h3>
+                        <details><summary>Разбор</summary>
+                            <p><b>1:</b> 235. <b>2:</b> 19,25. <b>3:</b> 6,3. <b>4:</b> 685,9. <b>5:</b> 5,6.</p>
                         </details>
                     </div>
+
+                    <!-- БЛОК УЧИТЕЛЯ: ФИЗГУМ ЗАДАНИЕ 2 -->
+                    <div id="t-blockp2" class="block-content">
+                        <h2>Физгум - Задание 2 (Теория №19)</h2>
+                        <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
+                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
+                            <div class="teacher-controls" id="teacher-controls-p2"></div>
+                            <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
+                            <div id="teacher-history-p2"></div>
+                        </div>
+                        <h3>Решения</h3>
+                        <details><summary>Разбор</summary>
+                            <div id="teacher-solutions-p2"></div>
+                        </details>
+                    </div>
+
+                    <!-- БЛОК УЧИТЕЛЯ: ФИЗГУМ ЗАДАНИЕ 3 -->
+                    <div id="t-blockp3" class="block-content">
+                        <h2>Физгум - Задание 3 (Арифметика и Графики)</h2>
+                        <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
+                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
+                            <div class="teacher-controls" id="teacher-controls-p3"></div>
+                            <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
+                            <div id="teacher-history-p3"></div>
+                        </div>
+                        <h3>Решения</h3>
+                        <details><summary>Разбор Арифметики</summary>
+                            <div id="teacher-solutions-p3-arith"></div>
+                        </details>
+                        <details><summary>Разбор Графика</summary>
+                            <p><b>Задача:</b> y = ((x² − 4)(x − 1)) / (x + 2)</p>
+                            <p>1. ОДЗ: x ≠ -2.</p>
+                            <p>2. Упрощение: y = ((x-2)(x+2)(x-1))/(x+2) = (x-2)(x-1) = x² - 3x + 2.</p>
+                            <p>3. Выколотая точка x = -2: y = (-2)² - 3(-2) + 2 = 4 + 6 + 2 = 12. Точка (-2; 12).</p>
+                            <p>4. Прямая y = kx. Одна общая точка:</p>
+                            <p>А) проходит через выколотую: 12 = k(-2) => k = -6.</p>
+                            <p>Б) касается параболы: kx = x² - 3x + 2 => x² - (k+3)x + 2 = 0. D = (k+3)² - 8 = 0 => k = -3 ± 2√2.</p>
+                            <b>Ответ: k = -6; k = -3 - 2√2; k = -3 + 2√2.</b>
+                        </details>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -1542,16 +983,180 @@
 </div>
 
 <script>
-    // =====================================================
-    // НАСТРОЙКА FIREBASE (ВАША ССЫЛКА)
-    // =====================================================
     const databaseURL = "https://ogemath-default-rtdb.firebaseio.com"; 
-    // =====================================================
-
     let db;
     let isFirebaseConfigured = databaseURL !== "ВАША_ССЫЛКА_СЮДА" && databaseURL.trim() !== "";
 
-    // Инициализация Firebase через CDN
+    // Данные для новых заданий
+    const w3Tasks = [
+        { id: 'w3-1', text: '-12 × (-8,6) - 9,4', ans: '93,8', sol: '-12 × (-8,6) = 103,2; 103,2 - 9,4 = 93,8' },
+        { id: 'w3-2', text: '-90 + 0,7 × (-10)²', ans: '-20', sol: '-90 + 0,7 × 100 = -90 + 70 = -20' },
+        { id: 'w3-3', text: '(6,8 - 4,7) / 1,4', ans: '1,5', sol: '2,1 / 1,4 = 1,5' },
+        { id: 'w3-4', text: '-0,7 × (-10)² + 90', ans: '20', sol: '-0,7 × 100 + 90 = -70 + 90 = 20' },
+        { id: 'w3-5', text: '(3,7 × 7,5) / 7,4', ans: '3,75', sol: '27,75 / 7,4 = 3,75' },
+        { id: 'w3-6', text: '-0,2 × (-10)² + 55', ans: '35', sol: '-0,2 × 100 + 55 = -20 + 55 = 35' },
+        { id: 'w3-7', text: '(1,8 × 0,5) / 0,6', ans: '1,5', sol: '0,9 / 0,6 = 1,5' },
+        { id: 'w3-8', text: '24 × (1/2)² + 2 × 1/2', ans: '7', sol: '24 × 0,25 + 1 = 6 + 1 = 7' },
+        { id: 'w3-9', text: '0,6 × (-10)⁴ + 4 × (-10)³ + 70', ans: '2070', sol: '0,6 × 10000 - 4000 + 70 = 6000 - 4000 + 70 = 2070' },
+        { id: 'w3-10', text: '0,6 × (-10)³ + 50', ans: '-550', sol: '0,6 × (-1000) + 50 = -600 + 50 = -550' },
+        { id: 'w3-11', text: '2,5 × 3,5 - 0,35', ans: '8,4', sol: '8,75 - 0,35 = 8,4' },
+        { id: 'w3-12', text: '0,7 × (-10)³ - 20', ans: '-720', sol: '0,7 × (-1000) - 20 = -700 - 20 = -720' },
+        { id: 'w3-13', text: '80 + 0,9 × (-10)³', ans: '-820', sol: '80 + 0,9 × (-1000) = 80 - 900 = -820' },
+        { id: 'w3-14', text: '0,05 × 50 × 50000', ans: '125000', sol: '2,5 × 50000 = 125000' },
+        { id: 'w3-15', text: '(6,9 - 1,5) / 2,4', ans: '2,25', sol: '5,4 / 2,4 = 2,25' }
+    ];
+
+    const p2Tasks = [
+        { id: 'p2-1', text: '1) Если два угла одного треугольника равны двум углам другого, то такие треугольники подобны.<br>2) Диагонали прямоугольника взаимно перпендикулярны.<br>3) Все диаметры окружности равны между собой.', ans: '13', sol: '1 - верно (признак подобия). 2 - неверно (только у ромба). 3 - верно (свойство окружности).' },
+        { id: 'p2-2', text: '1) В параллелограмме есть два равных угла.<br>2) В тупоугольном треугольнике все углы тупые.<br>3) Каждая из биссектрис равнобедренного треугольника является его медианой.', ans: '1', sol: '1 - верно (противоположные углы равны). 2 - неверно (сумма углов 180). 3 - неверно (только к основанию).' },
+        { id: 'p2-3', text: '1) Если в параллелограмме диагонали равны и перпендикулярны, то это квадрат.<br>2) Площадь трапеции равна произведению средней линии на высоту.<br>3) Все хорды одной окружности равны.', ans: '12', sol: '1 - верно. 2 - верно (S = m*h). 3 - неверно (хорды могут быть разными).' },
+        { id: 'p2-4', text: '1) В любой прямоугольный треугольник можно вписать окружность.<br>2) Если три угла одного треугольника равны трем углам другого, то треугольники равны.<br>3) Диагонали ромба точкой пересечения делятся пополам.', ans: '13', sol: '1 - верно. 2 - неверно (они подобны, но не обязательно равны). 3 - верно (свойство параллелограмма).' },
+        { id: 'p2-5', text: '1) Любые два равносторонних треугольника подобны.<br>2) Диагональ трапеции делит её на два равных треугольника.<br>3) Если две стороны одного треугольника равны двум сторонам другого, то треугольники равны.', ans: '1', sol: '1 - верно (все углы по 60). 2 - неверно. 3 - неверно (нужен угол между ними).' },
+        { id: 'p2-6', text: '1) Сумма углов выпуклого четырёхугольника равна 360 градусам.<br>2) Если один из углов параллелограмма равен 60°, то противоположный равен 120°.<br>3) Смежные углы всегда равны.', ans: '1', sol: '1 - верно. 2 - неверно (противоположные равны, тоже 60). 3 - неверно (в сумме 180).' },
+        { id: 'p2-7', text: '1) Если диагонали параллелограмма перпендикулярны, то это ромб.<br>2) Если один из углов параллелограмма равен 60°, то противоположный равен 120°.<br>3) Смежные углы всегда равны.', ans: '1', sol: '1 - верно. 2, 3 - неверно.' },
+        { id: 'p2-8', text: '1) Треугольника со сторонами 1, 2, 4 не существует.<br>2) Площадь ромба равна произведению стороны на высоту.<br>3) Если в ромбе один угол 90°, то это квадрат.', ans: '123', sol: '1 - верно (1+2<4). 2 - верно. 3 - верно.' },
+        { id: 'p2-9', text: '1) Если две стороны одного треугольника равны двум сторонам другого, то они равны.<br>2) Каждая из биссектрис равнобедренного треугольника является медианой.<br>3) Через любую точку вне окружности можно провести две касательные.', ans: '3', sol: '1, 2 - неверно. 3 - верно.' },
+        { id: 'p2-10', text: '1) В любой прямоугольный треугольник можно вписать окружность.<br>2) Каждая из биссектрис равнобедренного треугольника является медианой.<br>3) Квадрат любой стороны треугольника равен сумме квадратов двух других без удвоенного произведения.', ans: '1', sol: '1 - верно. 2 - неверно. 3 - неверно (теорема косинусов).' },
+        { id: 'p2-11', text: '1) Каждая из медиан равнобедренного треугольника является его биссектрисой.<br>2) Диагонали ромба перпендикулярны.<br>3) Если два угла одного треугольника равны двум углам другого, то они подобны.', ans: '23', sol: '1 - неверно. 2, 3 - верно.' },
+        { id: 'p2-12', text: '1) Если в параллелограмме диагонали равны и перпендикулярны, то это квадрат.<br>2) Смежные углы всегда равны.<br>3) Площадь трапеции равна произведению средней линии на высоту.', ans: '13', sol: '1, 3 - верно. 2 - неверно.' },
+        { id: 'p2-13', text: '1) Через любые три точки проходит ровно одна прямая.<br>2) Сумма смежных углов равна 180°.<br>3) Если при пересечении двух прямых третьей соответственные углы в сумме 180°, то прямые параллельны.', ans: '2', sol: '1 - неверно (могут лежать на одной прямой). 2 - верно. 3 - неверно.' },
+        { id: 'p2-14', text: '1) Вписанные углы, опирающиеся на одну дугу, равны.<br>2) Все высоты равностороннего треугольника равны.<br>3) Существуют три прямые, которые проходят через одну точку.', ans: '123', sol: 'Все три утверждения верны.' },
+        { id: 'p2-15', text: '1) Если три угла одного треугольника равны трем углам другого, то они подобны.<br>2) Любая биссектриса равнобедренного треугольника является медианой.<br>3) Через любую точку вне окружности можно провести две касательные.', ans: '13', sol: '1, 3 - верно. 2 - неверно.' }
+    ];
+
+    const paTasks = [
+        { id: 'pa1', text: '(1,8 × 0,5) / 0,6', ans: '1,5', sol: '0,9 / 0,6 = 1,5' },
+        { id: 'pa2', text: '(3,6 × 1,5) / 0,9', ans: '6', sol: '5,4 / 0,9 = 6' },
+        { id: 'pa3', text: '(2,4 × 10²) × (5 × 10⁻²)', ans: '12', sol: '2,4 × 5 = 12' },
+        { id: 'pa4', text: '(4,5 × 2,5) / 1,5', ans: '7,5', sol: '11,25 / 1,5 = 7,5' },
+        { id: 'pa5', text: '-0,8 × (-10)² + 30', ans: '-50', sol: '-0,8 × 100 + 30 = -80 + 30 = -50' },
+        { id: 'pa6', text: '12/17 : 5/22', ans: '264/85', sol: '12/17 × 22/5 = 264/85' },
+        { id: 'pa7', text: '(7,2 - 3,6) / 1,8', ans: '2', sol: '3,6 / 1,8 = 2' },
+        { id: 'pa8', text: '(0,5 × 0,3) / 0,6', ans: '0,25', sol: '0,15 / 0,6 = 0,25' },
+        { id: 'pa9', text: '1,5/2,5 + 1/5', ans: '0,8', sol: '0,6 + 0,2 = 0,8' },
+        { id: 'pa10', text: '0,007 × 7 × 700', ans: '34,3', sol: '0,049 × 700 = 34,3' },
+        { id: 'pa11', text: '(4,7 - 1,4) / 7,5', ans: '0,44', sol: '3,3 / 7,5 = 0,44' },
+        { id: 'pa12', text: '45 + 0,6 × (-10)²', ans: '105', sol: '45 + 0,6 × 100 = 45 + 60 = 105' },
+        { id: 'pa13', text: '5/5 + 1/5', ans: '1,2', sol: '1 + 0,2 = 1,2' },
+        { id: 'pa14', text: '1,5 × (-1/3)² + 8 × (-1/3)', ans: '-2,5', sol: '1,5 × 1/9 - 8/3 = 1/6 - 16/6 = -15/6 = -2,5' },
+        { id: 'pa15', text: '11/4 - 2/5', ans: '2,35', sol: '2,75 - 0,4 = 2,35' }
+    ];
+
+    // Динамическое создание HTML для новых задач
+    function renderNewTasks() {
+        // Сварщик Задание 3
+        const w3Container = document.getElementById('w3-tasks-container');
+        const w3TeacherControls = document.getElementById('teacher-controls-w3');
+        const w3TeacherSols = document.getElementById('teacher-solutions-w3');
+        const w3TeacherHistory = document.getElementById('teacher-history-w3');
+        
+        let w3Html = '';
+        let w3CtrlHtml = '';
+        let w3SolsHtml = '';
+        let w3HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
+
+        w3Tasks.forEach(t => {
+            w3Html += `
+            <div class="task-block">
+                <div class="task-title">Задача ${t.id.split('-')[1]}</div>
+                <p class="task-math">${t.text}</p>
+                <div id="ans-${t.id}" class="answer-box"><b>Ответ:</b> ${t.ans}</div>
+                <div class="student-answer-container" id="container-${t.id}">
+                    <input type="text" id="input-${t.id}" class="student-input" placeholder="Введите ответ...">
+                    <button id="save-btn-${t.id}" class="icon-btn" onclick="saveStudentAnswer('${t.id}')">✓</button>
+                    <button id="edit-btn-${t.id}" class="icon-btn" onclick="editStudentAnswer('${t.id}')" style="display: none;">✎</button>
+                </div>
+                <div class="limit-warning" id="warn-${t.id}">Лимит попыток исчерпан.</div>
+            </div>`;
+            
+            w3CtrlHtml += `<button class="toggle-btn" id="btn-${t.id}" onclick="toggleAnswer('${t.id}')">Задача ${t.id.split('-')[1]}</button>`;
+            w3SolsHtml += `<p><b>Задача ${t.id.split('-')[1]}:</b> ${t.sol} <b>Ответ: ${t.ans}</b></p>`;
+            w3HistHtml += `<div><b>Задача ${t.id.split('-')[1]}:</b> <div id="teacher-student-ans-${t.id}" class="teacher-student-answers">Пока нет ответов.</div></div>`;
+        });
+        w3HistHtml += '</div>';
+        
+        w3Container.innerHTML = w3Html;
+        w3TeacherControls.innerHTML = w3CtrlHtml;
+        w3TeacherSols.innerHTML = w3SolsHtml;
+        w3TeacherHistory.innerHTML = w3HistHtml;
+
+        // Физгум Задание 2
+        const p2Container = document.getElementById('p2-tasks-container');
+        const p2TeacherControls = document.getElementById('teacher-controls-p2');
+        const p2TeacherSols = document.getElementById('teacher-solutions-p2');
+        const p2TeacherHistory = document.getElementById('teacher-history-p2');
+
+        let p2Html = '';
+        let p2CtrlHtml = '';
+        let p2SolsHtml = '';
+        let p2HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
+
+        p2Tasks.forEach(t => {
+            p2Html += `
+            <div class="task-block">
+                <div class="task-title">Задача ${t.id.split('-')[1]}</div>
+                <p>Какие из следующих утверждений являются истинными?</p>
+                <p style="font-size: 14px; margin-bottom: 10px;">${t.text}</p>
+                <div id="ans-${t.id}" class="answer-box"><b>Ответ:</b> ${t.ans}</div>
+                <div class="student-answer-container" id="container-${t.id}">
+                    <input type="text" id="input-${t.id}" class="student-input" placeholder="Введите ответ...">
+                    <button id="save-btn-${t.id}" class="icon-btn" onclick="saveStudentAnswer('${t.id}')">✓</button>
+                    <button id="edit-btn-${t.id}" class="icon-btn" onclick="editStudentAnswer('${t.id}')" style="display: none;">✎</button>
+                </div>
+                <div class="limit-warning" id="warn-${t.id}">Лимит попыток исчерпан.</div>
+            </div>`;
+
+            p2CtrlHtml += `<button class="toggle-btn" id="btn-${t.id}" onclick="toggleAnswer('${t.id}')">Задача ${t.id.split('-')[1]}</button>`;
+            p2SolsHtml += `<div class="teacher-solution-block"><h5>Задача ${t.id.split('-')[1]}</h5><p>${t.sol}</p><div class="solution-answer">Ответ: ${t.ans}</div></div>`;
+            p2HistHtml += `<div><b>Задача ${t.id.split('-')[1]}:</b> <div id="teacher-student-ans-${t.id}" class="teacher-student-answers">Пока нет ответов.</div></div>`;
+        });
+        p2HistHtml += '</div>';
+
+        p2Container.innerHTML = p2Html;
+        p2TeacherControls.innerHTML = p2CtrlHtml;
+        p2TeacherSols.innerHTML = p2SolsHtml;
+        p2TeacherHistory.innerHTML = p2HistHtml;
+
+        // Физгум Задание 3
+        const p3Container = document.getElementById('p3-arith-container');
+        const p3TeacherControls = document.getElementById('teacher-controls-p3');
+        const p3TeacherSols = document.getElementById('teacher-solutions-p3-arith');
+        const p3TeacherHistory = document.getElementById('teacher-history-p3');
+
+        let p3Html = '';
+        let p3CtrlHtml = '';
+        let p3SolsHtml = '';
+        let p3HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
+
+        paTasks.forEach(t => {
+            p3Html += `
+            <div class="task-block">
+                <div class="task-title">Задача ${t.id.replace('pa', '')}</div>
+                <p class="task-math">${t.text}</p>
+                <div id="ans-${t.id}" class="answer-box"><b>Ответ:</b> ${t.ans}</div>
+                <div class="student-answer-container" id="container-${t.id}">
+                    <input type="text" id="input-${t.id}" class="student-input" placeholder="Введите ответ...">
+                    <button id="save-btn-${t.id}" class="icon-btn" onclick="saveStudentAnswer('${t.id}')">✓</button>
+                    <button id="edit-btn-${t.id}" class="icon-btn" onclick="editStudentAnswer('${t.id}')" style="display: none;">✎</button>
+                </div>
+                <div class="limit-warning" id="warn-${t.id}">Лимит попыток исчерпан.</div>
+            </div>`;
+
+            p3CtrlHtml += `<button class="toggle-btn" id="btn-${t.id}" onclick="toggleAnswer('${t.id}')">Задача ${t.id.replace('pa', '')}</button>`;
+            p3SolsHtml += `<p><b>Задача ${t.id.replace('pa', '')}:</b> ${t.sol} <b>Ответ: ${t.ans}</b></p>`;
+            p3HistHtml += `<div><b>Задача ${t.id.replace('pa', '')}:</b> <div id="teacher-student-ans-${t.id}" class="teacher-student-answers">Пока нет ответов.</div></div>`;
+        });
+        p3HistHtml += '</div>';
+
+        p3Container.innerHTML = p3Html;
+        p3TeacherControls.innerHTML = p3CtrlHtml + `<button class="toggle-btn" id="btn-pg3" onclick="toggleAnswer('pg3')">График 1</button>`;
+        p3TeacherSols.innerHTML = p3SolsHtml;
+        p3TeacherHistory.innerHTML = p3HistHtml + `<div><b>График 1:</b> <div id="teacher-student-ans-pg3" class="teacher-student-answers">Пока нет ответов.</div></div>`;
+    }
+
+    renderNewTasks();
+
+    // --- Логика Firebase ---
     if (isFirebaseConfigured) {
         const script = document.createElement('script');
         script.src = "https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js";
@@ -1561,26 +1166,19 @@
             script2.onload = () => {
                 firebase.initializeApp({ databaseURL: databaseURL });
                 db = firebase.database();
-                listenToAnswers(); // Слушаем правильные ответы (видимость)
-                listenToStudentAnswers(); // Слушаем ответы ученика (история)
+                listenToAnswers();
+                listenToStudentAnswers();
             };
             document.head.appendChild(script2);
         };
         document.head.appendChild(script);
     }
 
-    // --- Система вкладок и паролей ---
     function openTab(tabName) {
         let contents = document.getElementsByClassName("tab-content");
-        for (let i = 0; i < contents.length; i++) {
-            contents[i].classList.remove("active");
-        }
-        
+        for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
         let buttons = document.getElementsByClassName("tab-btn");
-        for (let i = 0; i < buttons.length; i++) {
-            buttons[i].classList.remove("active");
-        }
-        
+        for (let i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
         document.getElementById(tabName).classList.add("active");
         event.currentTarget.classList.add("active");
     }
@@ -1615,53 +1213,43 @@
         });
     });
 
-    // --- Логика скрытия/показа боковой панели ---
     function toggleSidebar(sidebarId) {
-        const sidebar = document.getElementById(sidebarId);
-        if (sidebar.classList.contains('open')) {
-            sidebar.classList.remove('open');
-        } else {
-            sidebar.classList.add('open');
-        }
+        document.getElementById(sidebarId).classList.toggle('open');
     }
 
-    // --- Логика переключения блоков (заданий) ---
     function switchBlock(prefix, blockName) {
         const blocks = document.querySelectorAll(`[id^="${prefix}-block"]`);
         blocks.forEach(block => block.classList.remove('active'));
-
-        const targetBlock = document.getElementById(`${prefix}-block${blockName}`);
-        if (targetBlock) targetBlock.classList.add('active');
+        document.getElementById(`${prefix}-block${blockName}`).classList.add('active');
 
         const sidebarBtns = document.querySelectorAll(`[id^="${prefix}-side-btn"]`);
         sidebarBtns.forEach(btn => btn.classList.remove('active'));
-
-        const targetBtn = document.getElementById(`${prefix}-side-btn-${blockName}`);
-        if (targetBtn) targetBtn.classList.add('active');
+        document.getElementById(`${prefix}-side-btn-${blockName}`).classList.add('active');
         
         if (window.innerWidth < 768) {
             let sidebarId = '';
             if (prefix === 'w') sidebarId = 'welder-sidebar';
             if (prefix === 'p') sidebarId = 'physgum-sidebar';
             if (prefix === 't') sidebarId = 'teacher-sidebar';
-            
             const sidebar = document.getElementById(sidebarId);
             if (sidebar) sidebar.classList.remove('open');
         }
     }
 
-    // --- Логика ПРАВИЛЬНЫХ ОТВЕТОВ (Учитель включает/выключает) ---
     function listenToAnswers() {
         if (!db) return;
-        
         db.ref('answers').on('value', (snapshot) => {
             const data = snapshot.val() || {};
             const allTasks = [
                 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'wa1', 'wa2', 'wa3', 
-                'p1', 'p2', 'p3', 'p4', 'p5', 'pg1', 'pg2',
+                'p1', 'p2', 'p3', 'p4', 'p5', 'pg3',
                 'w2-1', 'w2-2', 'w2-3', 'w2-4', 'w2-5', 'w2-6', 'w2-7', 'w2-8', 'w2-9', 'w2-10'
             ];
-            
+            // Добавляем новые ID
+            w3Tasks.forEach(t => allTasks.push(t.id));
+            p2Tasks.forEach(t => allTasks.push(t.id));
+            paTasks.forEach(t => allTasks.push(t.id));
+
             allTasks.forEach(id => {
                 updateAnswerVisibility(id, data[id] === true);
             });
@@ -1670,21 +1258,21 @@
 
     function updateAnswerVisibility(taskId, isVisible) {
         const answerBox = document.getElementById('ans-' + taskId);
-        if (answerBox) {
-            answerBox.style.display = isVisible ? 'block' : 'none';
-        }
+        if (answerBox) answerBox.style.display = isVisible ? 'block' : 'none';
         
         const btn = document.getElementById('btn-' + taskId);
         if (btn) {
             if (isVisible) {
-                btn.textContent = 'Скрыть ответ';
+                btn.textContent = 'Скрыть';
                 btn.classList.add('active');
             } else {
                 btn.classList.remove('active');
-                if (taskId.startsWith('w2-')) {
-                    const num = taskId.split('-')[1];
-                    btn.textContent = 'Задача ' + num;
-                } else if (taskId.startsWith('w') && !taskId.startsWith('wa')) {
+                if (taskId.startsWith('w3-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
+                else if (taskId.startsWith('p2-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
+                else if (taskId.startsWith('pa')) btn.textContent = 'Задача ' + taskId.replace('pa', '');
+                else if (taskId === 'pg3') btn.textContent = 'График 1';
+                else if (taskId.startsWith('w2-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
+                else if (taskId.startsWith('w') && !taskId.startsWith('wa')) {
                     if(taskId === 'w1') btn.textContent = 'Задача 1 (Геом)';
                     if(taskId === 'w2') btn.textContent = 'Задача 2 (Геом)';
                     if(taskId === 'w3') btn.textContent = 'Задача 3 (Геом)';
@@ -1701,9 +1289,6 @@
                     if(taskId === 'p3') btn.textContent = 'Шины 3';
                     if(taskId === 'p4') btn.textContent = 'Шины 4';
                     if(taskId === 'p5') btn.textContent = 'Шины 5';
-                } else if (taskId.startsWith('pg')) {
-                    if(taskId === 'pg1') btn.textContent = 'График 1';
-                    if(taskId === 'pg2') btn.textContent = 'График 2';
                 }
             }
         }
@@ -1723,46 +1308,67 @@
         }
     }
 
-    // --- Логика ОТВЕТОВ УЧЕНИКА (Сохранение и история) ---
     function listenToStudentAnswers() {
         if (!db) return;
-        
         db.ref('student_answers').on('value', (snapshot) => {
             const data = snapshot.val() || {};
-            
             const allTasks = [
                 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'wa1', 'wa2', 'wa3', 
-                'p1', 'p2', 'p3', 'p4', 'p5',
+                'p1', 'p2', 'p3', 'p4', 'p5', 'pg3',
                 'w2-1', 'w2-2', 'w2-3', 'w2-4', 'w2-5', 'w2-6', 'w2-7', 'w2-8', 'w2-9', 'w2-10'
             ];
-            
+            w3Tasks.forEach(t => allTasks.push(t.id));
+            p2Tasks.forEach(t => allTasks.push(t.id));
+            paTasks.forEach(t => allTasks.push(t.id));
+
             allTasks.forEach(taskId => {
                 const input = document.getElementById('input-' + taskId);
                 const saveBtn = document.getElementById('save-btn-' + taskId);
                 const editBtn = document.getElementById('edit-btn-' + taskId);
                 const teacherDiv = document.getElementById('teacher-student-ans-' + taskId);
+                const container = document.getElementById('container-' + taskId);
+                const warnBox = document.getElementById('warn-' + taskId);
+                const ansBox = document.getElementById('ans-' + taskId);
+                const ansBtn = document.getElementById('btn-' + taskId);
                 
                 if (data[taskId]) {
                     const attempts = data[taskId];
                     const keys = Object.keys(attempts);
-                    const latestKey = keys[keys.length - 1];
+                    const count = keys.length;
+                    const latestKey = keys[count - 1];
                     const latestVal = attempts[latestKey].text;
                     
-                    if (input && !input.disabled) {
-                        input.value = latestVal;
-                        input.disabled = true;
+                    if (count >= 5) {
+                        if (input) { input.value = latestVal; input.disabled = true; }
                         if (saveBtn) saveBtn.style.display = 'none';
-                        if (editBtn) editBtn.style.display = 'flex';
+                        if (editBtn) editBtn.style.display = 'none';
+                        if (container) container.classList.add('limit-reached');
+                        if (warnBox) warnBox.style.display = 'block';
+                        if (ansBox) ansBox.style.display = 'block';
+                        if (ansBtn) {
+                            ansBtn.textContent = 'Скрыть';
+                            ansBtn.classList.add('active');
+                        }
+                    } else {
+                        if (input && !input.disabled) {
+                            input.value = latestVal;
+                            input.disabled = true;
+                            if (saveBtn) saveBtn.style.display = 'none';
+                            if (editBtn) editBtn.style.display = 'flex';
+                        }
+                        if (container) container.classList.remove('limit-reached');
+                        if (warnBox) warnBox.style.display = 'none';
                     }
                     
                     if (teacherDiv) {
                         let html = '<ul>';
-                        let count = 1;
+                        let c = 1;
                         for (let key in attempts) {
-                            html += `<li>Попытка ${count}: <b>${attempts[key].text}</b> <span class="time">(${attempts[key].time})</span></li>`;
-                            count++;
+                            html += `<li>Попытка ${c}: <b>${attempts[key].text}</b> <span class="time">(${attempts[key].time})</span></li>`;
+                            c++;
                         }
                         html += '</ul>';
+                        if (count >= 5) html += '<div style="color: red; font-size: 12px; margin-top: 5px;">Лимит исчерпан</div>';
                         teacherDiv.innerHTML = html;
                     }
                 } else {
@@ -1775,15 +1381,21 @@
     function saveStudentAnswer(taskId) {
         const input = document.getElementById('input-' + taskId);
         const val = input.value.trim();
-        if (val === '') {
-            alert('Пожалуйста, введите ответ.');
-            return;
-        }
+        if (val === '') { alert('Пожалуйста, введите ответ.'); return; }
 
         if (isFirebaseConfigured && db) {
-            db.ref('student_answers/' + taskId).push({
-                text: val,
-                time: new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})
+            const ref = db.ref('student_answers/' + taskId);
+            ref.once('value').then(snapshot => {
+                const attempts = snapshot.val() || {};
+                const count = Object.keys(attempts).length;
+                if (count >= 5) { alert('Вы исчерпали лимит попыток.'); return; }
+                
+                input.disabled = true;
+                document.getElementById('save-btn-' + taskId).style.display = 'none';
+                ref.push({
+                    text: val,
+                    time: new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})
+                });
             });
         } else {
             input.disabled = true;
@@ -1794,14 +1406,20 @@
 
     function editStudentAnswer(taskId) {
         const input = document.getElementById('input-' + taskId);
-        const saveBtn = document.getElementById('save-btn-' + taskId);
-        const editBtn = document.getElementById('edit-btn-' + taskId);
-        
         input.disabled = false;
         input.focus();
-        saveBtn.style.display = 'flex';
-        editBtn.style.display = 'none';
+        document.getElementById('save-btn-' + taskId).style.display = 'flex';
+        document.getElementById('edit-btn-' + taskId).style.display = 'none';
     }
+
+    document.querySelectorAll('.student-input').forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                saveStudentAnswer(this.id.replace('input-', ''));
+            }
+        });
+    });
 </script>
 
 </body>
