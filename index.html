@@ -733,7 +733,7 @@
                 </div>
 
                 <div class="main-content">
-                    <!-- БЛОК 1: ШИНЫ -->
+                    <!-- БЛОК 1: ШИНЫ + ГРАФИКИ -->
                     <div id="p-block1" class="block-content active">
                         <h2>Задание 1. Практические задачи (Шины)</h2>
                         <div class="task-block">
@@ -742,7 +742,6 @@
                             <p>Для маркировки автомобильных шин применяется единая система обозначений. Например, <b>195/65 R15</b> (рис. 1). Первое число (195) обозначает ширину шины в миллиметрах (параметр B на рисунке 2). Второе число (65) — процентное отношение высоты боковины (параметр H на рисунке 2) к ширине шины, то есть 100·H/B. Последующая буква обозначает тип конструкции шины. В данном примере буква R означает, что шина радиальная. За обозначением типа конструкции шины идёт число, указывающее диаметр диска колеса d в дюймах (в одном дюйме 25,4 мм).</p>
                             
                             <div class="tire-image-container">
-                                <!-- SVG схемы шины -->
                                 <svg width="650" height="250" viewBox="0 0 650 250" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
                                     <g transform="translate(20, 10)">
                                         <path d="M 20 180 A 110 110 0 0 1 240 180 L 220 180 A 90 90 0 0 0 40 180 Z" fill="#333"/>
@@ -859,6 +858,34 @@
                                     <div class="limit-warning" id="warn-p5">Лимит попыток исчерпан.</div>
                                 </div>
                             </div>
+                        </div>
+
+                        <h3>Графики функции (№22)</h3>
+                        <div class="task-block">
+                            <div class="task-title">Задача 1</div>
+                            <p>Постройте график функции <br>
+                            <b>y = ((x² − 4)(x + 3)) / (x + 2)</b><br>
+                            и определите, при каких значениях k прямая y = kx имеет с графиком ровно одну общую точку.</p>
+                            <div id="ans-pg1" class="answer-box"><b>Ответ:</b> k = 2</div>
+                            <div class="student-answer-container" id="container-pg1">
+                                <input type="text" id="input-pg1" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-pg1" class="icon-btn" onclick="saveStudentAnswer('pg1')">✓</button>
+                                <button id="edit-btn-pg1" class="icon-btn" onclick="editStudentAnswer('pg1')" style="display: none;">✎</button>
+                            </div>
+                            <div class="limit-warning" id="warn-pg1">Лимит попыток исчерпан.</div>
+                        </div>
+                        <div class="task-block">
+                            <div class="task-title">Задача 2</div>
+                            <p>Постройте график функции <br>
+                            <b>y = ((x² − 1)(x − 2)) / (x + 1)</b><br>
+                            и определите, при каких значениях k прямая y = kx имеет с графиком ровно одну общую точку.</p>
+                            <div id="ans-pg2" class="answer-box"><b>Ответ:</b> k = −6; k = −3 ± 2√2</div>
+                            <div class="student-answer-container" id="container-pg2">
+                                <input type="text" id="input-pg2" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-pg2" class="icon-btn" onclick="saveStudentAnswer('pg2')">✓</button>
+                                <button id="edit-btn-pg2" class="icon-btn" onclick="editStudentAnswer('pg2')" style="display: none;">✎</button>
+                            </div>
+                            <div class="limit-warning" id="warn-pg2">Лимит попыток исчерпан.</div>
                         </div>
                     </div>
 
@@ -994,7 +1021,7 @@
 
                     <!-- БЛОК УЧИТЕЛЯ: ФИЗГУМ ЗАДАНИЕ 1 -->
                     <div id="t-blockp1" class="block-content">
-                        <h2>Физгум - Задание 1 (Шины)</h2>
+                        <h2>Физгум - Задание 1 (Шины и Графики)</h2>
                         <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
                             <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
                             <div class="teacher-controls">
@@ -1003,6 +1030,8 @@
                                 <button class="toggle-btn" id="btn-p3" onclick="toggleAnswer('p3')">Шины 3</button>
                                 <button class="toggle-btn" id="btn-p4" onclick="toggleAnswer('p4')">Шины 4</button>
                                 <button class="toggle-btn" id="btn-p5" onclick="toggleAnswer('p5')">Шины 5</button>
+                                <button class="toggle-btn" id="btn-pg1" onclick="toggleAnswer('pg1')">График 1</button>
+                                <button class="toggle-btn" id="btn-pg2" onclick="toggleAnswer('pg2')">График 2</button>
                             </div>
                             <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
                             <div id="teacher-history-p1">
@@ -1012,12 +1041,83 @@
                                     <div><b>Шины 3:</b> <div id="teacher-student-ans-p3" class="teacher-student-answers">Пока нет ответов.</div></div>
                                     <div><b>Шины 4:</b> <div id="teacher-student-ans-p4" class="teacher-student-answers">Пока нет ответов.</div></div>
                                     <div><b>Шины 5:</b> <div id="teacher-student-ans-p5" class="teacher-student-answers">Пока нет ответов.</div></div>
+                                    <div><b>График 1:</b> <div id="teacher-student-ans-pg1" class="teacher-student-answers">Пока нет ответов.</div></div>
+                                    <div><b>График 2:</b> <div id="teacher-student-ans-pg2" class="teacher-student-answers">Пока нет ответов.</div></div>
                                 </div>
                             </div>
                         </div>
                         <h3>Решения</h3>
-                        <details><summary>Разбор</summary>
+                        <details open><summary>Разбор Шин</summary>
                             <p><b>1:</b> 235. <b>2:</b> 19,25. <b>3:</b> 6,3. <b>4:</b> 685,9. <b>5:</b> 5,6.</p>
+                        </details>
+                        <details open><summary>Разбор Графиков</summary>
+                            <div style="margin-bottom: 40px;">
+                                <h4 style="margin-bottom: 10px; color: var(--text);">Задача 1</h4>
+                                <div class="math-block">
+                                    y = <span class="frac"><span class="num">(x² − 4)(x + 3)</span><span class="den">x + 2</span></span> = <span class="frac"><span class="num">(x − 2)(x + 2)(x + 3)</span><span class="den">x + 2</span></span>
+                                </div>
+                                <p class="math-text">Так как x ≠ −2, то</p>
+                                <div class="math-block">
+                                    y = (x − 2)(x + 3) = x² + x − 6, &nbsp;&nbsp;&nbsp; x ≠ −2.
+                                </div>
+                                <p class="math-text">График — парабола с «выколотой» точкой (−2; −4).</p>
+                                <p class="math-text">Найдём точки пересечения с прямой y = kx:</p>
+                                <div class="math-block">x² + (1 − k)x − 6 = 0.</div>
+                                <p class="math-text">Ровно одна общая точка будет тогда, когда один из корней равен −2. Подставим x = −2:</p>
+                                <div class="math-block">4 − 2(1 − k) − 6 = 0 &rArr; 2k − 4 = 0 &rArr; k = 2.</div>
+                                <p class="math-text">Проверка: при k = 2 прямая y = 2x. Остаётся только x = 3, то есть одна общая точка.</p>
+                                <div class="solution-answer">Ответ: k = 2.</div>
+                                <div class="teacher-graph-container">
+                                    <svg width="460" height="340" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                                        <defs>
+                                            <pattern id="grid-teacher1" width="20" height="20" patternUnits="userSpaceOnUse">
+                                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E0E0E0" stroke-width="1"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="460" height="340" fill="url(#grid-teacher1)" />
+                                        <line x1="20" y1="200" x2="440" y2="200" stroke="#E0D8CD" stroke-width="2"/>
+                                        <line x1="230" y1="20" x2="230" y2="320" stroke="#E0D8CD" stroke-width="2"/>
+                                        <text x="430" y="215" font-size="14" fill="#333" font-weight="bold">x</text>
+                                        <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
+                                        <path d="M 150,80 Q 220,325 290,80" fill="none" stroke="#C8A2C8" stroke-width="3"/>
+                                        <line x1="160" y1="340" x2="280" y2="100" stroke="#333" stroke-width="2" stroke-dasharray="6"/>
+                                        <circle cx="190" cy="280" r="5" fill="#fff" stroke="#C8A2C8" stroke-width="2"/>
+                                        <text x="200" y="295" font-size="13" fill="#333" font-weight="bold">(-2; -4)</text>
+                                    </svg>
+                                </div>
+                            </div>
+                            <hr style="border: 0; height: 1px; background: var(--border); margin: 30px 0;">
+                            <div>
+                                <h4 style="margin-bottom: 10px; color: var(--text);">Задача 2</h4>
+                                <div class="math-block">
+                                    y = <span class="frac"><span class="num">(x² − 1)(x − 2)</span><span class="den">x + 1</span></span> = <span class="frac"><span class="num">(x − 1)(x + 1)(x − 2)</span><span class="den">x + 1</span></span>
+                                </div>
+                                <p class="math-text">Так как x ≠ −1, то</p>
+                                <div class="math-block">
+                                    y = (x − 1)(x − 2) = x² − 3x + 2, &nbsp;&nbsp;&nbsp; x ≠ −1.
+                                </div>
+                                <p class="math-text">График — парабола с «выколотой» точкой (−1; 6).</p>
+                                <p class="math-text">Найдём точки пересечения с прямой y = kx:</p>
+                                <div class="math-block">x² − (k + 3)x + 2 = 0.</div>
+                                <p class="math-text"><b>1 случай:</b> Один из корней равен −1. Подставим x = −1:</p>
+                                <div class="math-block">1 + k + 3 + 2 = 0 &rArr; k = −6.</div>
+                                <p class="math-text"><b>2 случай:</b> Прямая касается параболы (D = 0).</p>
+                                <div class="math-block">(k + 3)² − 8 = 0 &rArr; k = −3 ± 2√2.</div>
+                                <div class="solution-answer">Ответ: k = −6; k = −3 − 2√2; k = −3 + 2√2.</div>
+                                <div class="teacher-graph-container">
+                                    <svg width="460" height="340" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                                        <rect width="460" height="340" fill="url(#grid-teacher1)" />
+                                        <line x1="20" y1="200" x2="440" y2="200" stroke="#E0D8CD" stroke-width="2"/>
+                                        <line x1="230" y1="20" x2="230" y2="320" stroke="#E0D8CD" stroke-width="2"/>
+                                        <text x="430" y="215" font-size="14" fill="#333" font-weight="bold">x</text>
+                                        <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
+                                        <path d="M 130,40 Q 260,210 390,40" fill="none" stroke="#C8A2C8" stroke-width="3"/>
+                                        <line x1="210" y1="320" x2="250" y2="80" stroke="#333" stroke-width="2" stroke-dasharray="6"/>
+                                        <circle cx="210" cy="80" r="5" fill="#fff" stroke="#C8A2C8" stroke-width="2"/>
+                                        <text x="160" y="70" font-size="13" fill="#333" font-weight="bold">(-1; 6)</text>
+                                    </svg>
+                                </div>
+                            </div>
                         </details>
                     </div>
 
@@ -1046,18 +1146,59 @@
                             <div id="teacher-history-p3"></div>
                         </div>
                         <h3>Решения</h3>
-                        <details><summary>Разбор Арифметики</summary>
+                        <details open><summary>Разбор Арифметики</summary>
                             <div id="teacher-solutions-p3-arith"></div>
                         </details>
-                        <details><summary>Разбор Графика</summary>
-                            <p><b>Задача:</b> y = ((x² − 4)(x − 1)) / (x + 2)</p>
-                            <p>1. ОДЗ: x ≠ -2.</p>
-                            <p>2. Упрощение: y = ((x-2)(x+2)(x-1))/(x+2) = (x-2)(x-1) = x² - 3x + 2.</p>
-                            <p>3. Выколотая точка x = -2: y = (-2)² - 3(-2) + 2 = 4 + 6 + 2 = 12. Точка (-2; 12).</p>
-                            <p>4. Прямая y = kx. Одна общая точка:</p>
-                            <p>А) проходит через выколотую: 12 = k(-2) => k = -6.</p>
-                            <p>Б) касается параболы: kx = x² - 3x + 2 => x² - (k+3)x + 2 = 0. D = (k+3)² - 8 = 0 => k = -3 ± 2√2.</p>
-                            <b>Ответ: k = -6; k = -3 - 2√2; k = -3 + 2√2.</b>
+                        <details open><summary>Разбор Графика</summary>
+                            <div class="math-block">
+                                y = <span class="frac"><span class="num">(x² − 4)(x − 1)</span><span class="den">x + 2</span></span> = <span class="frac"><span class="num">(x − 2)(x + 2)(x − 1)</span><span class="den">x + 2</span></span>
+                            </div>
+                            <p class="math-text">Так как x ≠ −2, то</p>
+                            <div class="math-block">
+                                y = (x − 2)(x − 1) = x² − 3x + 2, &nbsp;&nbsp;&nbsp; x ≠ −2.
+                            </div>
+                            <p class="math-text">То есть график — парабола с «выколотой» точкой. Найдем её координаты:</p>
+                            <p class="math-text">x = -2, y = (-2)² - 3(-2) + 2 = 4 + 6 + 2 = 12. Точка (-2; 12).</p>
+                            <p class="math-text">Найдём точки пересечения с прямой y = kx:</p>
+                            <div class="math-block">
+                                x² − 3x + 2 = kx &rArr; x² − (k + 3)x + 2 = 0.
+                            </div>
+                            <p class="math-text">Ровно одна общая точка будет в двух случаях:</p>
+                            <p class="math-text"><b>1 случай:</b> Один из корней равен −2 (выколотая точка). Подставим x = −2:</p>
+                            <div class="math-block">
+                                4 - (-2)(k + 3) + 2 = 0 &rArr; 4 + 2k + 6 + 2 = 0 &rArr; 2k + 12 = 0 &rArr; k = -6.
+                            </div>
+                            <p class="math-text"><b>2 случай:</b> Прямая касается параболы (D = 0).</p>
+                            <div class="math-block">
+                                D = (−(k + 3))² − 4·1·2 = (k + 3)² − 8 = 0 &rArr; k + 3 = ±2√2 &rArr; k = −3 ± 2√2.
+                            </div>
+                            <div class="solution-answer">Ответ: k = -6; k = -3 - 2√2; k = -3 + 2√2.</div>
+                            
+                            <div class="teacher-graph-container">
+                                <svg width="460" height="340" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                                    <defs>
+                                        <pattern id="grid-teacher3" width="20" height="20" patternUnits="userSpaceOnUse">
+                                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E0E0E0" stroke-width="1"/>
+                                        </pattern>
+                                    </defs>
+                                    <rect width="460" height="340" fill="url(#grid-teacher3)" />
+                                    <!-- Оси (смещены для отображения y=12) -->
+                                    <line x1="20" y1="280" x2="440" y2="280" stroke="#E0D8CD" stroke-width="2"/>
+                                    <line x1="230" y1="20" x2="230" y2="320" stroke="#E0D8CD" stroke-width="2"/>
+                                    <text x="430" y="295" font-size="14" fill="#333" font-weight="bold">x</text>
+                                    <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
+                                    
+                                    <!-- Парабола (вершина 1.5, -0.25; корни 1, 2) -->
+                                    <path d="M 130,130 Q 260,300 390,130" fill="none" stroke="#C8A2C8" stroke-width="3"/>
+                                    
+                                    <!-- Прямая y = -6x (пример) -->
+                                    <line x1="210" y1="320" x2="250" y2="80" stroke="#333" stroke-width="2" stroke-dasharray="6"/>
+                                    
+                                    <!-- Выколотая точка (-2, 12) -->
+                                    <circle cx="190" cy="40" r="5" fill="#fff" stroke="#C8A2C8" stroke-width="2"/>
+                                    <text x="200" y="50" font-size="13" fill="#333" font-weight="bold">(-2; 12)</text>
+                                </svg>
+                            </div>
                         </details>
                     </div>
 
@@ -1327,7 +1468,7 @@
             const data = snapshot.val() || {};
             const allTasks = [
                 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'wa1', 'wa2', 'wa3', 
-                'p1', 'p2', 'p3', 'p4', 'p5', 'pg3',
+                'p1', 'p2', 'p3', 'p4', 'p5', 'pg1', 'pg2', 'pg3',
                 'w2-1', 'w2-2', 'w2-3', 'w2-4', 'w2-5', 'w2-6', 'w2-7', 'w2-8', 'w2-9', 'w2-10'
             ];
             w3Tasks.forEach(t => allTasks.push(t.id));
@@ -1354,7 +1495,9 @@
                 if (taskId.startsWith('w3-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
                 else if (taskId.startsWith('p2-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
                 else if (taskId.startsWith('pa')) btn.textContent = 'Задача ' + taskId.replace('pa', '');
-                else if (taskId === 'pg3') btn.textContent = 'График 1';
+                else if (taskId === 'pg1') btn.textContent = 'График 1';
+                else if (taskId === 'pg2') btn.textContent = 'График 2';
+                else if (taskId === 'pg3') btn.textContent = 'График 3';
                 else if (taskId.startsWith('w2-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
                 else if (taskId.startsWith('w') && !taskId.startsWith('wa')) {
                     if(taskId === 'w1') btn.textContent = 'Задача 1 (Геом)';
@@ -1398,7 +1541,7 @@
             const data = snapshot.val() || {};
             const allTasks = [
                 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'wa1', 'wa2', 'wa3', 
-                'p1', 'p2', 'p3', 'p4', 'p5', 'pg3',
+                'p1', 'p2', 'p3', 'p4', 'p5', 'pg1', 'pg2', 'pg3',
                 'w2-1', 'w2-2', 'w2-3', 'w2-4', 'w2-5', 'w2-6', 'w2-7', 'w2-8', 'w2-9', 'w2-10'
             ];
             w3Tasks.forEach(t => allTasks.push(t.id));
@@ -1434,7 +1577,6 @@
                             ansBtn.classList.add('active');
                         }
                     } else {
-                        // Если пользователь сейчас редактирует, не перебиваем его ввод
                         if (input && input.disabled) {
                             input.value = latestVal;
                             if (saveBtn) saveBtn.style.display = 'none';
@@ -1506,11 +1648,4 @@
         input.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                saveStudentAnswer(this.id.replace('input-', ''));
-            }
-        });
-    });
-</script>
-
-</body>
-</html>
+                save
