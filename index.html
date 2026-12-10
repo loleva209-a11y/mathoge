@@ -1268,18 +1268,13 @@
         { id: 'pa15', text: '11/4 - 2/5', ans: '2,35', sol: '2,75 - 0,4 = 2,35' }
     ];
 
-    // Динамическое создание HTML для новых задач
     function renderDynamicTasks() {
-        // Сварщик Задание 3
         const w3Container = document.getElementById('w3-tasks-container');
         const w3TeacherControls = document.getElementById('teacher-controls-w3');
         const w3TeacherSols = document.getElementById('teacher-solutions-w3');
         const w3TeacherHistory = document.getElementById('teacher-history-w3');
         
-        let w3Html = '';
-        let w3CtrlHtml = '';
-        let w3SolsHtml = '';
-        let w3HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
+        let w3Html = '', w3CtrlHtml = '', w3SolsHtml = '', w3HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
 
         w3Tasks.forEach(t => {
             w3Html += `
@@ -1306,16 +1301,12 @@
         w3TeacherSols.innerHTML = w3SolsHtml;
         w3TeacherHistory.innerHTML = w3HistHtml;
 
-        // Физгум Задание 2
         const p2Container = document.getElementById('p2-tasks-container');
         const p2TeacherControls = document.getElementById('teacher-controls-p2');
         const p2TeacherSols = document.getElementById('teacher-solutions-p2');
         const p2TeacherHistory = document.getElementById('teacher-history-p2');
 
-        let p2Html = '';
-        let p2CtrlHtml = '';
-        let p2SolsHtml = '';
-        let p2HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
+        let p2Html = '', p2CtrlHtml = '', p2SolsHtml = '', p2HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
 
         p2Tasks.forEach(t => {
             p2Html += `
@@ -1343,16 +1334,12 @@
         p2TeacherSols.innerHTML = p2SolsHtml;
         p2TeacherHistory.innerHTML = p2HistHtml;
 
-        // Физгум Задание 3
         const p3Container = document.getElementById('p3-arith-container');
         const p3TeacherControls = document.getElementById('teacher-controls-p3');
         const p3TeacherSols = document.getElementById('teacher-solutions-p3-arith');
         const p3TeacherHistory = document.getElementById('teacher-history-p3');
 
-        let p3Html = '';
-        let p3CtrlHtml = '';
-        let p3SolsHtml = '';
-        let p3HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
+        let p3Html = '', p3CtrlHtml = '', p3SolsHtml = '', p3HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
 
         paTasks.forEach(t => {
             p3Html += `
@@ -1382,7 +1369,6 @@
 
     renderDynamicTasks();
 
-    // --- Логика Firebase ---
     if (isFirebaseConfigured) {
         const script = document.createElement('script');
         script.src = "https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js";
@@ -1648,4 +1634,12 @@
         input.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                save
+                const taskId = this.id.replace('input-', '');
+                saveStudentAnswer(taskId);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
