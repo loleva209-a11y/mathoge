@@ -8,11 +8,13 @@
     <style>
         :root {
             --accent: #C8A2C8;
-            --gray: #BBBBBB;
-            --text: #333333; /* Темно-серый для лучшей читаемости */
+            --border: #E0D8CD; /* Мягкий бежевый для границ */
+            --text: #333333;
             --text-light: #555555;
-            --bg: #FFFFFF;
-            --light-bg: #F9F9F9;
+            --bg: #F3EFE6; /* Светлый шампань */
+            --container-bg: #FDFBF7; 
+            --task-bg: #F9F6F0; /* Чуть темнее фона для карточек */
+            --white: #FFFFFF;
         }
 
         * {
@@ -32,14 +34,16 @@
         .container {
             max-width: 1000px;
             margin: 0 auto;
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
             padding: 30px;
+            background-color: var(--container-bg);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
         }
 
         /* Стили вкладок */
         .tabs {
             display: flex;
-            border-bottom: 1px solid var(--gray);
+            border-bottom: 1px solid var(--border);
             margin-bottom: 20px;
         }
 
@@ -79,7 +83,8 @@
         .login-box {
             text-align: center;
             padding: 40px 20px;
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
+            background-color: var(--white);
         }
         
         .login-box h3 {
@@ -93,7 +98,7 @@
         .login-box input {
             padding: 10px;
             font-size: 14px;
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
             width: 150px;
             text-align: center;
             letter-spacing: 2px;
@@ -128,11 +133,11 @@
             display: none;
         }
 
-        /* Кнопка меню (мобильная/скрываемая) */
+        /* Кнопка меню */
         .menu-toggle {
             display: block;
-            background: none;
-            border: 1px solid var(--gray);
+            background: var(--white);
+            border: 1px solid var(--border);
             padding: 8px 12px;
             font-size: 14px;
             cursor: pointer;
@@ -152,7 +157,7 @@
         .sidebar {
             width: 250px;
             flex-shrink: 0;
-            border-right: 1px solid var(--gray);
+            border-right: 1px solid var(--border);
             padding-right: 20px;
             display: none; 
         }
@@ -172,7 +177,7 @@
             cursor: pointer;
             width: 100%;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--border);
             transition: color 0.2s;
         }
 
@@ -201,7 +206,7 @@
         /* Оформление задач */
         h2 {
             font-size: 18px;
-            border-bottom: 1px solid var(--gray);
+            border-bottom: 1px solid var(--border);
             padding-bottom: 10px;
             margin-top: 0;
             margin-bottom: 20px;
@@ -220,10 +225,10 @@
         }
 
         .task-block {
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
             padding: 20px;
             margin-bottom: 15px;
-            background-color: var(--bg);
+            background-color: var(--task-bg);
         }
 
         .task-title {
@@ -239,6 +244,8 @@
             margin: 15px 0;
             max-width: 100%;
             height: auto;
+            background-color: var(--white);
+            border: 1px solid var(--border);
         }
 
         /* Скрытый ответ для ученика */
@@ -246,10 +253,59 @@
             display: none;
             margin-top: 15px;
             padding: 12px;
-            background-color: var(--light-bg);
+            background-color: var(--white);
             border-left: 3px solid var(--accent);
             font-size: 15px;
             color: var(--text);
+        }
+
+        /* Поля ввода для учеников */
+        .student-answer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            background-color: var(--white);
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        .student-input {
+            flex-grow: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .student-input:focus {
+            border-color: var(--accent);
+        }
+
+        .student-input:disabled {
+            background-color: #f7f7f7;
+            color: #555;
+        }
+
+        .icon-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 38px;
+            height: 38px;
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background-color: #b08cb0;
         }
 
         /* Таблицы */
@@ -258,26 +314,27 @@
             border-collapse: collapse;
             margin: 15px 0;
             font-size: 14px;
+            background-color: var(--white);
         }
 
         th, td {
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
             padding: 8px;
             text-align: center;
             color: var(--text);
         }
 
         th {
-            background-color: var(--light-bg);
+            background-color: var(--task-bg);
             font-weight: bold;
         }
 
-        /* Для ответов учителя (Аккордеон) */
+        /* Для ответов учителя */
         details {
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
             padding: 15px;
             margin-top: 10px;
-            background-color: var(--light-bg);
+            background-color: var(--white);
         }
 
         summary {
@@ -302,7 +359,7 @@
 
         .toggle-btn {
             padding: 8px 12px;
-            background-color: #fff;
+            background-color: var(--white);
             color: var(--text);
             border: 1px solid var(--accent);
             cursor: pointer;
@@ -320,6 +377,31 @@
         .toggle-btn.active {
             background-color: var(--accent);
             color: #fff;
+        }
+
+        /* Блок с ответами ученика в кабинете учителя */
+        .teacher-student-answers {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+        
+        .teacher-student-answers ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .teacher-student-answers li {
+            margin-bottom: 5px;
+        }
+        
+        .teacher-student-answers .time {
+            color: #777;
+            font-size: 11px;
+            margin-left: 5px;
         }
 
         /* Математические блоки */
@@ -358,29 +440,30 @@
 
         /* Выделенный ответ */
         .solution-answer {
-            background-color: #fff;
+            background-color: var(--task-bg);
             padding: 10px;
             border-left: 3px solid var(--accent);
             font-weight: bold;
             margin-top: 15px;
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
             color: var(--text);
         }
 
         /* Контейнер для графиков */
         .teacher-graph-container {
             margin: 15px 0;
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
             padding: 10px;
             display: inline-block;
-            background-color: #fff;
+            background-color: var(--white);
         }
         
         .tire-image-container {
             text-align: center;
             margin: 20px 0;
             padding: 15px;
-            border: 1px solid var(--gray);
+            border: 1px solid var(--border);
+            background-color: var(--white);
         }
         
         .stmt-list {
@@ -393,7 +476,7 @@
         .teacher-solution-block {
             margin-bottom: 20px;
             padding-bottom: 15px;
-            border-bottom: 1px dashed var(--gray);
+            border-bottom: 1px dashed var(--border);
         }
         .teacher-solution-block:last-child {
             border-bottom: none;
@@ -450,7 +533,7 @@
                             <p>На отрезке AB выбрана точка C так, что AC = 9 и BC = 7. Построена окружность с центром A, проходящая через C. Найдите длину отрезка касательной, проведённой из точки B к этой окружности.</p>
                             <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
                                 <circle cx="80" cy="90" r="40" stroke="#C8A2C8" stroke-width="2" fill="none"/>
-                                <line x1="80" y1="90" x2="220" y2="90" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="4"/>
+                                <line x1="80" y1="90" x2="220" y2="90" stroke="#E0D8CD" stroke-width="1.5" stroke-dasharray="4"/>
                                 <circle cx="80" cy="90" r="3" fill="#C8A2C8"/>
                                 <text x="65" y="85" font-size="14" fill="#333" font-weight="bold">A</text>
                                 <circle cx="220" cy="90" r="3" fill="#333"/>
@@ -464,6 +547,11 @@
                                 <text x="110" y="70" font-size="12" fill="#C8A2C8">R</text>
                             </svg>
                             <div id="ans-w1" class="answer-box"><b>Ответ:</b> 12</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w1" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w1" class="icon-btn" onclick="saveStudentAnswer('w1')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w1" class="icon-btn" onclick="editStudentAnswer('w1')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -471,8 +559,8 @@
                             <p>Хорды AC и BD окружности пересекаются в точке P, BP = 20, CP = 30, DP = 24. Найдите AP.</p>
                             <svg width="300" height="180" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
                                 <circle cx="150" cy="90" r="70" stroke="#C8A2C8" stroke-width="2" fill="none"/>
-                                <line x1="80" y1="40" x2="220" y2="140" stroke="#BBBBBB" stroke-width="2"/>
-                                <line x1="80" y1="140" x2="220" y2="40" stroke="#BBBBBB" stroke-width="2"/>
+                                <line x1="80" y1="40" x2="220" y2="140" stroke="#E0D8CD" stroke-width="2"/>
+                                <line x1="80" y1="140" x2="220" y2="40" stroke="#E0D8CD" stroke-width="2"/>
                                 <circle cx="150" cy="90" r="3" fill="#C8A2C8"/>
                                 <text x="155" y="85" font-size="14" fill="#C8A2C8" font-weight="bold">P</text>
                                 <text x="65" y="35" font-size="14" fill="#333" font-weight="bold">A</text>
@@ -481,6 +569,11 @@
                                 <text x="225" y="35" font-size="14" fill="#333" font-weight="bold">D</text>
                             </svg>
                             <div id="ans-w2" class="answer-box"><b>Ответ:</b> 16</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2" class="icon-btn" onclick="saveStudentAnswer('w2')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2" class="icon-btn" onclick="editStudentAnswer('w2')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -496,12 +589,17 @@
                                 <text x="205" y="65" font-size="14" fill="#333" font-weight="bold">B</text>
                                 <line x1="100" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
                                 <line x1="200" y1="70" x2="150" y2="20" stroke="#C8A2C8" stroke-width="2"/>
-                                <line x1="100" y1="70" x2="200" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="4"/>
+                                <line x1="100" y1="70" x2="200" y2="70" stroke="#E0D8CD" stroke-width="1.5" stroke-dasharray="4"/>
                                 <text x="140" y="15" font-size="14" fill="#C8A2C8" font-weight="bold">C</text>
-                                <line x1="150" y1="120" x2="200" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="2"/>
-                                <line x1="150" y1="120" x2="100" y2="70" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="2"/>
+                                <line x1="150" y1="120" x2="200" y2="70" stroke="#E0D8CD" stroke-width="1.5" stroke-dasharray="2"/>
+                                <line x1="150" y1="120" x2="100" y2="70" stroke="#E0D8CD" stroke-width="1.5" stroke-dasharray="2"/>
                             </svg>
                             <div id="ans-w3" class="answer-box"><b>Ответ:</b> 36°</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w3" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w3" class="icon-btn" onclick="saveStudentAnswer('w3')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w3" class="icon-btn" onclick="editStudentAnswer('w3')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <h3>Практическая геометрия (№17)</h3>
@@ -523,6 +621,11 @@
                                 <text x="245" y="155" font-size="14" fill="#333" font-weight="bold">D</text>
                             </svg>
                             <div id="ans-w4" class="answer-box"><b>Ответ:</b> 40</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w4" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w4" class="icon-btn" onclick="saveStudentAnswer('w4')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w4" class="icon-btn" onclick="editStudentAnswer('w4')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -535,6 +638,11 @@
                                 <line x1="150" y1="40" x2="150" y2="140" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
                             </svg>
                             <div id="ans-w5" class="answer-box"><b>Ответ:</b> 12</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w5" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w5" class="icon-btn" onclick="saveStudentAnswer('w5')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w5" class="icon-btn" onclick="editStudentAnswer('w5')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -546,6 +654,11 @@
                                 <line x1="140" y1="60" x2="140" y2="120" stroke="#C8A2C8" stroke-width="1.5" stroke-dasharray="4"/>
                             </svg>
                             <div id="ans-w6" class="answer-box"><b>Ответ:</b> 40</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w6" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w6" class="icon-btn" onclick="saveStudentAnswer('w6')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w6" class="icon-btn" onclick="editStudentAnswer('w6')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <h3>Арифметика</h3>
@@ -554,16 +667,31 @@
                             <div class="task-title">Пример 1</div>
                             <p>Найдите значение выражения: (2,5 × 3,4 − 1,2) : 0,4</p>
                             <div id="ans-wa1" class="answer-box"><b>Ответ:</b> 18,25</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-wa1" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-wa1" class="icon-btn" onclick="saveStudentAnswer('wa1')" title="Сохранить">✓</button>
+                                <button id="edit-btn-wa1" class="icon-btn" onclick="editStudentAnswer('wa1')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
                         <div class="task-block">
                             <div class="task-title">Пример 2</div>
                             <p>Найдите значение выражения: 3/4 + 5/6 × 3/10 − 1/2</p>
                             <div id="ans-wa2" class="answer-box"><b>Ответ:</b> 0,5</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-wa2" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-wa2" class="icon-btn" onclick="saveStudentAnswer('wa2')" title="Сохранить">✓</button>
+                                <button id="edit-btn-wa2" class="icon-btn" onclick="editStudentAnswer('wa2')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
                         <div class="task-block">
                             <div class="task-title">Пример 3</div>
                             <p>Найдите значение выражения: (−3)² − 4 × 2 + (−5)³ : 25</p>
                             <div id="ans-wa3" class="answer-box"><b>Ответ:</b> -4</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-wa3" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-wa3" class="icon-btn" onclick="saveStudentAnswer('wa3')" title="Сохранить">✓</button>
+                                <button id="edit-btn-wa3" class="icon-btn" onclick="editStudentAnswer('wa3')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
                     </div>
 
@@ -581,6 +709,11 @@
                             </ol>
                             <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-1" class="answer-box"><b>Ответ:</b> 2</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-1" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-1" class="icon-btn" onclick="saveStudentAnswer('w2-1')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-1" class="icon-btn" onclick="editStudentAnswer('w2-1')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -593,6 +726,11 @@
                             </ol>
                             <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-2" class="answer-box"><b>Ответ:</b> 1</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-2" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-2" class="icon-btn" onclick="saveStudentAnswer('w2-2')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-2" class="icon-btn" onclick="editStudentAnswer('w2-2')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -605,6 +743,11 @@
                             </ol>
                             <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-3" class="answer-box"><b>Ответ:</b> 1</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-3" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-3" class="icon-btn" onclick="saveStudentAnswer('w2-3')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-3" class="icon-btn" onclick="editStudentAnswer('w2-3')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -617,6 +760,11 @@
                             </ol>
                             <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-4" class="answer-box"><b>Ответ:</b> 1</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-4" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-4" class="icon-btn" onclick="saveStudentAnswer('w2-4')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-4" class="icon-btn" onclick="editStudentAnswer('w2-4')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -629,6 +777,11 @@
                             </ol>
                             <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-5" class="answer-box"><b>Ответ:</b> 2</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-5" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-5" class="icon-btn" onclick="saveStudentAnswer('w2-5')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-5" class="icon-btn" onclick="editStudentAnswer('w2-5')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -641,6 +794,11 @@
                             </ol>
                             <p>В ответ запишите номер истинного высказывания.</p>
                             <div id="ans-w2-6" class="answer-box"><b>Ответ:</b> 3</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-6" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-6" class="icon-btn" onclick="saveStudentAnswer('w2-6')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-6" class="icon-btn" onclick="editStudentAnswer('w2-6')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -653,6 +811,11 @@
                             </ol>
                             <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
                             <div id="ans-w2-7" class="answer-box"><b>Ответ:</b> 13</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-7" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-7" class="icon-btn" onclick="saveStudentAnswer('w2-7')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-7" class="icon-btn" onclick="editStudentAnswer('w2-7')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -665,6 +828,11 @@
                             </ol>
                             <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
                             <div id="ans-w2-8" class="answer-box"><b>Ответ:</b> 12</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-8" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-8" class="icon-btn" onclick="saveStudentAnswer('w2-8')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-8" class="icon-btn" onclick="editStudentAnswer('w2-8')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -677,6 +845,11 @@
                             </ol>
                             <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
                             <div id="ans-w2-9" class="answer-box"><b>Ответ:</b> 13</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-9" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-9" class="icon-btn" onclick="saveStudentAnswer('w2-9')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-9" class="icon-btn" onclick="editStudentAnswer('w2-9')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
 
                         <div class="task-block">
@@ -689,6 +862,11 @@
                             </ol>
                             <p>В ответе запишите номера выбранных утверждений без пробелов, запятых и других дополнительных символов.</p>
                             <div id="ans-w2-10" class="answer-box"><b>Ответ:</b> 13</div>
+                            <div class="student-answer-container">
+                                <input type="text" id="input-w2-10" class="student-input" placeholder="Введите ответ...">
+                                <button id="save-btn-w2-10" class="icon-btn" onclick="saveStudentAnswer('w2-10')" title="Сохранить">✓</button>
+                                <button id="edit-btn-w2-10" class="icon-btn" onclick="editStudentAnswer('w2-10')" style="display: none;" title="Изменить">✎</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -730,7 +908,7 @@
                                     <!-- РИС. 1 -->
                                     <g transform="translate(20, 10)">
                                         <path d="M 20 180 A 110 110 0 0 1 240 180 L 220 180 A 90 90 0 0 0 40 180 Z" fill="#333"/>
-                                        <path d="M 60 180 A 70 70 0 0 1 200 180 L 190 180 A 60 60 0 0 0 70 180 Z" fill="#BBBBBB"/>
+                                        <path d="M 60 180 A 70 70 0 0 1 200 180 L 190 180 A 60 60 0 0 0 70 180 Z" fill="#E0D8CD"/>
                                         <path d="M 20 180 A 110 110 0 0 1 240 180" fill="none" stroke="#555" stroke-width="15" stroke-dasharray="10 8"/>
                                         <defs>
                                             <path id="arcPath" d="M 45 150 A 85 85 0 0 1 215 150"/>
@@ -764,18 +942,18 @@
                                         <text x="90" y="185" font-family="Arial, sans-serif" font-size="14" fill="#333">H</text>
 
                                         <rect x="120" y="30" width="40" height="160" rx="2" fill="#333"/>
-                                        <rect x="135" y="50" width="10" height="120" fill="#BBBBBB"/>
+                                        <rect x="135" y="50" width="10" height="120" fill="#E0D8CD"/>
                                         <path d="M 120 40 L 160 40 M 120 60 L 160 60 M 120 80 L 160 80 M 120 100 L 160 100 M 120 120 L 160 120 M 120 140 L 160 140 M 120 160 L 160 160 M 120 180 L 160 180" stroke="#555" stroke-width="2"/>
 
-                                        <ellipse cx="210" cy="110" rx="20" ry="80" fill="#BBBBBB" stroke="#777" stroke-width="2"/>
-                                        <ellipse cx="210" cy="110" rx="15" ry="60" fill="#F9F9F9" stroke="#BBBBBB" stroke-width="1"/>
+                                        <ellipse cx="210" cy="110" rx="20" ry="80" fill="#E0D8CD" stroke="#777" stroke-width="2"/>
+                                        <ellipse cx="210" cy="110" rx="15" ry="60" fill="#F9F9F9" stroke="#E0D8CD" stroke-width="1"/>
                                         
                                         <circle cx="210" cy="110" r="8" fill="#777"/>
                                         <circle cx="210" cy="70" r="4" fill="#777"/>
                                         <circle cx="210" cy="150" r="4" fill="#777"/>
                                         
-                                        <line x1="160" y1="30" x2="200" y2="30" stroke="#BBBBBB" stroke-width="1" stroke-dasharray="3"/>
-                                        <line x1="160" y1="190" x2="200" y2="190" stroke="#BBBBBB" stroke-width="1" stroke-dasharray="3"/>
+                                        <line x1="160" y1="30" x2="200" y2="30" stroke="#E0D8CD" stroke-width="1" stroke-dasharray="3"/>
+                                        <line x1="160" y1="190" x2="200" y2="190" stroke="#E0D8CD" stroke-width="1" stroke-dasharray="3"/>
 
                                         <line x1="120" y1="210" x2="160" y2="210" stroke="#333" stroke-width="1.5"/>
                                         <line x1="120" y1="205" x2="120" y2="215" stroke="#333" stroke-width="1.5"/>
@@ -827,26 +1005,51 @@
                                     <div class="task-title">Задание 1</div>
                                     <p>Шины какой наибольшей ширины можно устанавливать на автомобиль, если диаметр диска равен 17 дюймам? Ответ дайте в миллиметрах.</p>
                                     <div id="ans-p1" class="answer-box"><b>Ответ:</b> 235</div>
+                                    <div class="student-answer-container">
+                                        <input type="text" id="input-p1" class="student-input" placeholder="Введите ответ...">
+                                        <button id="save-btn-p1" class="icon-btn" onclick="saveStudentAnswer('p1')" title="Сохранить">✓</button>
+                                        <button id="edit-btn-p1" class="icon-btn" onclick="editStudentAnswer('p1')" style="display: none;" title="Изменить">✎</button>
+                                    </div>
                                 </div>
                                 <div class="task-block" style="margin-bottom: 10px;">
                                     <div class="task-title">Задание 2</div>
                                     <p>На сколько миллиметров радиус колеса с шиной маркировки 215/55 R17 меньше, чем радиус колеса с шиной маркировки 275/50 R17?</p>
                                     <div id="ans-p2" class="answer-box"><b>Ответ:</b> 19,25</div>
+                                    <div class="student-answer-container">
+                                        <input type="text" id="input-p2" class="student-input" placeholder="Введите ответ...">
+                                        <button id="save-btn-p2" class="icon-btn" onclick="saveStudentAnswer('p2')" title="Сохранить">✓</button>
+                                        <button id="edit-btn-p2" class="icon-btn" onclick="editStudentAnswer('p2')" style="display: none;" title="Изменить">✎</button>
+                                    </div>
                                 </div>
                                 <div class="task-block" style="margin-bottom: 10px;">
                                     <div class="task-title">Задание 3</div>
                                     <p>На сколько миллиметров увеличится диаметр колеса, если заменить колёса, установленные на заводе, колёсами с шинами маркировки 235/50 R18?</p>
                                     <div id="ans-p3" class="answer-box"><b>Ответ:</b> 6,3</div>
+                                    <div class="student-answer-container">
+                                        <input type="text" id="input-p3" class="student-input" placeholder="Введите ответ...">
+                                        <button id="save-btn-p3" class="icon-btn" onclick="saveStudentAnswer('p3')" title="Сохранить">✓</button>
+                                        <button id="edit-btn-p3" class="icon-btn" onclick="editStudentAnswer('p3')" style="display: none;" title="Изменить">✎</button>
+                                    </div>
                                 </div>
                                 <div class="task-block" style="margin-bottom: 10px;">
                                     <div class="task-title">Задание 4</div>
                                     <p>Найдите диаметр колеса автомобиля, выходящего с завода. Ответ дайте в миллиметрах.</p>
                                     <div id="ans-p4" class="answer-box"><b>Ответ:</b> 685,9</div>
+                                    <div class="student-answer-container">
+                                        <input type="text" id="input-p4" class="student-input" placeholder="Введите ответ...">
+                                        <button id="save-btn-p4" class="icon-btn" onclick="saveStudentAnswer('p4')" title="Сохранить">✓</button>
+                                        <button id="edit-btn-p4" class="icon-btn" onclick="editStudentAnswer('p4')" style="display: none;" title="Изменить">✎</button>
+                                    </div>
                                 </div>
                                 <div class="task-block">
                                     <div class="task-title">Задание 5</div>
                                     <p>На сколько процентов увеличится пробег автомобиля при одном обороте колеса, если заменить колёса, установленные на заводе, колёсами с шинами маркировки 225/65 R17? Результат округлите до десятых.</p>
                                     <div id="ans-p5" class="answer-box"><b>Ответ:</b> 5,6</div>
+                                    <div class="student-answer-container">
+                                        <input type="text" id="input-p5" class="student-input" placeholder="Введите ответ...">
+                                        <button id="save-btn-p5" class="icon-btn" onclick="saveStudentAnswer('p5')" title="Сохранить">✓</button>
+                                        <button id="edit-btn-p5" class="icon-btn" onclick="editStudentAnswer('p5')" style="display: none;" title="Изменить">✎</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -858,7 +1061,7 @@
                             <p>Постройте график функции <br>
                             <b>y = ((x² − 4)(x + 3)) / (x + 2)</b><br>
                             и определите, при каких значениях k прямая y = kx имеет с графиком ровно одну общую точку.</p>
-                            <div id="ans-pg1" class="answer-box"><b>Ответ:</b> k = 2</div>
+                            <p style="font-size: 13px; color: #777; font-style: italic; margin-top: 10px;">* Решение этой задачи запишите в тетради для проверки на уроке.</p>
                         </div>
                         
                         <div class="task-block">
@@ -866,7 +1069,7 @@
                             <p>Постройте график функции <br>
                             <b>y = ((x² − 1)(x − 2)) / (x + 1)</b><br>
                             и определите, при каких значениях k прямая y = kx имеет с графиком ровно одну общую точку.</p>
-                            <div id="ans-pg2" class="answer-box"><b>Ответ:</b> k = −6; k = −3 − 2√2; k = −3 + 2√2</div>
+                            <p style="font-size: 13px; color: #777; font-style: italic; margin-top: 10px;">* Решение этой задачи запишите в тетради для проверки на уроке.</p>
                         </div>
                     </div>
                 </div>
@@ -900,8 +1103,8 @@
                     <div id="t-blockw1" class="block-content active">
                         <h2>Сварщик - Задание 1</h2>
                         
-                        <div style="background-color: var(--light-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--gray);">
-                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление ответами</h4>
+                        <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
+                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
                             <div class="teacher-controls">
                                 <button class="toggle-btn" id="btn-w1" onclick="toggleAnswer('w1')">Задача 1 (Геом)</button>
                                 <button class="toggle-btn" id="btn-w2" onclick="toggleAnswer('w2')">Задача 2 (Геом)</button>
@@ -912,6 +1115,23 @@
                                 <button class="toggle-btn" id="btn-wa1" onclick="toggleAnswer('wa1')">Арифм 1</button>
                                 <button class="toggle-btn" id="btn-wa2" onclick="toggleAnswer('wa2')">Арифм 2</button>
                                 <button class="toggle-btn" id="btn-wa3" onclick="toggleAnswer('wa3')">Арифм 3</button>
+                            </div>
+
+                            <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div>
+                                    <b>Задача 1:</b> <div id="teacher-student-ans-w1" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 2:</b> <div id="teacher-student-ans-w2" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 3:</b> <div id="teacher-student-ans-w3" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 4:</b> <div id="teacher-student-ans-w4" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 5:</b> <div id="teacher-student-ans-w5" class="teacher-student-answers">Пока нет ответов.</div>
+                                </div>
+                                <div>
+                                    <b>Задача 6:</b> <div id="teacher-student-ans-w6" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Арифм 1:</b> <div id="teacher-student-ans-wa1" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Арифм 2:</b> <div id="teacher-student-ans-wa2" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Арифм 3:</b> <div id="teacher-student-ans-wa3" class="teacher-student-answers">Пока нет ответов.</div>
+                                </div>
                             </div>
                         </div>
 
@@ -951,8 +1171,8 @@
                     <div id="t-blockw2" class="block-content">
                         <h2>Сварщик - Задание 2 (Геометрические высказывания)</h2>
                         
-                        <div style="background-color: var(--light-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--gray);">
-                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление ответами</h4>
+                        <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
+                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
                             <div class="teacher-controls">
                                 <button class="toggle-btn" id="btn-w2-1" onclick="toggleAnswer('w2-1')">Задача 1</button>
                                 <button class="toggle-btn" id="btn-w2-2" onclick="toggleAnswer('w2-2')">Задача 2</button>
@@ -964,6 +1184,24 @@
                                 <button class="toggle-btn" id="btn-w2-8" onclick="toggleAnswer('w2-8')">Задача 8</button>
                                 <button class="toggle-btn" id="btn-w2-9" onclick="toggleAnswer('w2-9')">Задача 9</button>
                                 <button class="toggle-btn" id="btn-w2-10" onclick="toggleAnswer('w2-10')">Задача 10</button>
+                            </div>
+
+                            <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div>
+                                    <b>Задача 1:</b> <div id="teacher-student-ans-w2-1" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 2:</b> <div id="teacher-student-ans-w2-2" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 3:</b> <div id="teacher-student-ans-w2-3" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 4:</b> <div id="teacher-student-ans-w2-4" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 5:</b> <div id="teacher-student-ans-w2-5" class="teacher-student-answers">Пока нет ответов.</div>
+                                </div>
+                                <div>
+                                    <b>Задача 6:</b> <div id="teacher-student-ans-w2-6" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 7:</b> <div id="teacher-student-ans-w2-7" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 8:</b> <div id="teacher-student-ans-w2-8" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 9:</b> <div id="teacher-student-ans-w2-9" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Задача 10:</b> <div id="teacher-student-ans-w2-10" class="teacher-student-answers">Пока нет ответов.</div>
+                                </div>
                             </div>
                         </div>
 
@@ -1077,8 +1315,8 @@
                     <div id="t-blockp1" class="block-content">
                         <h2>Физгум - Задание 1</h2>
                         
-                        <div style="background-color: var(--light-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--gray);">
-                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление ответами</h4>
+                        <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
+                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
                             <div class="teacher-controls">
                                 <button class="toggle-btn" id="btn-p1" onclick="toggleAnswer('p1')">Шины 1</button>
                                 <button class="toggle-btn" id="btn-p2" onclick="toggleAnswer('p2')">Шины 2</button>
@@ -1087,6 +1325,19 @@
                                 <button class="toggle-btn" id="btn-p5" onclick="toggleAnswer('p5')">Шины 5</button>
                                 <button class="toggle-btn" id="btn-pg1" onclick="toggleAnswer('pg1')">График 1</button>
                                 <button class="toggle-btn" id="btn-pg2" onclick="toggleAnswer('pg2')">График 2</button>
+                            </div>
+
+                            <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div>
+                                    <b>Шины 1:</b> <div id="teacher-student-ans-p1" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Шины 2:</b> <div id="teacher-student-ans-p2" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Шины 3:</b> <div id="teacher-student-ans-p3" class="teacher-student-answers">Пока нет ответов.</div>
+                                </div>
+                                <div>
+                                    <b>Шины 4:</b> <div id="teacher-student-ans-p4" class="teacher-student-answers">Пока нет ответов.</div>
+                                    <b>Шины 5:</b> <div id="teacher-student-ans-p5" class="teacher-student-answers">Пока нет ответов.</div>
+                                </div>
                             </div>
                         </div>
 
@@ -1181,8 +1432,8 @@
                                             </pattern>
                                         </defs>
                                         <rect width="460" height="340" fill="url(#grid-teacher1)" />
-                                        <line x1="20" y1="200" x2="440" y2="200" stroke="#BBBBBB" stroke-width="2"/>
-                                        <line x1="230" y1="20" x2="230" y2="320" stroke="#BBBBBB" stroke-width="2"/>
+                                        <line x1="20" y1="200" x2="440" y2="200" stroke="#E0D8CD" stroke-width="2"/>
+                                        <line x1="230" y1="20" x2="230" y2="320" stroke="#E0D8CD" stroke-width="2"/>
                                         <text x="430" y="215" font-size="14" fill="#333" font-weight="bold">x</text>
                                         <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
                                         
@@ -1195,7 +1446,7 @@
                                 </div>
                             </div>
 
-                            <hr style="border: 0; height: 1px; background: var(--gray); margin: 30px 0;">
+                            <hr style="border: 0; height: 1px; background: var(--border); margin: 30px 0;">
 
                             <div>
                                 <h4 style="margin-bottom: 10px; color: var(--text);">Задача 2</h4>
@@ -1268,8 +1519,8 @@
                                 <div class="teacher-graph-container">
                                     <svg width="460" height="340" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
                                         <rect width="460" height="340" fill="url(#grid-teacher1)" />
-                                        <line x1="20" y1="200" x2="440" y2="200" stroke="#BBBBBB" stroke-width="2"/>
-                                        <line x1="230" y1="20" x2="230" y2="320" stroke="#BBBBBB" stroke-width="2"/>
+                                        <line x1="20" y1="200" x2="440" y2="200" stroke="#E0D8CD" stroke-width="2"/>
+                                        <line x1="230" y1="20" x2="230" y2="320" stroke="#E0D8CD" stroke-width="2"/>
                                         <text x="430" y="215" font-size="14" fill="#333" font-weight="bold">x</text>
                                         <text x="240" y="30" font-size="14" fill="#333" font-weight="bold">y</text>
                                         
@@ -1294,7 +1545,6 @@
     // =====================================================
     // НАСТРОЙКА FIREBASE (ВАША ССЫЛКА)
     // =====================================================
-    // Ссылка уже вставлена. Если захотите изменить, просто замените текст в кавычках.
     const databaseURL = "https://ogemath-default-rtdb.firebaseio.com"; 
     // =====================================================
 
@@ -1311,7 +1561,8 @@
             script2.onload = () => {
                 firebase.initializeApp({ databaseURL: databaseURL });
                 db = firebase.database();
-                listenToAnswers();
+                listenToAnswers(); // Слушаем правильные ответы (видимость)
+                listenToStudentAnswers(); // Слушаем ответы ученика (история)
             };
             document.head.appendChild(script2);
         };
@@ -1376,22 +1627,18 @@
 
     // --- Логика переключения блоков (заданий) ---
     function switchBlock(prefix, blockName) {
-        // 1. Скрыть все блоки с этим префиксом
         const blocks = document.querySelectorAll(`[id^="${prefix}-block"]`);
         blocks.forEach(block => block.classList.remove('active'));
 
-        // 2. Показать нужный блок
         const targetBlock = document.getElementById(`${prefix}-block${blockName}`);
         if (targetBlock) targetBlock.classList.add('active');
 
-        // 3. Обновить активный класс в меню
         const sidebarBtns = document.querySelectorAll(`[id^="${prefix}-side-btn"]`);
         sidebarBtns.forEach(btn => btn.classList.remove('active'));
 
         const targetBtn = document.getElementById(`${prefix}-side-btn-${blockName}`);
         if (targetBtn) targetBtn.classList.add('active');
         
-        // На мобильных устройствах после выбора пункта меню его можно закрыть
         if (window.innerWidth < 768) {
             let sidebarId = '';
             if (prefix === 'w') sidebarId = 'welder-sidebar';
@@ -1403,7 +1650,7 @@
         }
     }
 
-    // --- Логика показа/скрытия ответов ---
+    // --- Логика ПРАВИЛЬНЫХ ОТВЕТОВ (Учитель включает/выключает) ---
     function listenToAnswers() {
         if (!db) return;
         
@@ -1470,11 +1717,90 @@
                 ref.set(!currentState);
             });
         } else {
-            // Локальный режим (без базы)
             let answerBox = document.getElementById('ans-' + taskId);
             let newState = answerBox.style.display !== 'block';
             updateAnswerVisibility(taskId, newState);
         }
+    }
+
+    // --- Логика ОТВЕТОВ УЧЕНИКА (Сохранение и история) ---
+    function listenToStudentAnswers() {
+        if (!db) return;
+        
+        db.ref('student_answers').on('value', (snapshot) => {
+            const data = snapshot.val() || {};
+            
+            const allTasks = [
+                'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'wa1', 'wa2', 'wa3', 
+                'p1', 'p2', 'p3', 'p4', 'p5',
+                'w2-1', 'w2-2', 'w2-3', 'w2-4', 'w2-5', 'w2-6', 'w2-7', 'w2-8', 'w2-9', 'w2-10'
+            ];
+            
+            allTasks.forEach(taskId => {
+                const input = document.getElementById('input-' + taskId);
+                const saveBtn = document.getElementById('save-btn-' + taskId);
+                const editBtn = document.getElementById('edit-btn-' + taskId);
+                const teacherDiv = document.getElementById('teacher-student-ans-' + taskId);
+                
+                if (data[taskId]) {
+                    const attempts = data[taskId];
+                    const keys = Object.keys(attempts);
+                    const latestKey = keys[keys.length - 1];
+                    const latestVal = attempts[latestKey].text;
+                    
+                    if (input && !input.disabled) {
+                        input.value = latestVal;
+                        input.disabled = true;
+                        if (saveBtn) saveBtn.style.display = 'none';
+                        if (editBtn) editBtn.style.display = 'flex';
+                    }
+                    
+                    if (teacherDiv) {
+                        let html = '<ul>';
+                        let count = 1;
+                        for (let key in attempts) {
+                            html += `<li>Попытка ${count}: <b>${attempts[key].text}</b> <span class="time">(${attempts[key].time})</span></li>`;
+                            count++;
+                        }
+                        html += '</ul>';
+                        teacherDiv.innerHTML = html;
+                    }
+                } else {
+                    if (teacherDiv) teacherDiv.innerHTML = 'Пока нет ответов.';
+                }
+            });
+        });
+    }
+
+    function saveStudentAnswer(taskId) {
+        const input = document.getElementById('input-' + taskId);
+        const val = input.value.trim();
+        if (val === '') {
+            alert('Пожалуйста, введите ответ.');
+            return;
+        }
+
+        if (isFirebaseConfigured && db) {
+            db.ref('student_answers/' + taskId).push({
+                text: val,
+                time: new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})
+            });
+        } else {
+            input.disabled = true;
+            document.getElementById('save-btn-' + taskId).style.display = 'none';
+            document.getElementById('edit-btn-' + taskId).style.display = 'flex';
+        }
+    }
+
+    function editStudentAnswer(taskId) {
+        const input = document.getElementById('input-' + taskId);
+        const saveBtn = document.getElementById('save-btn-' + taskId);
+        const editBtn = document.getElementById('edit-btn-' + taskId);
+        
+        input.disabled = false;
+        input.focus();
+        saveBtn.style.display = 'flex';
+        editBtn.style.display = 'none';
     }
 </script>
 
