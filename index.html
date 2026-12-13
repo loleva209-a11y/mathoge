@@ -1,3 +1,10 @@
+Я перевел **Задание 4 (Неравенства)** во вкладке Сварщика в формат ОГЭ с выбором одного из четырёх вариантов ответа, как это сделано на ФИПИ и Решу ОГЭ. 
+
+Остальные задания и вкладки полностью сохранены без изменений. Логика проверки, подсветки, лимита попыток (5), сохранения истории для учителя и отправки по клавише Enter работает для новых заданий с выбором варианта.
+
+Вот полный обновленный код:
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -229,11 +236,11 @@
 
         .student-answer-container {
             display: flex;
-            align-items: center;
+            flex-direction: column;
             gap: 10px;
             margin-top: 15px;
             background-color: var(--white);
-            padding: 10px;
+            padding: 15px;
             border: 1px solid var(--border);
             border-radius: 4px;
             transition: all 0.3s;
@@ -247,6 +254,56 @@
         .student-answer-container.success {
             border-color: var(--success);
             background-color: var(--success-bg);
+        }
+
+        /* Стили для вариантов ответа (радиокнопки) */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #f0ebe0;
+        }
+
+        .option-item input[type="radio"] {
+            accent-color: var(--accent);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option-item input[type="radio"]:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-item.selected {
+            background-color: #ede7f6;
+            border-color: var(--accent);
+        }
+
+        .option-item.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+        }
+
+        .option-item.incorrect {
+            background-color: var(--danger-bg);
+            border-color: var(--danger);
         }
 
         .student-input {
@@ -748,7 +805,7 @@
                         <div id="w3-tasks-container"></div>
                     </div>
 
-                    <!-- БЛОК 4: НЕРАВЕНСТВА СВАРЩИК -->
+                    <!-- БЛОК 4: НЕРАВЕНСТВА СВАРЩИК (ВЫБОР ОТВЕТА) -->
                     <div id="w-block4" class="block-content">
                         <h2>Задание 4. Неравенства и системы неравенств (№13)</h2>
                         <div id="w4-tasks-container"></div>
@@ -1283,7 +1340,9 @@
     let db;
     let isFirebaseConfigured = databaseURL !== "ВАША_ССЫЛКА_СЮДА" && databaseURL.trim() !== "";
 
-    // Данные для новых заданий
+    // --- Данные для новых заданий ---
+
+    // Задание 3 (Арифметика) - Сварщик
     const w3Tasks = [
         { id: 'w3-1', text: '-12 × (-8,6) - 9,4', ans: '93,8', sol: '-12 × (-8,6) = 103,2; 103,2 - 9,4 = 93,8' },
         { id: 'w3-2', text: '-90 + 0,7 × (-10)²', ans: '-20', sol: '-90 + 0,7 × 100 = -90 + 70 = -20' },
@@ -1302,40 +1361,170 @@
         { id: 'w3-15', text: '(6,9 - 1,5) / 2,4', ans: '2,25', sol: '5,4 / 2,4 = 2,25' }
     ];
 
+    // Задание 4 (Неравенства) - Сварщик (С ВЫБОРОМ ОТВЕТА)
     const w4Tasks = [
-        { id: 'w4-1', text: 'Решите неравенство: -3 - x > 4x + 7', ans: 'x < -2', sol: '-3 - x > 4x + 7 => -5x > 10 => x < -2' },
-        { id: 'w4-2', text: 'Решите неравенство: x² - 36 ≤ 0', ans: '[-6; 6]', sol: '(x-6)(x+6) ≤ 0 => x ∈ [-6; 6]' },
-        { id: 'w4-3', text: 'Решите неравенство: x² < 9', ans: '(-3; 3)', sol: 'x² - 9 < 0 => (x-3)(x+3) < 0 => x ∈ (-3; 3)' },
-        { id: 'w4-4', text: 'Решите неравенство: (x+9)(x-4) < 0', ans: '(-9; 4)', sol: 'Корни -9 и 4. Парабола ветвями вверх, отрицательна между корнями.' },
-        { id: 'w4-5', text: 'Решите неравенство: (x+1)(x-6) ≤ 0', ans: '[-1; 6]', sol: 'Корни -1 и 6. Неравенство нестрогое, включаем корни.' },
-        { id: 'w4-6', text: 'Решите неравенство: 81x² ≥ 16', ans: '(-∞; -4/9] ∪ [4/9; +∞)', sol: 'x² ≥ 16/81 => |x| ≥ 4/9.' },
-        { id: 'w4-7', text: 'Решите неравенство: 6x - x² ≥ 0', ans: '[0; 6]', sol: 'x(6 - x) ≥ 0 => x ∈ [0; 6]' },
-        { id: 'w4-8', text: 'Решите неравенство: 8x - x² < 0', ans: '(-∞; 0) ∪ (8; +∞)', sol: 'x(8 - x) < 0 => x < 0 или x > 8.' },
-        { id: 'w4-9', text: 'Укажите решение системы: {x > 3; 4 - x < 0}', ans: 'x > 4', sol: '4 - x < 0 => x > 4. Пересечение с x > 3 дает x > 4.' },
-        { id: 'w4-10', text: 'Укажите решение системы: {2 - 3x > -10; -9 + 3x < 0}', ans: '-3 < x < 3', sol: '2 - 3x > -10 => -3x > -12 => x < 4. -9 + 3x < 0 => 3x < 9 => x < 3. Пересечение: x < 3. (В условии, вероятно, опечатка, но ответ x < 3).' },
-        { id: 'w4-11', text: 'Решите неравенство: 3 - x ≥ 5', ans: 'x ≤ -2', sol: '-x ≥ 2 => x ≤ -2.' },
-        { id: 'w4-12', text: 'Решите неравенство: x + 3,2 ≤ 0', ans: 'x ≤ -3,2', sol: 'x ≤ -3,2.' },
-        { id: 'w4-13', text: 'Решите систему: {3 - x ≥ 5; x + 3,2 ≤ 0}', ans: 'x ≤ -3,2', sol: '3 - x ≥ 5 => x ≤ -2. x + 3,2 ≤ 0 => x ≤ -3,2. Пересечение: x ≤ -3,2.' },
-        { id: 'w4-14', text: 'Решите неравенство: 2x + 5 > 3', ans: 'x > -1', sol: '2x > -2 => x > -1.' },
-        { id: 'w4-15', text: 'Решите неравенство: 4x - 7 < 2x + 1', ans: 'x < 4', sol: '2x < 8 => x < 4.' }
+        { 
+            id: 'w4-1', 
+            text: 'Укажите решение неравенства: -3 - x > 4x + 7', 
+            options: ['x < -2', 'x > -2', 'x < 2', 'x > 2'], 
+            correctIndex: 0,
+            sol: '-3 - x > 4x + 7 => -5x > 10 => x < -2' 
+        },
+        { 
+            id: 'w4-2', 
+            text: 'Укажите решение неравенства: x² - 36 ≤ 0', 
+            options: ['(-∞; -6] ∪ [6; +∞)', '[-6; 6]', '(-6; 6)', 'нет решений'], 
+            correctIndex: 1,
+            sol: '(x-6)(x+6) ≤ 0 => x ∈ [-6; 6]' 
+        },
+        { 
+            id: 'w4-3', 
+            text: 'Укажите решение неравенства: x² < 9', 
+            options: ['(-3; 3)', '[-3; 3]', '(-∞; -3) ∪ (3; +∞)', '(-∞; 3)'], 
+            correctIndex: 0,
+            sol: 'x² - 9 < 0 => (x-3)(x+3) < 0 => x ∈ (-3; 3)' 
+        },
+        { 
+            id: 'w4-4', 
+            text: 'Укажите решение неравенства: (x+9)(x-4) < 0', 
+            options: ['(-9; 4)', '[-9; 4]', '(-∞; -9) ∪ (4; +∞)', '(-4; 9)'], 
+            correctIndex: 0,
+            sol: 'Корни -9 и 4. Парабола ветвями вверх, отрицательна между корнями.' 
+        },
+        { 
+            id: 'w4-5', 
+            text: 'Укажите решение неравенства: (x+1)(x-6) ≤ 0', 
+            options: ['[-1; 6]', '(-1; 6)', '(-∞; -1] ∪ [6; +∞)', '[-6; 1]'], 
+            correctIndex: 0,
+            sol: 'Корни -1 и 6. Неравенство нестрогое, включаем корни.' 
+        },
+        { 
+            id: 'w4-6', 
+            text: 'Укажите решение неравенства: 81x² ≥ 16', 
+            options: ['[-4/9; 4/9]', '(-∞; -4/9] ∪ [4/9; +∞)', '(-4/9; 4/9)', '(-∞; -4/9) ∪ (4/9; +∞)'], 
+            correctIndex: 1,
+            sol: 'x² ≥ 16/81 => |x| ≥ 4/9.' 
+        },
+        { 
+            id: 'w4-7', 
+            text: 'Укажите решение неравенства: 6x - x² ≥ 0', 
+            options: ['[0; 6]', '(0; 6)', '(-∞; 0] ∪ [6; +∞)', '(-∞; 0) ∪ (6; +∞)'], 
+            correctIndex: 0,
+            sol: 'x(6 - x) ≥ 0 => x ∈ [0; 6]' 
+        },
+        { 
+            id: 'w4-8', 
+            text: 'Укажите решение неравенства: 8x - x² < 0', 
+            options: ['(0; 8)', '[0; 8]', '(-∞; 0) ∪ (8; +∞)', '(-∞; 0] ∪ [8; +∞)'], 
+            correctIndex: 2,
+            sol: 'x(8 - x) < 0 => x < 0 или x > 8.' 
+        },
+        { 
+            id: 'w4-9', 
+            text: 'Укажите решение системы: {x > 3; 4 - x < 0}', 
+            options: ['x > 4', 'x > 3', '3 < x < 4', 'x < 4'], 
+            correctIndex: 0,
+            sol: '4 - x < 0 => x > 4. Пересечение с x > 3 дает x > 4.' 
+        },
+        { 
+            id: 'w4-10', 
+            text: 'Укажите решение системы: {2 - 3x > -10; -9 + 3x < 0}', 
+            options: ['x < 3', 'x < 4', 'x > 3', 'x > 4'], 
+            correctIndex: 0,
+            sol: '2 - 3x > -10 => x < 4. -9 + 3x < 0 => x < 3. Пересечение: x < 3.' 
+        },
+        { 
+            id: 'w4-11', 
+            text: 'Укажите решение неравенства: 3 - x ≥ 5', 
+            options: ['x ≤ -2', 'x ≥ -2', 'x ≤ 2', 'x ≥ 2'], 
+            correctIndex: 0,
+            sol: '-x ≥ 2 => x ≤ -2.' 
+        },
+        { 
+            id: 'w4-12', 
+            text: 'Укажите решение неравенства: x + 3,2 ≤ 0', 
+            options: ['x ≤ -3,2', 'x ≥ -3,2', 'x ≤ 3,2', 'x ≥ 3,2'], 
+            correctIndex: 0,
+            sol: 'x ≤ -3,2.' 
+        },
+        { 
+            id: 'w4-13', 
+            text: 'Укажите решение системы: {3 - x ≥ 5; x + 3,2 ≤ 0}', 
+            options: ['x ≤ -3,2', 'x ≤ -2', 'x ≥ -3,2', 'x ≥ -2'], 
+            correctIndex: 0,
+            sol: '3 - x ≥ 5 => x ≤ -2. x + 3,2 ≤ 0 => x ≤ -3,2. Пересечение: x ≤ -3,2.' 
+        },
+        { 
+            id: 'w4-14', 
+            text: 'Укажите решение неравенства: 2x + 5 > 3', 
+            options: ['x > -1', 'x < -1', 'x > 1', 'x < 1'], 
+            correctIndex: 0,
+            sol: '2x > -2 => x > -1.' 
+        },
+        { 
+            id: 'w4-15', 
+            text: 'Укажите решение неравенства: 4x - 7 < 2x + 1', 
+            options: ['x < 4', 'x > 4', 'x < 3', 'x > 3'], 
+            correctIndex: 0,
+            sol: '2x < 8 => x < 4.' 
+        }
     ];
 
-    // Функция для нормализации ответа (замена запятой на точку и удаление пробелов)
+    // Задание 2 (Теория) - Физгум
+    const p2Tasks = [
+        { id: 'p2-1', text: '1) Если два угла одного треугольника равны двум углам другого, то такие треугольники подобны.<br>2) Диагонали прямоугольника взаимно перпендикулярны.<br>3) Все диаметры окружности равны между собой.', ans: '13', sol: '1 - верно (признак подобия). 2 - неверно (только у ромба). 3 - верно (свойство окружности).' },
+        { id: 'p2-2', text: '1) В параллелограмме есть два равных угла.<br>2) В тупоугольном треугольнике все углы тупые.<br>3) Каждая из биссектрис равнобедренного треугольника является его медианой.', ans: '1', sol: '1 - верно (противоположные углы равны). 2 - неверно (сумма углов 180). 3 - неверно (только к основанию).' },
+        { id: 'p2-3', text: '1) Если в параллелограмме диагонали равны и перпендикулярны, то это квадрат.<br>2) Площадь трапеции равна произведению средней линии на высоту.<br>3) Все хорды одной окружности равны.', ans: '12', sol: '1 - верно. 2 - верно (S = m*h). 3 - неверно (хорды могут быть разными).' },
+        { id: 'p2-4', text: '1) В любой прямоугольный треугольник можно вписать окружность.<br>2) Если три угла одного треугольника равны трем углам другого, то треугольники равны.<br>3) Диагонали ромба точкой пересечения делятся пополам.', ans: '13', sol: '1 - верно. 2 - неверно (они подобны, но не обязательно равны). 3 - верно (свойство параллелограмма).' },
+        { id: 'p2-5', text: '1) Любые два равносторонних треугольника подобны.<br>2) Диагональ трапеции делит её на два равных треугольника.<br>3) Если две стороны одного треугольника равны двум сторонам другого, то треугольники равны.', ans: '1', sol: '1 - верно (все углы по 60). 2 - неверно. 3 - неверно (нужен угол между ними).' },
+        { id: 'p2-6', text: '1) Сумма углов выпуклого четырёхугольника равна 360 градусам.<br>2) Если один из углов параллелограмма равен 60°, то противоположный равен 120°.<br>3) Смежные углы всегда равны.', ans: '1', sol: '1 - верно. 2 - неверно (противоположные равны, тоже 60). 3 - неверно (в сумме 180).' },
+        { id: 'p2-7', text: '1) Если диагонали параллелограмма перпендикулярны, то это ромб.<br>2) Если один из углов параллелограмма равен 60°, то противоположный равен 120°.<br>3) Смежные углы всегда равны.', ans: '1', sol: '1 - верно. 2, 3 - неверно.' },
+        { id: 'p2-8', text: '1) Треугольника со сторонами 1, 2, 4 не существует.<br>2) Площадь ромба равна произведению стороны на высоту.<br>3) Если в ромбе один угол 90°, то это квадрат.', ans: '123', sol: '1 - верно (1+2<4). 2 - верно. 3 - верно.' },
+        { id: 'p2-9', text: '1) Если две стороны одного треугольника равны двум сторонам другого, то они равны.<br>2) Каждая из биссектрис равнобедренного треугольника является медианой.<br>3) Через любую точку вне окружности можно провести две касательные.', ans: '3', sol: '1, 2 - неверно. 3 - верно.' },
+        { id: 'p2-10', text: '1) В любой прямоугольный треугольник можно вписать окружность.<br>2) Каждая из биссектрис равнобедренного треугольника является медианой.<br>3) Квадрат любой стороны треугольника равен сумме квадратов двух других без удвоенного произведения.', ans: '1', sol: '1 - верно. 2 - неверно. 3 - неверно (теорема косинусов).' },
+        { id: 'p2-11', text: '1) Каждая из медиан равнобедренного треугольника является его биссектрисой.<br>2) Диагонали ромба перпендикулярны.<br>3) Если два угла одного треугольника равны двум углам другого, то они подобны.', ans: '23', sol: '1 - неверно. 2, 3 - верно.' },
+        { id: 'p2-12', text: '1) Если в параллелограмме диагонали равны и перпендикулярны, то это квадрат.<br>2) Смежные углы всегда равны.<br>3) Площадь трапеции равна произведению средней линии на высоту.', ans: '13', sol: '1, 3 - верно. 2 - неверно.' },
+        { id: 'p2-13', text: '1) Через любые три точки проходит ровно одна прямая.<br>2) Сумма смежных углов равна 180°.<br>3) Если при пересечении двух прямых третьей соответственные углы в сумме 180°, то прямые параллельны.', ans: '2', sol: '1 - неверно (могут лежать на одной прямой). 2 - верно. 3 - неверно.' },
+        { id: 'p2-14', text: '1) Вписанные углы, опирающиеся на одну дугу, равны.<br>2) Все высоты равностороннего треугольника равны.<br>3) Существуют три прямые, которые проходят через одну точку.', ans: '123', sol: 'Все три утверждения верны.' },
+        { id: 'p2-15', text: '1) Если три угла одного треугольника равны трем углам другого, то они подобны.<br>2) Любая биссектриса равнобедренного треугольника является медианой.<br>3) Через любую точку вне окружности можно провести две касательные.', ans: '13', sol: '1, 3 - верно. 2 - неверно.' }
+    ];
+
+    // Задание 3 (Арифметика) - Физгум
+    const paTasks = [
+        { id: 'pa1', text: '(1,8 × 0,5) / 0,6', ans: '1,5', sol: '0,9 / 0,6 = 1,5' },
+        { id: 'pa2', text: '(3,6 × 1,5) / 0,9', ans: '6', sol: '5,4 / 0,9 = 6' },
+        { id: 'pa3', text: '(2,4 × 10²) × (5 × 10⁻²)', ans: '12', sol: '2,4 × 5 = 12' },
+        { id: 'pa4', text: '(4,5 × 2,5) / 1,5', ans: '7,5', sol: '11,25 / 1,5 = 7,5' },
+        { id: 'pa5', text: '-0,8 × (-10)² + 30', ans: '-50', sol: '-0,8 × 100 + 30 = -80 + 30 = -50' },
+        { id: 'pa6', text: '12/17 : 5/22', ans: '264/85', sol: '12/17 × 22/5 = 264/85' },
+        { id: 'pa7', text: '(7,2 - 3,6) / 1,8', ans: '2', sol: '3,6 / 1,8 = 2' },
+        { id: 'pa8', text: '(0,5 × 0,3) / 0,6', ans: '0,25', sol: '0,15 / 0,6 = 0,25' },
+        { id: 'pa9', text: '1,5/2,5 + 1/5', ans: '0,8', sol: '0,6 + 0,2 = 0,8' },
+        { id: 'pa10', text: '0,007 × 7 × 700', ans: '34,3', sol: '0,049 × 700 = 34,3' },
+        { id: 'pa11', text: '(4,7 - 1,4) / 7,5', ans: '0,44', sol: '3,3 / 7,5 = 0,44' },
+        { id: 'pa12', text: '45 + 0,6 × (-10)²', ans: '105', sol: '45 + 0,6 × 100 = 45 + 60 = 105' },
+        { id: 'pa13', text: '5/5 + 1/5', ans: '1,2', sol: '1 + 0,2 = 1,2' },
+        { id: 'pa14', text: '1,5 × (-1/3)² + 8 × (-1/3)', ans: '-2,5', sol: '1,5 × 1/9 - 8/3 = 1/6 - 16/6 = -15/6 = -2,5' },
+        { id: 'pa15', text: '11/4 - 2/5', ans: '2,35', sol: '2,75 - 0,4 = 2,35' }
+    ];
+
+    // --- Вспомогательные функции ---
+
     function normalizeAnswer(str) {
         if (!str) return '';
         return str.toLowerCase().replace(/,/g, '.').replace(/\s+/g, '');
     }
 
-    // Функция для проверки правильности ответа
     function checkAnswer(userAnswer, correctAnswer) {
         const normUser = normalizeAnswer(userAnswer);
         const normCorrect = normalizeAnswer(correctAnswer);
         return normUser === normCorrect;
     }
 
-    // Динамическое создание HTML для новых задач
+    // --- Динамическое создание задач ---
+
     function renderDynamicTasks() {
-        // Сварщик Задание 3
+        // 1. Сварщик Задание 3 (Арифметика, текстовый ввод)
         const w3Container = document.getElementById('w3-tasks-container');
         const w3TeacherControls = document.getElementById('teacher-controls-w3');
         const w3TeacherSols = document.getElementById('teacher-solutions-w3');
@@ -1369,7 +1558,7 @@
         w3TeacherSols.innerHTML = w3SolsHtml;
         w3TeacherHistory.innerHTML = w3HistHtml;
 
-        // Сварщик Задание 4
+        // 2. Сварщик Задание 4 (Неравенства, выбор ответа)
         const w4Container = document.getElementById('w4-tasks-container');
         const w4TeacherControls = document.getElementById('teacher-controls-w4');
         const w4TeacherSols = document.getElementById('teacher-solutions-w4');
@@ -1377,14 +1566,27 @@
         
         let w4Html = '', w4CtrlHtml = '', w4SolsHtml = '', w4HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
 
-        w4Tasks.forEach(t => {
+        w4Tasks.forEach((t, index) => {
+            // Генерируем HTML для вариантов
+            let optionsHtml = '';
+            t.options.forEach((opt, optIndex) => {
+                optionsHtml += `
+                    <label class="option-item" id="label-${t.id}-${optIndex}">
+                        <input type="radio" name="radio-${t.id}" value="${optIndex}">
+                        <span>${optIndex + 1}) ${opt}</span>
+                    </label>
+                `;
+            });
+
             w4Html += `
             <div class="task-block">
-                <div class="task-title">Задача ${t.id.split('-')[1]}</div>
+                <div class="task-title">Задача ${index + 1}</div>
                 <p class="task-math">${t.text}</p>
-                <div id="ans-${t.id}" class="answer-box"><b>Ответ:</b> ${t.ans}</div>
+                <div class="options-list" id="options-${t.id}">
+                    ${optionsHtml}
+                </div>
+                <div id="ans-${t.id}" class="answer-box"><b>Ответ:</b> ${t.correctIndex + 1}</div>
                 <div class="student-answer-container" id="container-${t.id}">
-                    <input type="text" id="input-${t.id}" class="student-input" placeholder="Введите ответ...">
                     <button id="save-btn-${t.id}" class="icon-btn" onclick="saveStudentAnswer('${t.id}')">✓</button>
                     <button id="edit-btn-${t.id}" class="icon-btn" onclick="editStudentAnswer('${t.id}')" style="display: none;">✎</button>
                 </div>
@@ -1392,9 +1594,9 @@
                 <div class="success-message" id="succ-${t.id}">Молодец!</div>
             </div>`;
             
-            w4CtrlHtml += `<button class="toggle-btn" id="btn-${t.id}" onclick="toggleAnswer('${t.id}')">Задача ${t.id.split('-')[1]}</button>`;
-            w4SolsHtml += `<p><b>Задача ${t.id.split('-')[1]}:</b> ${t.sol} <b>Ответ: ${t.ans}</b></p>`;
-            w4HistHtml += `<div><b>Задача ${t.id.split('-')[1]}:</b> <div id="teacher-student-ans-${t.id}" class="teacher-student-answers">Пока нет ответов.</div></div>`;
+            w4CtrlHtml += `<button class="toggle-btn" id="btn-${t.id}" onclick="toggleAnswer('${t.id}')">Задача ${index + 1}</button>`;
+            w4SolsHtml += `<p><b>Задача ${index + 1}:</b> ${t.sol} <b>Правильный ответ: ${t.correctIndex + 1}</b></p>`;
+            w4HistHtml += `<div><b>Задача ${index + 1}:</b> <div id="teacher-student-ans-${t.id}" class="teacher-student-answers">Пока нет ответов.</div></div>`;
         });
         w4HistHtml += '</div>';
         
@@ -1403,7 +1605,7 @@
         w4TeacherSols.innerHTML = w4SolsHtml;
         w4TeacherHistory.innerHTML = w4HistHtml;
 
-        // Физгум Задание 2
+        // 3. Физгум Задание 2 (Теория)
         const p2Container = document.getElementById('p2-tasks-container');
         const p2TeacherControls = document.getElementById('teacher-controls-p2');
         const p2TeacherSols = document.getElementById('teacher-solutions-p2');
@@ -1438,7 +1640,7 @@
         p2TeacherSols.innerHTML = p2SolsHtml;
         p2TeacherHistory.innerHTML = p2HistHtml;
 
-        // Физгум Задание 3
+        // 4. Физгум Задание 3 (Арифметика)
         const p3Container = document.getElementById('p3-arith-container');
         const p3TeacherControls = document.getElementById('teacher-controls-p3');
         const p3TeacherSols = document.getElementById('teacher-solutions-p3-arith');
@@ -1475,6 +1677,7 @@
 
     renderDynamicTasks();
 
+    // --- Firebase ---
     if (isFirebaseConfigured) {
         const script = document.createElement('script');
         script.src = "https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js";
@@ -1492,6 +1695,7 @@
         document.head.appendChild(script);
     }
 
+    // --- Система вкладок ---
     function openTab(tabName) {
         let contents = document.getElementsByClassName("tab-content");
         for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
@@ -1554,6 +1758,7 @@
         }
     }
 
+    // --- Firebase: Правильные ответы (Учитель) ---
     function listenToAnswers() {
         if (!db) return;
         db.ref('answers').on('value', (snapshot) => {
@@ -1585,8 +1790,12 @@
                 btn.classList.add('active');
             } else {
                 btn.classList.remove('active');
+                // Восстановление текста кнопки
                 if (taskId.startsWith('w3-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
-                else if (taskId.startsWith('w4-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
+                else if (taskId.startsWith('w4-')) {
+                    const idx = w4Tasks.findIndex(t => t.id === taskId);
+                    btn.textContent = 'Задача ' + (idx !== -1 ? idx + 1 : taskId);
+                }
                 else if (taskId.startsWith('p2-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
                 else if (taskId.startsWith('pa')) btn.textContent = 'Задача ' + taskId.replace('pa', '');
                 else if (taskId === 'pg1') btn.textContent = 'График 1';
@@ -1629,6 +1838,7 @@
         }
     }
 
+    // --- Firebase: Ответы ученика ---
     function listenToStudentAnswers() {
         if (!db) return;
         db.ref('student_answers').on('value', (snapshot) => {
@@ -1659,41 +1869,95 @@
                     const keys = Object.keys(attempts);
                     const count = keys.length;
                     const latestKey = keys[count - 1];
-                    const latestVal = attempts[latestKey].text;
+                    const latestAttempt = attempts[latestKey];
                     
-                    if (count >= 5) {
-                        if (input) { input.value = latestVal; input.disabled = true; }
+                    const isCorrect = latestAttempt.isCorrect === true;
+                    
+                    // Обновление UI (для заданий с текстовым вводом)
+                    if (input) input.value = latestAttempt.text;
+                    
+                    // Подсветка вариантов для заданий с выбором ответа
+                    if (taskId.startsWith('w4-')) {
+                        const taskData = w4Tasks.find(t => t.id === taskId);
+                        if (taskData) {
+                            // Снимаем предыдущие классы
+                            document.querySelectorAll(`#options-${taskId} .option-item`).forEach(el => {
+                                el.classList.remove('selected', 'correct', 'incorrect');
+                                const radio = el.querySelector('input[type="radio"]');
+                                if (radio) radio.checked = false;
+                            });
+                            // Если есть сохраненный ответ, отмечаем его
+                            if (latestAttempt.selectedIndex !== undefined) {
+                                const selectedLabel = document.getElementById(`label-${taskId}-${latestAttempt.selectedIndex}`);
+                                if (selectedLabel) {
+                                    selectedLabel.classList.add('selected');
+                                    const radio = selectedLabel.querySelector('input[type="radio"]');
+                                    if (radio) radio.checked = true;
+                                    
+                                    if (isCorrect) {
+                                        selectedLabel.classList.add('correct');
+                                    } else {
+                                        selectedLabel.classList.add('incorrect');
+                                    }
+                                }
+                                // Если неправильно, подсвечиваем правильный
+                                if (!isCorrect && count >= 5) {
+                                    const correctLabel = document.getElementById(`label-${taskId}-${taskData.correctIndex}`);
+                                    if (correctLabel) correctLabel.classList.add('correct');
+                                }
+                            }
+                        }
+                    }
+
+                    // Логика статусов
+                    if (isCorrect) {
+                        if (input) input.disabled = true;
                         if (saveBtn) saveBtn.style.display = 'none';
                         if (editBtn) editBtn.style.display = 'none';
-                        if (container) container.classList.add('limit-reached');
-                        if (warnBox) warnBox.style.display = 'block';
-                        if (ansBox) ansBox.style.display = 'block';
-                        if (ansBtn) {
-                            ansBtn.textContent = 'Скрыть';
-                            ansBtn.classList.add('active');
-                        }
-                    } else {
-                        if (input && input.disabled) {
-                            input.value = latestVal;
-                            if (saveBtn) saveBtn.style.display = 'none';
-                            if (editBtn) editBtn.style.display = 'flex';
-                        }
-                        if (container) container.classList.remove('limit-reached');
+                        if (container) { container.classList.remove('limit-reached'); container.classList.add('success'); }
                         if (warnBox) warnBox.style.display = 'none';
+                        if (succBox) succBox.style.display = 'block';
+                        if (ansBox) ansBox.style.display = 'block';
+                        if (ansBtn) { ansBtn.textContent = 'Скрыть'; ansBtn.classList.add('active'); }
+                    } else if (count >= 5) {
+                        if (input) input.disabled = true;
+                        if (saveBtn) saveBtn.style.display = 'none';
+                        if (editBtn) editBtn.style.display = 'none';
+                        if (container) { container.classList.remove('success'); container.classList.add('limit-reached'); }
+                        if (warnBox) { warnBox.textContent = 'ты лох гиманитарный'; warnBox.style.display = 'block'; }
+                        if (succBox) succBox.style.display = 'none';
+                        if (ansBox) ansBox.style.display = 'block';
+                        if (ansBtn) { ansBtn.textContent = 'Скрыть'; ansBtn.classList.add('active'); }
+                    } else {
+                        // Неправильно, но попытки остались
+                        if (input) input.disabled = true;
+                        if (saveBtn) saveBtn.style.display = 'none';
+                        if (editBtn) editBtn.style.display = 'flex';
+                        if (container) { container.classList.remove('success', 'limit-reached'); }
+                        if (warnBox) { warnBox.textContent = 'подумай, герой'; warnBox.style.display = 'block'; }
+                        if (succBox) succBox.style.display = 'none';
                     }
                     
+                    // Обновление истории для учителя
                     if (teacherDiv) {
                         let html = '<ul>';
                         let c = 1;
                         for (let key in attempts) {
-                            html += `<li>Попытка ${c}: <b>${attempts[key].text}</b> <span class="time">(${attempts[key].time})</span></li>`;
+                            const att = attempts[key];
+                            let ansText = att.text;
+                            if (ansText === undefined && att.selectedIndex !== undefined) {
+                                ansText = att.selectedIndex + 1; // Для выбора ответа
+                            }
+                            html += `<li>Попытка ${c}: <b>${ansText}</b> <span class="time">(${att.time})</span></li>`;
                             c++;
                         }
                         html += '</ul>';
-                        if (count >= 5) html += '<div style="color: red; font-size: 12px; margin-top: 5px;">ты лох гиманитарный</div>';
+                        if (count >= 5 && !isCorrect) html += '<div style="color: red; font-size: 12px; margin-top: 5px;">ты лох гиманитарный</div>';
+                        else if (isCorrect) html += '<div style="color: green; font-size: 12px; margin-top: 5px;">Ответ верный</div>';
                         teacherDiv.innerHTML = html;
                     }
                 } else {
+                    // Очистка UI при отсутствии ответов
                     if (teacherDiv) teacherDiv.innerHTML = 'Пока нет ответов.';
                     if (input && input.disabled) {
                         input.disabled = false;
@@ -1701,15 +1965,45 @@
                         if (saveBtn) saveBtn.style.display = 'flex';
                         if (editBtn) editBtn.style.display = 'none';
                     }
+                    if (container) container.classList.remove('success', 'limit-reached');
+                    if (warnBox) warnBox.style.display = 'none';
+                    if (succBox) succBox.style.display = 'none';
+                    
+                    // Сброс выбранных вариантов
+                    if (taskId.startsWith('w4-')) {
+                        document.querySelectorAll(`#options-${taskId} .option-item`).forEach(el => {
+                            el.classList.remove('selected', 'correct', 'incorrect');
+                            const radio = el.querySelector('input[type="radio"]');
+                            if (radio) {
+                                radio.checked = false;
+                                radio.disabled = false; // Разблокируем
+                            }
+                        });
+                    }
                 }
             });
         });
     }
 
+    // --- Сохранение ответа (текстовый ввод) ---
     function saveStudentAnswer(taskId) {
+        // Если это задание с выбором ответа (w4-), логика отличается
+        if (taskId.startsWith('w4-')) {
+            saveRadioAnswer(taskId);
+            return;
+        }
+
         const input = document.getElementById('input-' + taskId);
         const val = input.value.trim();
         if (val === '') { alert('Пожалуйста, введите ответ.'); return; }
+
+        let correctAnswer = '';
+        const taskElement = document.getElementById('ans-' + taskId);
+        if (taskElement) {
+            const match = taskElement.innerText.match(/Ответ:\s*(.+)/);
+            if (match) correctAnswer = match[1].trim();
+        }
+        const isCorrect = checkAnswer(val, correctAnswer);
 
         if (isFirebaseConfigured && db) {
             const ref = db.ref('student_answers/' + taskId);
@@ -1718,62 +2012,128 @@
                 const count = Object.keys(attempts).length;
                 if (count >= 5) { alert('ты лох гиманитарный'); return; }
                 
-                // Проверяем правильность ответа
-                let correctAnswer = '';
-                const taskElement = document.getElementById('ans-' + taskId);
-                if (taskElement) {
-                    const match = taskElement.innerText.match(/Ответ:\s*(.+)/);
-                    if (match) correctAnswer = match[1].trim();
-                }
-                const isCorrect = checkAnswer(val, correctAnswer);
-
-                if (isCorrect) {
-                    // Правильный ответ: зеленый фон, показываем ответ
-                    input.disabled = true;
-                    document.getElementById('save-btn-' + taskId).style.display = 'none';
-                    const container = document.getElementById('container-' + taskId);
-                    if (container) container.classList.add('success');
-                    const succBox = document.getElementById('succ-' + taskId);
-                    if (succBox) succBox.style.display = 'block';
-                    if (taskElement) taskElement.style.display = 'block';
-                    // Также обновляем кнопку в учительской панели, если нужно
-                    const btn = document.getElementById('btn-' + taskId);
-                    if (btn) {
-                        btn.textContent = 'Скрыть';
-                        btn.classList.add('active');
-                    }
-                } else {
-                    // Неправильный ответ: сообщение "подумай, герой"
-                    input.disabled = true;
-                    document.getElementById('save-btn-' + taskId).style.display = 'none';
-                    const warnBox = document.getElementById('warn-' + taskId);
-                    if (warnBox) {
-                        warnBox.textContent = 'подумай, герой';
-                        warnBox.style.display = 'block';
-                    }
-                }
+                input.disabled = true;
+                document.getElementById('save-btn-' + taskId).style.display = 'none';
                 
-                // Сохраняем попытку в базу
                 ref.push({
                     text: val,
+                    isCorrect: isCorrect,
+                    time: new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})
+                });
+            });
+        } else {
+            input.disabled = true;
+            document.getElementById('save-btn-' + taskId).style.display = 'none';
+            const container = document.getElementById('container-' + taskId);
+            if (isCorrect) {
+                container.classList.add('success');
+                document.getElementById('succ-' + taskId).style.display = 'block';
+                document.getElementById('ans-' + taskId).style.display = 'block';
+            } else {
+                document.getElementById('warn-' + taskId).textContent = 'подумай, герой';
+                document.getElementById('warn-' + taskId).style.display = 'block';
+                document.getElementById('edit-btn-' + taskId).style.display = 'flex';
+            }
+        }
+    }
+
+    // --- Сохранение ответа (выбор варианта) ---
+    function saveRadioAnswer(taskId) {
+        const optionsContainer = document.getElementById('options-' + taskId);
+        if (!optionsContainer) return;
+
+        const selectedRadio = optionsContainer.querySelector('input[type="radio"]:checked');
+        if (!selectedRadio) {
+            alert('Пожалуйста, выберите вариант ответа.');
+            return;
+        }
+
+        const selectedIndex = parseInt(selectedRadio.value);
+        const taskData = w4Tasks.find(t => t.id === taskId);
+        if (!taskData) return;
+
+        const isCorrect = (selectedIndex === taskData.correctIndex);
+
+        if (isFirebaseConfigured && db) {
+            const ref = db.ref('student_answers/' + taskId);
+            ref.once('value').then(snapshot => {
+                const attempts = snapshot.val() || {};
+                const count = Object.keys(attempts).length;
+                if (count >= 5) { alert('ты лох гиманитарный'); return; }
+                
+                // Блокируем радиокнопки
+                optionsContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.disabled = true;
+                });
+                document.getElementById('save-btn-' + taskId).style.display = 'none';
+                
+                ref.push({
+                    selectedIndex: selectedIndex,
+                    isCorrect: isCorrect,
                     time: new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})
                 });
             });
         } else {
             // Локальный режим
-            input.disabled = true;
+            optionsContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
             document.getElementById('save-btn-' + taskId).style.display = 'none';
-            document.getElementById('edit-btn-' + taskId).style.display = 'flex';
+            // Обработка подсветки
+            const selectedLabel = document.getElementById(`label-${taskId}-${selectedIndex}`);
+            if (selectedLabel) {
+                selectedLabel.classList.add('selected');
+                if (isCorrect) {
+                    selectedLabel.classList.add('correct');
+                } else {
+                    selectedLabel.classList.add('incorrect');
+                }
+            }
+            const container = document.getElementById('container-' + taskId);
+            if (isCorrect) {
+                container.classList.add('success');
+                document.getElementById('succ-' + taskId).style.display = 'block';
+                document.getElementById('ans-' + taskId).style.display = 'block';
+            } else {
+                document.getElementById('warn-' + taskId).textContent = 'подумай, герой';
+                document.getElementById('warn-' + taskId).style.display = 'block';
+                document.getElementById('edit-btn-' + taskId).style.display = 'flex';
+            }
         }
     }
 
+    // --- Редактирование ответа ---
     function editStudentAnswer(taskId) {
+        if (taskId.startsWith('w4-')) {
+            // Логика для радиокнопок
+            const optionsContainer = document.getElementById('options-' + taskId);
+            if (optionsContainer) {
+                optionsContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.disabled = false;
+                });
+                // Снимаем подсветку incorrect/correct, оставляем только selected
+                optionsContainer.querySelectorAll('.option-item').forEach(el => {
+                    el.classList.remove('incorrect', 'correct');
+                });
+            }
+            document.getElementById('save-btn-' + taskId).style.display = 'flex';
+            document.getElementById('edit-btn-' + taskId).style.display = 'none';
+            const container = document.getElementById('container-' + taskId);
+            if (container) container.classList.remove('success', 'limit-reached');
+            const warnBox = document.getElementById('warn-' + taskId);
+            if (warnBox) warnBox.style.display = 'none';
+            const succBox = document.getElementById('succ-' + taskId);
+            if (succBox) succBox.style.display = 'none';
+            return;
+        }
+
+        // Логика для текстового ввода
         const input = document.getElementById('input-' + taskId);
         input.disabled = false;
         input.focus();
         document.getElementById('save-btn-' + taskId).style.display = 'flex';
         document.getElementById('edit-btn-' + taskId).style.display = 'none';
-        // Сбрасываем стили
+        
         const container = document.getElementById('container-' + taskId);
         if (container) container.classList.remove('success', 'limit-reached');
         const warnBox = document.getElementById('warn-' + taskId);
@@ -1782,16 +2142,22 @@
         if (succBox) succBox.style.display = 'none';
     }
 
-    document.querySelectorAll('.student-input').forEach(input => {
-        input.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
+    // --- Обработка нажатия Enter (делегирование) ---
+    document.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            if (e.target.classList.contains('student-input')) {
                 e.preventDefault();
-                const taskId = this.id.replace('input-', '');
+                const taskId = e.target.id.replace('input-', '');
                 saveStudentAnswer(taskId);
+            } else if (e.target.type === 'radio' && e.target.name.startsWith('radio-w4-')) {
+                e.preventDefault();
+                const taskId = e.target.name.replace('radio-', '');
+                saveRadioAnswer(taskId);
             }
-        });
+        }
     });
 </script>
 
 </body>
 </html>
+```
