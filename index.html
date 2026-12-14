@@ -1,3 +1,8 @@
+Я добавил **Задание 7** во вкладку Сварщика. В него вошли 15 заданий №13 из первой части ОГЭ (линейные и квадратные неравенства, без систем) с выбором одного из четырёх вариантов ответа. Все остальные задания, логика работы, синхронизация и оформление кабинета учителя полностью сохранены.
+
+Вот полный обновленный код:
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -428,6 +433,7 @@
                     <button id="w-side-btn-4" class="sidebar-item" onclick="switchBlock('w', '4')">Задание 4</button>
                     <button id="w-side-btn-5" class="sidebar-item" onclick="switchBlock('w', '5')">Задание 5</button>
                     <button id="w-side-btn-6" class="sidebar-item" onclick="switchBlock('w', '6')">Задание 6</button>
+                    <button id="w-side-btn-7" class="sidebar-item" onclick="switchBlock('w', '7')">Задание 7</button>
                 </div>
 
                 <div class="main-content">
@@ -812,6 +818,12 @@
                         <h2>Задание 6. Неравенства (№13)</h2>
                         <div id="w6-tasks-container"></div>
                     </div>
+
+                    <!-- БЛОК 7: НОВЫЕ НЕРАВЕНСТВА СВАРЩИК (ВЫБОР ОТВЕТА) -->
+                    <div id="w-block7" class="block-content">
+                        <h2>Задание 7. Неравенства (№13)</h2>
+                        <div id="w7-tasks-container"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1055,6 +1067,7 @@
                     <button id="t-side-btn-w4" class="sidebar-item" onclick="switchBlock('t', 'w4')">Сварщик: Задание 4</button>
                     <button id="t-side-btn-w5" class="sidebar-item" onclick="switchBlock('t', 'w5')">Сварщик: Задание 5</button>
                     <button id="t-side-btn-w6" class="sidebar-item" onclick="switchBlock('t', 'w6')">Сварщик: Задание 6</button>
+                    <button id="t-side-btn-w7" class="sidebar-item" onclick="switchBlock('t', 'w7')">Сварщик: Задание 7</button>
                     <button id="t-side-btn-p1" class="sidebar-item" onclick="switchBlock('t', 'p1')">Физгум: Задание 1</button>
                     <button id="t-side-btn-p2" class="sidebar-item" onclick="switchBlock('t', 'p2')">Физгум: Задание 2</button>
                     <button id="t-side-btn-p3" class="sidebar-item" onclick="switchBlock('t', 'p3')">Физгум: Задание 3</button>
@@ -1177,6 +1190,21 @@
                         <h3>Решения</h3>
                         <details open><summary>Разбор</summary>
                             <div id="teacher-solutions-w6"></div>
+                        </details>
+                    </div>
+
+                    <!-- БЛОК УЧИТЕЛЯ: СВАРЩИК ЗАДАНИЕ 7 -->
+                    <div id="t-blockw7" class="block-content">
+                        <h2>Сварщик - Задание 7 (Неравенства)</h2>
+                        <div style="background-color: var(--task-bg); padding: 15px; margin-bottom: 25px; border: 1px solid var(--border);">
+                            <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--text);">Управление правильными ответами</h4>
+                            <div class="teacher-controls" id="teacher-controls-w7"></div>
+                            <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--text); border-top: 1px dashed var(--border); padding-top: 15px;">Ответы ученика (История)</h4>
+                            <div id="teacher-history-w7"></div>
+                        </div>
+                        <h3>Решения</h3>
+                        <details open><summary>Разбор</summary>
+                            <div id="teacher-solutions-w7"></div>
                         </details>
                     </div>
 
@@ -1435,6 +1463,24 @@
         { id: 'w6-15', text: 'Укажите неравенство, которое не имеет решений.', options: ['x² + 4x - 5 < 0', 'x² + 4x + 5 < 0', 'x² + 4x + 5 > 0', 'x² + 4x - 5 > 0'], correctIndex: 1, sol: 'x² + 4x + 5 < 0. D = 16 - 20 = -4 < 0. Ветви вверх, всегда > 0, значит < 0 решений нет.' }
     ];
 
+    const w7Tasks = [
+        { id: 'w7-1', text: 'Укажите решение неравенства: 3 - x ≥ 5', options: ['x ≤ -2', 'x ≥ -2', 'x ≤ 2', 'x ≥ 2'], correctIndex: 0, sol: '3 - x ≥ 5 => -x ≥ 2 => x ≤ -2.' },
+        { id: 'w7-2', text: 'Укажите решение неравенства: x + 3,2 ≤ 0', options: ['x ≤ -3,2', 'x ≥ -3,2', 'x ≤ 3,2', 'x ≥ 3,2'], correctIndex: 0, sol: 'x + 3,2 ≤ 0 => x ≤ -3,2.' },
+        { id: 'w7-3', text: 'Укажите решение неравенства: 2x + 5 > 3', options: ['x > -1', 'x < -1', 'x > 1', 'x < 1'], correctIndex: 0, sol: '2x > -2 => x > -1.' },
+        { id: 'w7-4', text: 'Укажите решение неравенства: 4x - 7 < 2x + 1', options: ['x < 4', 'x > 4', 'x < 3', 'x > 3'], correctIndex: 0, sol: '4x - 2x < 1 + 7 => 2x < 8 => x < 4.' },
+        { id: 'w7-5', text: 'Укажите решение неравенства: -4 - 2x < 8x - 9', options: ['(1,3; +∞)', '(-∞; 1,3)', '(0,5; +∞)', '(-∞; 0,5)'], correctIndex: 2, sol: '-4 + 9 < 8x + 2x => 5 < 10x => x > 0,5.' },
+        { id: 'w7-6', text: 'Укажите решение неравенства: -1 - 6x < 4x - 5', options: ['(-∞; 0,6)', '(0,4; +∞)', '(-∞; 0,4)', '(0,6; +∞)'], correctIndex: 1, sol: '-1 + 5 < 4x + 6x => 4 < 10x => x > 0,4.' },
+        { id: 'w7-7', text: 'Укажите решение неравенства: x² - 36 > 0', options: ['(-6; 6)', '[-6; 6]', '(-∞; -6) ∪ (6; +∞)', '(-∞; -6] ∪ [6; +∞)'], correctIndex: 2, sol: '(x - 6)(x + 6) > 0. Корни -6 и 6. Строгое, вне интервала.' },
+        { id: 'w7-8', text: 'Укажите решение неравенства: x² - 25 ≤ 0', options: ['[-5; 5]', '(-5; 5)', '(-∞; -5] ∪ [5; +∞)', '(-∞; -5) ∪ (5; +∞)'], correctIndex: 0, sol: '(x - 5)(x + 5) ≤ 0. Корни -5 и 5. Нестрогое, включаем корни.' },
+        { id: 'w7-9', text: 'Укажите решение неравенства: x² < 9', options: ['(-3; 3)', '[-3; 3]', '(-∞; -3) ∪ (3; +∞)', '(-∞; 3)'], correctIndex: 0, sol: 'x² - 9 < 0 => (x - 3)(x + 3) < 0 => x ∈ (-3; 3).' },
+        { id: 'w7-10', text: 'Укажите решение неравенства: x² ≥ 16', options: ['[-4; 4]', '(-4; 4)', '(-∞; -4] ∪ [4; +∞)', '(-∞; -4) ∪ (4; +∞)'], correctIndex: 2, sol: 'x² ≥ 16 => |x| ≥ 4 => (-∞; -4] ∪ [4; +∞).' },
+        { id: 'w7-11', text: 'Укажите решение неравенства: (x + 7)(x - 2) < 0', options: ['(-7; 2)', '[-7; 2]', '(-∞; -7) ∪ (2; +∞)', '(-∞; -7] ∪ [2; +∞)'], correctIndex: 0, sol: 'Корни -7 и 2. Парабола ветвями вверх, < 0 означает внутри интервала.' },
+        { id: 'w7-12', text: 'Укажите решение неравенства: (x - 4)(x + 1) ≥ 0', options: ['[-1; 4]', '(-1; 4)', '(-∞; -1] ∪ [4; +∞)', '(-∞; -1) ∪ (4; +∞)'], correctIndex: 2, sol: 'Корни -1 и 4. Парабола ветвями вверх, ≥ 0 означает вне интервала.' },
+        { id: 'w7-13', text: 'Укажите решение неравенства: 6x - 3(4x + 1) > 6', options: ['(-1,5; +∞)', '(-∞; -1,5)', '(-∞; -0,5)', '(-0,5; +∞)'], correctIndex: 1, sol: '6x - 12x - 3 > 6 => -6x > 9 => x < -1,5.' },
+        { id: 'w7-14', text: 'Укажите решение неравенства: x² - 5x ≤ 0', options: ['[0; 5]', '(0; 5)', '(-∞; 0] ∪ [5; +∞)', '(-∞; 0) ∪ (5; +∞)'], correctIndex: 0, sol: 'x(x - 5) ≤ 0. Корни 0 и 5. Нестрогое, отрезок.' },
+        { id: 'w7-15', text: 'Укажите неравенство, которое не имеет решений.', options: ['x² - 2x - 65 < 0', 'x² - 2x - 65 > 0', 'x² - 2x + 65 < 0', 'x² - 2x + 65 > 0'], correctIndex: 2, sol: 'x² - 2x + 65 < 0. D = 4 - 260 < 0. Ветви вверх, всегда > 0, значит < 0 решений нет.' }
+    ];
+
     const p2Tasks = [
         { id: 'p2-1', text: '1) Если два угла одного треугольника равны двум углам другого, то такие треугольники подобны.<br>2) Диагонали прямоугольника взаимно перпендикулярны.<br>3) Все диаметры окружности равны между собой.', ans: '13', sol: '1 - верно (признак подобия). 2 - неверно (только у ромба). 3 - верно (свойство окружности).' },
         { id: 'p2-2', text: '1) В параллелограмме есть два равных угла.<br>2) В тупоугольном треугольнике все углы тупые.<br>3) Каждая из биссектрис равнобедренного треугольника является его медианой.', ans: '1', sol: '1 - верно (противоположные углы равны). 2 - неверно (сумма углов 180). 3 - неверно (только к основанию).' },
@@ -1655,7 +1701,53 @@
         w6TeacherSols.innerHTML = w6SolsHtml;
         w6TeacherHistory.innerHTML = w6HistHtml;
 
-        // 5. Физгум Задание 2 (Теория)
+        // 5. Сварщик Задание 7 (Новые Неравенства №13)
+        const w7Container = document.getElementById('w7-tasks-container');
+        const w7TeacherControls = document.getElementById('teacher-controls-w7');
+        const w7TeacherSols = document.getElementById('teacher-solutions-w7');
+        const w7TeacherHistory = document.getElementById('teacher-history-w7');
+        
+        let w7Html = '', w7CtrlHtml = '', w7SolsHtml = '', w7HistHtml = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">';
+
+        w7Tasks.forEach((t, index) => {
+            let optionsHtml = '';
+            t.options.forEach((opt, optIndex) => {
+                optionsHtml += `
+                    <label class="option-item" id="label-${t.id}-${optIndex}">
+                        <input type="radio" name="radio-${t.id}" value="${optIndex}">
+                        <span>${optIndex + 1}) ${opt}</span>
+                    </label>
+                `;
+            });
+
+            w7Html += `
+            <div class="task-block">
+                <div class="task-title">Задача ${index + 1}</div>
+                <p class="task-math">${t.text}</p>
+                <div class="options-list" id="options-${t.id}">
+                    ${optionsHtml}
+                </div>
+                <div id="ans-${t.id}" class="answer-box"><b>Ответ:</b> ${t.correctIndex + 1}</div>
+                <div class="student-answer-container" id="container-${t.id}">
+                    <button id="save-btn-${t.id}" class="icon-btn" onclick="saveStudentAnswer('${t.id}')">✓</button>
+                    <button id="edit-btn-${t.id}" class="icon-btn" onclick="editStudentAnswer('${t.id}')" style="display: none;">✎</button>
+                </div>
+                <div class="limit-warning" id="warn-${t.id}">ты лох гуманитарий</div>
+                <div class="success-message" id="succ-${t.id}">Молодец!</div>
+            </div>`;
+            
+            w7CtrlHtml += `<button class="toggle-btn" id="btn-${t.id}" onclick="toggleAnswer('${t.id}')">Задача ${index + 1}</button>`;
+            w7SolsHtml += `<p><b>Задача ${index + 1}:</b> ${t.sol} <b>Правильный ответ: ${t.correctIndex + 1}</b></p>`;
+            w7HistHtml += `<div><b>Задача ${index + 1}:</b> <div id="teacher-student-ans-${t.id}" class="teacher-student-answers">Пока нет ответов.</div></div>`;
+        });
+        w7HistHtml += '</div>';
+        
+        w7Container.innerHTML = w7Html;
+        w7TeacherControls.innerHTML = w7CtrlHtml;
+        w7TeacherSols.innerHTML = w7SolsHtml;
+        w7TeacherHistory.innerHTML = w7HistHtml;
+
+        // 6. Физгум Задание 2 (Теория)
         const p2Container = document.getElementById('p2-tasks-container');
         const p2TeacherControls = document.getElementById('teacher-controls-p2');
         const p2TeacherSols = document.getElementById('teacher-solutions-p2');
@@ -1690,7 +1782,7 @@
         p2TeacherSols.innerHTML = p2SolsHtml;
         p2TeacherHistory.innerHTML = p2HistHtml;
 
-        // 6. Физгум Задание 3 (Арифметика)
+        // 7. Физгум Задание 3 (Арифметика)
         const p3Container = document.getElementById('p3-arith-container');
         const p3TeacherControls = document.getElementById('teacher-controls-p3');
         const p3TeacherSols = document.getElementById('teacher-solutions-p3-arith');
@@ -1819,6 +1911,7 @@
             w4Tasks.forEach(t => allTasks.push(t.id));
             w5Tasks.forEach(t => allTasks.push(t.id));
             w6Tasks.forEach(t => allTasks.push(t.id));
+            w7Tasks.forEach(t => allTasks.push(t.id));
             p2Tasks.forEach(t => allTasks.push(t.id));
             paTasks.forEach(t => allTasks.push(t.id));
 
@@ -1850,6 +1943,10 @@
                 }
                 else if (taskId.startsWith('w6-')) {
                     const idx = w6Tasks.findIndex(t => t.id === taskId);
+                    btn.textContent = 'Задача ' + (idx !== -1 ? idx + 1 : taskId);
+                }
+                else if (taskId.startsWith('w7-')) {
+                    const idx = w7Tasks.findIndex(t => t.id === taskId);
                     btn.textContent = 'Задача ' + (idx !== -1 ? idx + 1 : taskId);
                 }
                 else if (taskId.startsWith('p2-')) btn.textContent = 'Задача ' + taskId.split('-')[1];
@@ -1907,6 +2004,7 @@
             w4Tasks.forEach(t => allTasks.push(t.id));
             w5Tasks.forEach(t => allTasks.push(t.id));
             w6Tasks.forEach(t => allTasks.push(t.id));
+            w7Tasks.forEach(t => allTasks.push(t.id));
             p2Tasks.forEach(t => allTasks.push(t.id));
             paTasks.forEach(t => allTasks.push(t.id));
 
@@ -1932,8 +2030,8 @@
                     
                     if (input) input.value = latestAttempt.text !== undefined ? latestAttempt.text : '';
                     
-                    if (taskId.startsWith('w4-') || taskId.startsWith('w5-') || taskId.startsWith('w6-')) {
-                        const taskArray = taskId.startsWith('w4-') ? w4Tasks : (taskId.startsWith('w5-') ? w5Tasks : w6Tasks);
+                    if (taskId.startsWith('w4-') || taskId.startsWith('w5-') || taskId.startsWith('w6-') || taskId.startsWith('w7-')) {
+                        const taskArray = taskId.startsWith('w4-') ? w4Tasks : (taskId.startsWith('w5-') ? w5Tasks : (taskId.startsWith('w6-') ? w6Tasks : w7Tasks));
                         const taskData = taskArray.find(t => t.id === taskId);
                         if (taskData) {
                             document.querySelectorAll(`#options-${taskId} .option-item`).forEach(el => {
@@ -2018,7 +2116,7 @@
                     if (warnBox) warnBox.style.display = 'none';
                     if (succBox) succBox.style.display = 'none';
                     
-                    if (taskId.startsWith('w4-') || taskId.startsWith('w5-') || taskId.startsWith('w6-')) {
+                    if (taskId.startsWith('w4-') || taskId.startsWith('w5-') || taskId.startsWith('w6-') || taskId.startsWith('w7-')) {
                         document.querySelectorAll(`#options-${taskId} .option-item`).forEach(el => {
                             el.classList.remove('selected', 'correct', 'incorrect');
                             const radio = el.querySelector('input[type="radio"]');
@@ -2034,7 +2132,7 @@
     }
 
     function saveStudentAnswer(taskId) {
-        if (taskId.startsWith('w4-') || taskId.startsWith('w5-') || taskId.startsWith('w6-')) {
+        if (taskId.startsWith('w4-') || taskId.startsWith('w5-') || taskId.startsWith('w6-') || taskId.startsWith('w7-')) {
             saveRadioAnswer(taskId);
             return;
         }
@@ -2094,7 +2192,7 @@
         }
 
         const selectedIndex = parseInt(selectedRadio.value);
-        const taskArray = taskId.startsWith('w4-') ? w4Tasks : (taskId.startsWith('w5-') ? w5Tasks : w6Tasks);
+        const taskArray = taskId.startsWith('w4-') ? w4Tasks : (taskId.startsWith('w5-') ? w5Tasks : (taskId.startsWith('w6-') ? w6Tasks : w7Tasks));
         const taskData = taskArray.find(t => t.id === taskId);
         if (!taskData) return;
 
@@ -2147,7 +2245,7 @@
     }
 
     function editStudentAnswer(taskId) {
-        if (taskId.startsWith('w4-') || taskId.startsWith('w5-') || taskId.startsWith('w6-')) {
+        if (taskId.startsWith('w4-') || taskId.startsWith('w5-') || taskId.startsWith('w6-') || taskId.startsWith('w7-')) {
             const optionsContainer = document.getElementById('options-' + taskId);
             if (optionsContainer) {
                 optionsContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
@@ -2188,7 +2286,7 @@
                 e.preventDefault();
                 const taskId = e.target.id.replace('input-', '');
                 saveStudentAnswer(taskId);
-            } else if (e.target.type === 'radio' && (e.target.name.startsWith('radio-w4-') || e.target.name.startsWith('radio-w5-') || e.target.name.startsWith('radio-w6-'))) {
+            } else if (e.target.type === 'radio' && (e.target.name.startsWith('radio-w4-') || e.target.name.startsWith('radio-w5-') || e.target.name.startsWith('radio-w6-') || e.target.name.startsWith('radio-w7-'))) {
                 e.preventDefault();
                 const taskId = e.target.name.replace('radio-', '');
                 saveRadioAnswer(taskId);
@@ -2199,3 +2297,4 @@
 
 </body>
 </html>
+```
